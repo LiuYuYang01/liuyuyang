@@ -1,6 +1,7 @@
 import IconCloud from '@/ui/IconCloud';
 import Work from '../Work';
 import Map from '../Map';
+import ScrollAnimatedHeading from '../ScrollAnimatedHeading';
 
 const techIcons = [
   'scss',
@@ -81,41 +82,38 @@ export default () => {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto mt-[300px]">
-        <div data-aos="fade-up" data-aos-duration="1000" className="space-y-[50px]">
-          {/* <p className="text-white text-3xl leading-14">
-              我从小就对 <b className="text-primary">网站开发</b> 领域很感兴趣，当时就希望有一个属于自己的网站， 在{' '}
-              <b className="text-yellow-300"> 17 </b>
-              年成功进入站长圈，并通过各种 <b className="text-green-400">自学</b>
-              ，以及各种折腾，才有了你现在所看到的这个网站
-            </p> */}
+      <div className="mt-[300px]">
+        <ScrollAnimatedHeading finalFontSize="20px" text={`"热爱，是所有的理由与解释"`} className="text-yellow-300" />
 
+        <div className="text-white max-w-5xl mx-auto space-y-[50px]">
           <div data-aos="fade-up" data-aos-duration="1000">
-            <p className="text-white text-3xl leading-14 mb-[100px]">
-              <b className="text-yellow-300">"热爱，是所有的理由与解释"</b>
+            <p className="text-white text-3xl leading-14">
+              对于很多人来说写代码是一件 <b className="text-red-500">痛苦不堪</b> 的事情
             </p>
           </div>
 
-          <p className="text-white text-3xl leading-14">
-            对于很多人来说写代码是一件 <b className="text-red-500">痛苦不堪</b> 的事情
-          </p>
+          <div data-aos="fade-up" data-aos-duration="1000">
+            <p className="text-white text-3xl leading-14">
+              而我不一样，这正是我的 <b className="text-yellow-300">爱好</b>
+            </p>
+          </div>
 
-          <p className="text-white text-3xl leading-14">
-            而我不一样，这正是我的 <b className="text-yellow-300">爱好</b>
-          </p>
+          <div data-aos="fade-up" data-aos-duration="1000">
+            <p className="text-white text-3xl leading-14">每天工作做着自己喜欢的事情还那么挣钱</p>
+          </div>
 
-          <p className="text-white text-3xl leading-14">每天工作做着自己喜欢的事情还那么挣钱</p>
-
-          <p className="text-white text-3xl leading-14">
-            简直占据了 <b className="text-green-400">天时地利人和</b>
-          </p>
+          <div data-aos="fade-up" data-aos-duration="1000">
+            <p className="text-white text-3xl leading-14">
+              简直占据了 <b className="text-green-400">天时地利人和</b>
+            </p>
+          </div>
         </div>
 
         <div data-aos="fade-up" data-aos-duration="1000">
           <img
             src="https://bu.dusays.com/2025/08/10/6898554428678.jpg"
             alt=""
-            className={`w-full min-h-[500px] mt-16 rounded-2xl duration-500`}
+            className={`w-full min-h-[500px] mt-16 duration-500`}
           />
         </div>
       </div>
