@@ -83,83 +83,58 @@ export default () => {
       </div>
 
       <div className="mt-[300px]">
-        <ScrollAnimatedHeading finalFontSize="20px" text={`"热爱，是所有的理由与解释"`} className="text-yellow-300" />
+        <div className="my-[500px]">
+          <ScrollAnimatedHeading minFontSize={20} maxFontSize={96}>
+            <h1 className="text-yellow-300">"热爱" 是所有的理由与解释</h1>
+          </ScrollAnimatedHeading>
+        </div>
 
-        <div className="text-white max-w-5xl mx-auto space-y-[50px]">
-          <div data-aos="fade-up" data-aos-duration="1000">
-            <p className="text-white text-3xl leading-14">
+        <ScrollAnimatedHeading minFontSize={16} maxFontSize={30}>
+          <div className="text-white max-w-5xl mx-auto">
+            <p className="text-white leading-14">
               对于很多人来说写代码是一件 <b className="text-red-500">痛苦不堪</b> 的事情
             </p>
-          </div>
 
-          <div data-aos="fade-up" data-aos-duration="1000">
-            <p className="text-white text-3xl leading-14">
+            <p className="text-white leading-14">
               而我不一样，这正是我的 <b className="text-yellow-300">爱好</b>
             </p>
-          </div>
 
-          <div data-aos="fade-up" data-aos-duration="1000">
-            <p className="text-white text-3xl leading-14">每天工作做着自己喜欢的事情还那么挣钱</p>
-          </div>
+            <p className="text-white leading-14">每天工作做着自己喜欢的事情还那么挣钱</p>
 
-          <div data-aos="fade-up" data-aos-duration="1000">
-            <p className="text-white text-3xl leading-14">
+            <p className="text-white leading-14">
               简直占据了 <b className="text-green-400">天时地利人和</b>
             </p>
           </div>
-        </div>
-
-        <div data-aos="fade-up" data-aos-duration="1000">
-          <img
-            src="https://bu.dusays.com/2025/08/10/6898554428678.jpg"
-            alt=""
-            className={`w-full min-h-[500px] mt-16 duration-500`}
-          />
-        </div>
+        </ScrollAnimatedHeading>
       </div>
 
-      <div className="max-w-5xl mx-auto mt-[400px] space-y-[50px]">
-        <div data-aos="fade-up" data-aos-duration="1000">
-          <p className="text-white text-3xl leading-14 mb-[100px]">
-            <b className="text-yellow-300">"不谋全局者，不足谋一域"</b>
-          </p>
+      <div className="max-w-5xl mx-auto mt-[800px]">
+        <div className="my-[500px]">
+          <ScrollAnimatedHeading minFontSize={20} maxFontSize={96}>
+            <h1 className="text-yellow-300">所谓："不谋全局者，不足谋一域"</h1>
+          </ScrollAnimatedHeading>
         </div>
 
-        <div data-aos="fade-up" data-aos-duration="1000">
-          <p className="text-white text-3xl leading-14 mt-6">
-            我认为只专注一个领域是无法做出一个 <b className="text-green-400">完整的项目</b>
-          </p>
-        </div>
+        <ScrollAnimatedHeading minFontSize={16} maxFontSize={30}>
+          <div className="text-white max-w-5xl mx-auto">
+            <p className="text-white mt-6">
+              我认为只专注一个领域是无法做出一个 <b className="text-green-400">完整的项目</b>
+            </p>
 
-        <div data-aos="fade-up" data-aos-duration="1000">
-          <p className="text-white text-3xl leading-14 mt-6">因为如果只会前端那么做出来的项目是一个没有灵魂的项目</p>
-        </div>
+            <p className="text-white mt-6">因为如果只会前端那么做出来的项目是一个没有灵魂的项目</p>
 
-        <div data-aos="fade-up" data-aos-duration="1000">
-          <p className="text-white text-3xl leading-14 mt-6">但只会后端连界面都看不到又能有什么意义呢</p>
-        </div>
+            <p className="text-white mt-6">但只会后端连界面都看不到又能有什么意义呢</p>
 
-        <div data-aos="fade-up" data-aos-duration="1000">
-          <p className="text-white text-3xl leading-14 mt-6">我想具备的是能够一个人完成整个项目的研发的能力</p>
-        </div>
+            <p className="text-white mt-6">我想具备的是能够一个人完成整个项目的研发的能力</p>
 
-        <div data-aos="fade-up" data-aos-duration="1000">
-          <p className="text-white text-3xl leading-14 mt-6">
-            因此，我踏入了 <b className="text-primary">全栈工程师</b> 的探索之路
-          </p>
-        </div>
-
-        <div data-aos="fade-up" data-aos-duration="1000">
-          <img
-            // src="https://res.liuyuyang.net/thrive/article/688f1d8d60b24174ce20ff03.jpg"
-            src="https://bu.dusays.com/2025/08/03/688f1dd3d2cdc.jpg"
-            alt=""
-            className={`w-full min-h-[500px]  mt-16 rounded-2xl duration-500`}
-          />
-        </div>
+            <p className="text-white mt-6">
+              因此，我踏入了 <b className="text-primary">全栈工程师</b> 的探索之路
+            </p>
+          </div>
+        </ScrollAnimatedHeading>
       </div>
 
-      <div className="max-w-5xl mx-auto mt-[400px] space-y-[50px]">
+      <div className="max-w-5xl mx-auto mt-[600px]">
         <div data-aos="fade-up" data-aos-duration="1000">
           <p className="text-white text-3xl leading-14 mt-6">在这条路我并没有选择传统的教育方式</p>
         </div>
@@ -208,10 +183,10 @@ export default () => {
 
       <div>
         <div className="max-w-5xl mx-auto mt-[400px] space-y-[50px]">
-          <div data-aos="fade-up" data-aos-duration="1000">
-            <p className="text-white text-3xl leading-14 mb-32">
-              对了，我还有一个 <b className="text-yellow-300">身份</b>
-            </p>
+          <div className="my-[500px]">
+            <ScrollAnimatedHeading minFontSize={20} maxFontSize={96}>
+              <h1 className="text-yellow-300">对了，我还有一个 <b className="text-yellow-300">身份</b></h1>
+            </ScrollAnimatedHeading>
           </div>
 
           <div data-aos="fade-up" data-aos-duration="1000">

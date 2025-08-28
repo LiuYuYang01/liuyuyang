@@ -32,8 +32,8 @@ export default function MapContainer() {
         map = new AMap.Map('container', {
           mapStyle: 'amap://styles/grey',
           viewMode: '3D',
-          zoom: 4.8,
-          center: [121.853829, 29.922533],
+          zoom: 6.8,
+          center: [117.853829, 29.922533],
         });
 
         // 初始化信息窗口

@@ -14,7 +14,8 @@
 
 body {
   background-color: #0d1017;
-  font-family: "LXGW WenKai", sans-serif;
+  /* font-family: "LXGW WenKai", sans-serif; */
+  font-family: "SimSun", "Songti SC", serif;
 }
 
 .masonry-grid {

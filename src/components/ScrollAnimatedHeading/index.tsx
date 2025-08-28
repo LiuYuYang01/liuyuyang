@@ -1,90 +1,88 @@
-import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useRef, useEffect } from 'react';
+import { useScroll, useTransform } from 'framer-motion';
 
 interface ScrollAnimatedHeadingProps {
-  /** 显示的文本内容 */
-  text: string;
-  /** 初始字体大小 */
-  initialFontSize?: string;
-  /** 最终字体大小 */
-  finalFontSize?: string;
-  /** 初始透明度 */
-  initialOpacity?: number;
-  /** 最终透明度 */
-  finalOpacity?: number;
-  /** 向上移动的距离 */
-  yOffset?: number;
-  /** 滚动开始触发点 */
-  scrollStart?: string;
-  /** 滚动结束触发点 */
-  scrollEnd?: string;
-  /** 额外的CSS类名 */
+  children: React.ReactNode;
+  minFontSize?: number; // 最小字体大小，默认16px
+  maxFontSize?: number; // 最大字体大小，默认48px
+  startOffset?: number; // 开始动画的偏移量，默认100
   className?: string;
-  /** 额外的样式 */
   style?: React.CSSProperties;
 }
 
 const ScrollAnimatedHeading: React.FC<ScrollAnimatedHeadingProps> = ({
-  text,
-  initialFontSize = '300px',
-  finalFontSize = '30px',
-  initialOpacity = 0,
-  finalOpacity = 1,
-  yOffset = -100,
-  scrollStart = 'top bottom',
-  scrollEnd = 'bottom bottom',
+  children,
+  minFontSize = 16,
+  maxFontSize = 48,
+  startOffset = 100,
   className = '',
   style = {}
 }) => {
-  const headingRef = useRef<HTMLHeadingElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  
+  // 使用 framer-motion 的 useScroll 获取滚动进度
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start']
+  });
 
+  // 使用 useTransform 将滚动进度转换为各种动画值
+  const fontSize = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [maxFontSize, minFontSize]
+  );
+
+  const translateY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [startOffset, 0]
+  );
+
+  const opacity = useTransform(
+    scrollYProgress,
+    [0, 0.5, 1],
+    [0, 1, 1]
+  );
+
+  // 监听 MotionValue 的变化并手动更新 DOM
   useEffect(() => {
-    // 注册ScrollTrigger插件
-    gsap.registerPlugin(ScrollTrigger);
+    const unsubscribeFontSize = fontSize.on('change', (value) => {
+      if (containerRef.current) {
+        containerRef.current.style.fontSize = `${value}px`;
+      }
+    });
 
-    if (headingRef.current) {
-      // 创建动画
-      gsap.to(headingRef.current, {
-        y: yOffset,
-        fontSize: finalFontSize,
-        opacity: finalOpacity,
-        scrollTrigger: {
-          trigger: headingRef.current,
-          start: scrollStart,
-          end: scrollEnd,
-          scrub: true,
-          markers: false,
-        },
-      });
-    }
+    const unsubscribeTranslateY = translateY.on('change', (value) => {
+      if (containerRef.current) {
+        containerRef.current.style.transform = `translateY(${value}px)`;
+      }
+    });
 
-    // 组件卸载时清除动画
+    const unsubscribeOpacity = opacity.on('change', (value) => {
+      if (containerRef.current) {
+        containerRef.current.style.opacity = value.toString();
+      }
+    });
+
     return () => {
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+      unsubscribeFontSize();
+      unsubscribeTranslateY();
+      unsubscribeOpacity();
     };
-  }, [yOffset, finalFontSize, finalOpacity, scrollStart, scrollEnd]);
-
-  // 合并初始样式和用户提供的样式
-  const mergedStyle = {
-    fontSize: initialFontSize,
-    opacity: initialOpacity,
-    ...style
-  };
-
-  // 合并类名
-  const mergedClassName = `text-white ${className}`.trim();
+  }, [fontSize, translateY, opacity]);
 
   return (
-    <>
-      <h1
-        ref={headingRef}
-        className={mergedClassName}
-        style={mergedStyle}
-      >
-        {text}
-      </h1>
-    </>
+    <div
+      ref={containerRef}
+      className={`scroll-animated-heading ${className}`}
+      style={{
+        transformOrigin: 'center bottom',
+        ...style
+      }}
+    >
+      {children}
+    </div>
   );
 };
 
