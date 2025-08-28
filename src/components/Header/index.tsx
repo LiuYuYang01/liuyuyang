@@ -50,7 +50,7 @@ export default () => {
               <img
                 src="https://q.qlogo.cn/g?b=qq&nk=3311118881&s=640"
                 alt=""
-                className="w-[300px] h-[300px] rounded-full mr-12 avatar-animation shadow-[5px_11px_30px_20px_rgba(255,255,255,0.1)]"
+                className="w-[300px] h-[300px] rounded-full mr-12 shadow-[5px_11px_30px_20px_rgba(255,255,255,0.1)]"
               />
             </div>
           </div>
