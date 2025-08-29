@@ -8,7 +8,7 @@ export default () => {
     <div className="relative w-full h-screen text-white">
       <LightRays raysOrigin="top-center" raysColor="#fff" lightSpread={2} />
 
-      <div className="absolute top-[30%] left-[20%] z-50">
+      <div className="absolute top-[30%] left-[50%] translate-x-[-50%] z-50">
         <div data-aos="fade-up" data-aos-duration="1500">
           <div className="flex items-center justify-between w-6xl">
             <div className="w-[50%]">
