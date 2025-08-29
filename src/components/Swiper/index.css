@@ -59,7 +59,7 @@
 
 .swiper-container .img-box {
   height: 100%;
-  width: var(--post-size);
+  /* width: var(--post-size); */
   margin-right: var(--post-spacing);
   position: relative;
   cursor: pointer;

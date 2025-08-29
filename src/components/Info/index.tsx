@@ -70,7 +70,7 @@ const techIcons = [
 export default () => {
   return (
     <div className="mb-36 text-center">
-      <div className="max-w-5xl mx-auto mt-[100px]">
+      <div className="max-w-5xl mx-auto">
         <div data-aos="fade-up" data-aos-duration="1000">
           <p className="text-white text-3xl leading-14">
             目前我在 <b className="text-primary">浙江</b> <b className="text-yellow-300">宁波</b> 从事前端开发工程师岗位
