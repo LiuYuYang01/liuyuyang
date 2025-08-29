@@ -8,6 +8,7 @@ import Info from './components/Info';
 
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+import Swiper from './components/Swiper';
 
 export default () => {
   useEffect(() => {
@@ -41,6 +42,7 @@ export default () => {
         {/* <Galaxy /> */}
       </div>
 
+      <Swiper />
       <Info />
       <Wall />
     </>
