@@ -59,6 +59,8 @@ const Swiper: React.FC = () => {
 
   return (
     <div className="swiper-container">
+      <h1 className="text-white text-3xl text-center relative top-32">我的作品 🎉</h1>
+
       <div className="banner" onMouseEnter={() => setIsHovering(true)} onMouseLeave={() => setIsHovering(false)}>
         <div
           className="img-wrapper"
