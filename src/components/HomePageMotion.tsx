@@ -14,17 +14,21 @@ export function HomePageMotion({ children }: { children: ReactNode }) {
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       if (reduceMotion) {
-        gsap.set('[data-opening]', { autoAlpha: 0, pointerEvents: 'none' });
-        gsap.set('[data-hero-word], [data-reveal], [data-section-title]', { autoAlpha: 1, y: 0, scaleY: 1, clipPath: 'inset(0% 0% 0% 0%)' });
+        gsap.set('[data-hero-word], [data-reveal], [data-section-title], [data-orbit-tag], [data-orbit-avatar]', { autoAlpha: 1, y: 0, scaleY: 1, clipPath: 'inset(0% 0% 0% 0%)' });
         return;
       }
 
       gsap.set('[data-hero-word]', { yPercent: 120, scaleY: 0.55, rotateX: 18, transformOrigin: '50% 100%', autoAlpha: 0 });
       gsap.set('[data-hero-meta], [data-hero-visual]', { y: 44, autoAlpha: 0, filter: 'blur(16px)' });
-      gsap.set('[data-opening-line]', { scaleX: 0, transformOrigin: '0% 50%' });
+      gsap.set('[data-orbit-avatar]', { scale: 0.86, rotate: -4, autoAlpha: 0, filter: 'blur(10px)' });
+      gsap.set('[data-orbit-tag]', { y: 34, scale: 0.92, autoAlpha: 0, filter: 'blur(8px)' });
 
-      const opening = gsap.timeline({ defaults: { ease: 'expo.out' } });
-      opening.to('[data-opening-line]', { scaleX: 1, duration: 1.1, stagger: 0.12 }).to('[data-opening-copy]', { y: -24, autoAlpha: 0, duration: 0.7 }, '-=0.35').to('[data-opening-title]', { y: 22, scaleY: 0.82, autoAlpha: 0, duration: 0.8 }, '-=0.2').to('[data-opening]', { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.25 }, '-=0.15').to('[data-hero-word]', { yPercent: 0, scaleY: 1, rotateX: 0, autoAlpha: 1, duration: 1.25, stagger: 0.13 }, '-=0.72').to('[data-hero-meta], [data-hero-visual]', { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1.1, stagger: 0.12 }, '-=0.82').set('[data-opening]', { pointerEvents: 'none' });
+      gsap
+        .timeline({ defaults: { ease: 'expo.out' } })
+        .to('[data-hero-word]', { yPercent: 0, scaleY: 1, rotateX: 0, autoAlpha: 1, duration: 1.1, stagger: 0.12 })
+        .to('[data-hero-meta], [data-hero-visual]', { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.95, stagger: 0.1 }, '-=0.72')
+        .to('[data-orbit-avatar]', { scale: 1, rotate: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.95 }, '-=0.65')
+        .to('[data-orbit-tag]', { y: 0, scale: 1, autoAlpha: 1, filter: 'blur(0px)', duration: 0.9, stagger: 0.09 }, '-=0.55');
 
       gsap.utils.toArray<HTMLElement>('[data-section]').forEach((section) => {
         const title = section.querySelectorAll('[data-section-title]');
