@@ -1,12 +1,12 @@
 export function HomePageMarquee() {
-  const items = ['Next.js', 'React', 'TypeScript', 'Tailwind', 'Spring Boot', 'MySQL', 'Docker', 'Vue', 'Node.js', 'Electron'];
+  const items = ['Identity Systems', 'AI Visuals', 'Creative Direction', 'Motion Design', 'Brand Story', 'Design Systems', 'ScrollTrigger', 'React Bits'];
 
   return (
-    <div className="overflow-hidden border-y border-white/10 bg-white/5 py-6">
-      <div className="flex w-max animate-[marquee_38s_linear_infinite] gap-6 whitespace-nowrap px-5 md:px-8">
+    <div className="border-y border-white/10 bg-white/[0.03] py-5">
+      <div className="flex w-max animate-[marquee_34s_linear_infinite] gap-8 whitespace-nowrap px-4 md:px-8">
         {[...items, ...items].map((item, index) => (
-          <span key={`${item}-${index}`} className="text-2xl font-bold tracking-[-0.02em] text-white/60 md:text-[2.2rem]">
-            {item} <span className="mx-6 text-[#3d9b8f]">/</span>
+          <span key={`${item}-${index}`} className="text-2xl font-black uppercase tracking-[-0.05em] text-white/48 md:text-4xl">
+            {item} <span className="mx-6 text-[#9fe8d0]">/</span>
           </span>
         ))}
       </div>
