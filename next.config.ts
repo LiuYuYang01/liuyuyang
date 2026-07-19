@@ -6,7 +6,6 @@ const nextConfig: NextConfig = {
  { protocol: 'https', hostname: 'q.qlogo.cn' },
  { protocol: 'https', hostname: 'bu.dusays.com' },
  { protocol: 'https', hostname: 'api.dicebear.com' },
- { protocol: 'https', hostname: 'cdn.simpleicons.org' },
  ],
  },
 };

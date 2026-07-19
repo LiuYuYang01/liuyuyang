@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 :root {
   --background: #0c1118;
@@ -13,44 +13,44 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  font-family: "Noto Serif SC", "Songti SC", serif;
 }
 
 a {
- color: inherit;
- text-decoration: none;
+  color: inherit;
+  text-decoration: none;
 }
 
 img {
- display: block;
- max-width:100%;
+  display: block;
+  max-width: 100%;
 }
 
 @keyframes marquee {
- from {
- transform: translateX(0);
- }
+  from {
+    transform: translateX(0);
+  }
 
- to {
- transform: translateX(-50%);
- }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .hero-role-anim {
- display: block;
- animation: heroRole6s ease-in-out infinite;
+  display: block;
+  animation: heroRole6s ease-in-out infinite;
 }
 
 @keyframes heroRole {
-0%,
-28% {
- transform: translateY(0);
- opacity:1;
- }
+  0%,
+  28% {
+    transform: translateY(0);
+    opacity: 1;
+  }
 
-33%,
-100% {
- transform: translateY(-110%);
- opacity:0;
- }
+  33%,
+  100% {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
 }
