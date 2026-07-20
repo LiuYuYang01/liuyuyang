@@ -16,20 +16,15 @@ const projects = [
 
 const techIcons = [
   { icon: SiTypescript, label: 'TypeScript' },
-  { icon: SiJavascript, label: 'JavaScript' },
   { icon: SiReact, label: 'React' },
   { icon: SiNextdotjs, label: 'Next.js' },
   { icon: SiVuedotjs, label: 'Vue' },
   { icon: SiTailwindcss, label: 'TailwindCSS' },
   { icon: SiHtml5, label: 'HTML5' },
-  { icon: SiCss, label: 'CSS' },
   { icon: SiSass, label: 'Sass' },
-  { icon: SiNodedotjs, label: 'Node.js' },
-  { icon: SiExpress, label: 'Express' },
   { icon: SiNestjs, label: 'NestJS' },
   { icon: SiSpringboot, label: 'Spring Boot' },
   { icon: SiMysql, label: 'MySQL' },
-  { icon: SiMongodb, label: 'MongoDB' },
   { icon: SiRedis, label: 'Redis' },
   { icon: SiDocker, label: 'Docker' },
   { icon: SiNginx, label: 'Nginx' },
@@ -191,6 +186,7 @@ export async function HomePageInfoSections() {
             </div>
           </div>
         </div>
+
         <div className="mx-auto mt-10 grid max-w-7xl gap-5 overflow-x-auto pb-2 [grid-auto-flow:column] [grid-auto-columns:minmax(290px,390px)]">
           {projects.map(([href, src, title, desc]) => (
             <a key={title} href={href} target="_blank" rel="noreferrer" data-reveal className="group overflow-hidden rounded-[26px] border border-white/10 bg-white/[0.04] transition-transform duration-500 ease-out hover:-translate-y-1.5">
@@ -212,7 +208,7 @@ export async function HomePageInfoSections() {
           label="07 — Skills"
           title={
             <>
-              下面是我的 <em className="font-normal text-[#d7a35b]">毕生所学</em>
+              我的 <em className="font-normal text-[#d7a35b]">技术栈</em>
             </>
           }
           description={

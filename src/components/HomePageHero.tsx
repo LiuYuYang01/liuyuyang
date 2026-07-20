@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { FaArrowRight, FaRegCircle } from 'react-icons/fa6';
+import { FaBookOpen, FaGithub } from 'react-icons/fa6';
 
 const orbitTags = [
     { label: '🤖️ 数码科技爱好者', className: 'left-[2%] top-[8%] w-[42%]' },
@@ -19,10 +19,19 @@ export function HomePageHero() {
                 <div className="relative z-10">
                     <p data-hero-meta className="mb-5 text-[11px] font-semibold uppercase tracking-[0.34em] text-[#539dfd]">一个平凡的人</p>
                     <div className="overflow-hidden">
-                        <h1 className="text-balance text-5xl font-black leading-[0.9] tracking-[-0.08em] text-white md:text-7xl lg:text-[7.5rem]">
-                            <span data-hero-word className="block">👋 Hello,</span>
-                            <span data-hero-word className="block text-[#f5efe6]">我叫</span>
-                            <span data-hero-word className="block text-[#539dfd]">刘宇阳</span>
+                        <h1 className="text-balance font-black tracking-[-0.06em] text-white">
+                            <span data-hero-word className="mb-4 flex items-center gap-3 text-[2rem] leading-none md:mb-5 md:text-5xl lg:text-[3.5rem]">
+                                <span aria-hidden className="inline-block origin-bottom translate-y-0.5 text-[0.92em]">
+                                    👋
+                                </span>
+                                <span>Hello,</span>
+                            </span>
+                            <span data-hero-word className="block text-5xl leading-[1.12] text-[#f5efe6] md:text-7xl lg:text-[6.75rem]">
+                                我叫
+                            </span>
+                            <span data-hero-word className="mt-1 block text-5xl leading-[1.08] text-[#539dfd] md:text-7xl lg:text-[7.25rem]">
+                                刘宇阳
+                            </span>
                         </h1>
                     </div>
                     <div data-hero-meta className="mt-7 max-w-2xl space-y-5 text-sm leading-7 text-white/62 md:text-base md:leading-8">
@@ -34,14 +43,11 @@ export function HomePageHero() {
                         </p>
                     </div>
                     <div data-hero-meta className="mt-9 flex flex-wrap gap-3">
-                        <a href="#works" className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#539dfd] px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#050608] shadow-[0_10px_30px_rgba(83,157,253,0.2)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_14px_34px_rgba(83,157,253,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#539dfd]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608]">
-                            继续了解 <FaArrowRight className="transition-transform duration-300 ease-out group-hover:translate-x-0.5" />
-                        </a>
-                        <a href="https://liuyuyang.net" target="_blank" rel="noreferrer" className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/12 bg-white/4 px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-white/82 shadow-[0_10px_30px_rgba(0,0,0,0.16)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-[#539dfd]/35 hover:bg-white/8 hover:text-white hover:shadow-[0_14px_34px_rgba(0,0,0,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#539dfd]/55 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608]">
-                            个人博客 <FaRegCircle className="transition-transform duration-300 ease-out group-hover:rotate-45" />
+                        <a href="https://liuyuyang.net" target="_blank" rel="noreferrer" className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#539dfd] px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#050608] shadow-[0_10px_30px_rgba(83,157,253,0.2)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_14px_34px_rgba(83,157,253,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#539dfd]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608]">
+                            个人博客 <FaBookOpen className="transition-transform duration-300 ease-out group-hover:scale-110" />
                         </a>
                         <a href="https://github.com/LiuYuYang01" target="_blank" rel="noreferrer" className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/12 bg-white/4 px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-white/82 shadow-[0_10px_30px_rgba(0,0,0,0.16)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-[#539dfd]/35 hover:bg-white/8 hover:text-white hover:shadow-[0_14px_34px_rgba(0,0,0,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#539dfd]/55 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608]">
-                            GitHub <FaRegCircle className="transition-transform duration-300 ease-out group-hover:rotate-45" />
+                            GitHub <FaGithub className="transition-transform duration-300 ease-out group-hover:rotate-12" />
                         </a>
                     </div>
                     <div data-hero-meta className="mt-12 grid gap-3 text-[11px] uppercase tracking-[0.22em] text-white/42 sm:grid-cols-4">

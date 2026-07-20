@@ -58,6 +58,38 @@ img {
   }
 }
 
+@keyframes gallery-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes gallery-card-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--gallery-tilt, 0deg)) scale(1);
+  }
+
+  50% {
+    transform: translate3d(0, -22px, 0) rotate(var(--gallery-tilt, 0deg)) scale(1.06);
+  }
+}
+
+@keyframes gallery-image-ken {
+  0%,
+  100% {
+    transform: scale(1.1) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.28) translate3d(-3%, 2%, 0);
+  }
+}
+
 @keyframes orbit-tag-float {
   0%,
   100% {
@@ -71,6 +103,47 @@ img {
 
 .orbit-tag-float {
   animation: orbit-tag-float 4.8s ease-in-out infinite;
+}
+
+.gallery-track {
+  animation: gallery-marquee var(--gallery-duration, 32s) linear infinite;
+  will-change: transform;
+}
+
+.gallery-track-reverse {
+  animation-direction: reverse;
+}
+
+.gallery-card {
+  --gallery-tilt: 0deg;
+  animation: gallery-card-bob var(--gallery-bob, 4.6s) ease-in-out infinite;
+  animation-delay: var(--gallery-delay, 0s);
+  will-change: transform;
+}
+
+.gallery-card img {
+  animation: gallery-image-ken var(--gallery-ken, 12s) ease-in-out infinite;
+  animation-delay: var(--gallery-delay, 0s);
+}
+
+.gallery-card:hover {
+  z-index: 30;
+  animation: none;
+  transform: translate3d(0, -36px, 0) rotate(0deg) scale(1.14);
+}
+
+.gallery-card:hover img {
+  animation: none;
+  transform: scale(1.18);
+}
+
+.gallery-stage:hover .gallery-track {
+  animation-play-state: paused;
+}
+
+.gallery-stage:hover .gallery-card,
+.gallery-stage:hover .gallery-card img {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
