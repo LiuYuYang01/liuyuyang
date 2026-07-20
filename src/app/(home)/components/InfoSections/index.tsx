@@ -5,7 +5,7 @@ import { Gallery } from './Gallery';
 import { Location } from './Location';
 import { OpenSource } from './OpenSource';
 import { Quote } from './Quote';
-import { Skills } from './Skills';
+// import { Skills } from './Skills';
 import { Story } from './Story';
 import { Wall } from './Wall';
 // import { Works } from './Works';
@@ -22,7 +22,7 @@ export async function InfoSections() {
       <OpenSource />
       <Gallery />
       {/* <Works /> */}
-      <Skills />
+      {/* <Skills /> */}
       <Wall walls={walls} />
       <Quote />
     </>

@@ -37,10 +37,6 @@ export function OpenSource() {
 
       <div className="relative z-10 flex min-h-[100svh] flex-col justify-start px-4 pb-10 pt-[38.2svh] md:px-8 md:pb-14">
         <div className="mx-auto w-full max-w-7xl">
-          <p data-section-title className="mb-5 text-[11px] font-semibold uppercase tracking-[0.34em] text-[#9fe8d0]">
-            04 — Open Source
-          </p>
-
           <h2
             data-section-title
             className="max-w-5xl text-balance text-5xl font-black leading-[1.05] tracking-[-0.06em] text-white md:text-7xl lg:text-[6.5rem]"
@@ -56,7 +52,7 @@ export function OpenSource() {
             data-reveal
             className="mt-6 max-w-xl text-sm leading-7 text-white/70 md:text-base md:leading-8"
           >
-            从零构建 ThriveX —— 把热爱写进代码，把作品交还给社区。
+            热爱是所有的理由与解释
           </p>
         </div>
       </div>
