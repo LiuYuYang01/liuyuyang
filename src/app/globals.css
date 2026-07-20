@@ -121,6 +121,74 @@ img {
   will-change: transform;
 }
 
+@keyframes opensource-video-ken {
+  0%,
+  100% {
+    transform: scale(1.1) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.22) translate3d(1.2%, -1%, 0);
+  }
+}
+
+.opensource-video {
+  animation: opensource-video-ken 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.opensource-signal-track {
+  animation: marquee 42s linear infinite;
+  will-change: transform;
+}
+
+@keyframes location-pin-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 8px rgba(159, 232, 208, 0.18),
+      0 0 40px rgba(159, 232, 208, 0.45);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 14px rgba(159, 232, 208, 0.1),
+      0 0 56px rgba(159, 232, 208, 0.65);
+  }
+}
+
+@keyframes location-radar {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0;
+  }
+}
+
+.location-pin-core {
+  animation: location-pin-breathe 2.8s ease-in-out infinite;
+}
+
+.location-ring {
+  animation: location-radar 2.8s ease-out infinite;
+}
+
+.location-ring--2 {
+  animation-delay: 0.9s;
+}
+
+.location-ring--3 {
+  animation-delay: 1.8s;
+}
+
+.location-map {
+  pointer-events: none;
+}
+
 .freedom-dest-track {
   animation: marquee 48s linear infinite;
   will-change: transform;

@@ -1,6 +1,5 @@
 import { getWallListAPI } from '@/api/wall';
 
-import { Contact } from './Contact';
 import { Freedom } from './Freedom';
 import { Gallery } from './Gallery';
 import { Location } from './Location';
@@ -26,7 +25,6 @@ export async function InfoSections() {
       <Skills />
       <Wall walls={walls} />
       <Quote />
-      <Contact />
     </>
   );
 }
