@@ -258,7 +258,7 @@ export function HomePageInfoSections() {
             </h2>
             <p data-reveal className="mt-4 max-w-xl text-sm leading-7 text-white/58 md:text-base md:leading-8">无论是开源协作、技术交流，还是项目机会，欢迎随时敲门。</p>
             <div data-reveal className="mt-8 flex flex-wrap gap-3">
-              <a href="mailto:liuyuyang1024@yeah.net" className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#f5efe6] px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#050608] transition-transform duration-300 ease-out hover:-translate-y-0.5">
+              <a href="mailto:liuyuyang1024@yeah.net" className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#539dfd] px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#050608] transition-transform duration-300 ease-out hover:-translate-y-0.5">
                 发送邮件 <FaEnvelope />
               </a>
               <a href="https://my.liuyuyang.net" target="_blank" rel="noreferrer" className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/12 bg-white/4 px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-white/80 hover:text-white">
