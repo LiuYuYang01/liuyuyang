@@ -47,10 +47,6 @@ export function Freedom() {
 
       <div className="relative z-10 flex min-h-[100svh] flex-col justify-end px-4 pb-10 pt-28 md:px-8 md:pb-14">
         <div className="mx-auto w-full max-w-7xl">
-          <p data-section-title className="mb-5 text-[11px] font-semibold uppercase tracking-[0.34em] text-[#539dfd]">
-            05 — Freedom
-          </p>
-
           <h2
             data-section-title
             className="max-w-5xl text-balance text-5xl font-black leading-[1.05] tracking-[-0.06em] text-white md:text-7xl lg:text-[6.5rem]"

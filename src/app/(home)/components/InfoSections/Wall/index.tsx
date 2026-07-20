@@ -27,10 +27,9 @@ export function Wall({ walls }: { walls: Wall[] }) {
   return (
     <section id="wall" data-section className="px-4 py-20 md:px-8 md:py-28">
       <SectionTitle
-        label="08 — Wall"
         title={
           <>
-            来自诸多网友对我的<em className="font-normal text-[#d7a35b]">留言</em>
+            一些<em className="font-normal text-[#d7a35b]">留言</em>
           </>
         }
       />

@@ -37,9 +37,9 @@ export async function InfoSections() {
       <Gallery />
       {/* <Works /> */}
       {/* <Skills /> */}
-      <Milestone milestones={milestones} />
       <Wall walls={walls} />
       <Quote />
+      <Milestone milestones={milestones} />
     </>
   );
 }
