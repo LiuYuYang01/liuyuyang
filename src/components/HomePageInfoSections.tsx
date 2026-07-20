@@ -1,3 +1,5 @@
+import { getWallListAPI } from '@/api/wall';
+import type { Wall } from '@/types/wall';
 import Image from 'next/image';
 import { FaEnvelope, FaLink } from 'react-icons/fa6';
 import { SiCss, SiDocker, SiElectron, SiExpress, SiFlask, SiGit, SiGithub, SiHtml5, SiJavascript, SiMongodb, SiMysql, SiNestjs, SiNextdotjs, SiNodedotjs, SiNginx, SiPrisma, SiPython, SiReact, SiRedis, SiSass, SiSpringboot, SiTailwindcss, SiTypescript, SiVercel, SiVite, SiVuedotjs, SiWebpack } from 'react-icons/si';
@@ -42,16 +44,30 @@ const techIcons = [
   { icon: SiElectron, label: 'Electron' },
 ] as const;
 
-const wall = [
-  ['开源爱好者', '一个人从0 到1 做出完整 CMS，太强了。'],
-  ['ThriveX 用户', '部署顺滑，界面好看，一直在用。'],
-  ['同行前端', 'NextJS + Tailwind这套组合确实香。'],
-  ['黑马同学', '传智三年，靠热爱走到现在，佩服。'],
-  ['博客访客', '看了宇阳的年终总结，很有共鸣。'],
-  ['社群小伙伴', '有问题群里都会耐心解答，宝藏作者。'],
+const wallTrackConfig = [
+  { duration: 42, reverse: false },
+  { duration: 50, reverse: true },
+  { duration: 38, reverse: false },
+  { duration: 46, reverse: true },
+  { duration: 44, reverse: false },
+  { duration: 52, reverse: true },
+  { duration: 40, reverse: false },
 ] as const;
 
-export function HomePageInfoSections() {
+const getWallRows = (walls: Wall[]) => wallTrackConfig.map((_, rowIndex) => walls.filter((_, itemIndex) => itemIndex % wallTrackConfig.length === rowIndex));
+
+const padWallRow = (row: Wall[], minCount = 8) => {
+  if (!row.length) return [];
+  const padded = [...row];
+  while (padded.length < minCount) padded.push(...row);
+  return padded;
+};
+
+export async function HomePageInfoSections() {
+  const wallRes = await getWallListAPI();
+  const walls = Array.isArray(wallRes.data?.result) ? wallRes.data.result.slice(0, 42) : [];
+  const wallRows = getWallRows(walls);
+
   return (
     <>
       <section id="location" data-section className="px-4 py-20 md:px-8 md:py-28">
@@ -220,23 +236,50 @@ export function HomePageInfoSections() {
           label="08 — Wall"
           title={
             <>
-              来自诸多网友对我的<em className="font-normal text-[#d7a35b]">评价</em>
+              来自诸多网友对我的<em className="font-normal text-[#d7a35b]">留言</em>
             </>
           }
         />
-        <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {wall.map(([name, content]) => (
-            <article key={name} data-reveal className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5">
-              <header className="mb-4 flex items-center gap-3">
-                <Image src={`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(name)}&backgroundColor=9fe8d0`} alt="" width={36} height={36} className="h-9 w-9 rounded-full" />
-                <div>
-                  <strong className="block text-sm font-semibold text-white">{name}</strong>
-                  <span className="text-xs text-white/38">留言墙</span>
-                </div>
-              </header>
-              <p className="text-sm leading-7 text-white/58">{content}</p>
+        <div data-reveal className="w-full py-5 md:py-6">
+          {walls.length ? (
+            <div className="relative h-[70vh] min-h-[560px] w-full overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
+              <div className="flex h-full w-full flex-col justify-between py-1">
+                {wallRows.map((row, rowIndex) => {
+                  const { duration, reverse } = wallTrackConfig[rowIndex];
+                  const baseRow = padWallRow(row);
+                  const rowWalls = baseRow.length ? [...baseRow, ...baseRow] : [];
+
+                  return rowWalls.length ? (
+                    <div key={`wall-row-${rowIndex}`} className="overflow-hidden">
+                      <div
+                        className="flex w-max items-stretch gap-3"
+                        style={{
+                          animation: `marquee ${duration}s linear infinite${reverse ? ' reverse' : ''}`,
+                        }}
+                      >
+                        {rowWalls.map((wall, itemIndex) => (
+                          <article
+                            key={`${wall.id}-${rowIndex}-${itemIndex}`}
+                            className="flex w-[min(300px,78vw)] shrink-0 items-start gap-2 px-1 py-1 text-sm md:w-[340px]"
+                          >
+                            <span className="shrink-0 text-xs font-semibold md:text-sm" style={{ color: wall.color || '#9fe8d0' }}>
+                              {wall.name}
+                            </span>
+                            <span className="shrink-0 text-white/22">：</span>
+                            <span className="line-clamp-3 min-w-0 flex-1 text-xs leading-relaxed text-white/68 md:text-sm">{wall.content}</span>
+                          </article>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null;
+                })}
+              </div>
+            </div>
+          ) : (
+            <article data-reveal className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5 text-sm text-white/58">
+              暂无留言数据
             </article>
-          ))}
+          )}
         </div>
       </section>
 
