@@ -101,8 +101,29 @@ img {
   }
 }
 
+@keyframes freedom-video-ken {
+  0%,
+  100% {
+    transform: scale(1.08) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.18) translate3d(-1.5%, 1%, 0);
+  }
+}
+
 .orbit-tag-float {
   animation: orbit-tag-float 4.8s ease-in-out infinite;
+}
+
+.freedom-video {
+  animation: freedom-video-ken 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.freedom-dest-track {
+  animation: marquee 48s linear infinite;
+  will-change: transform;
 }
 
 .gallery-track {
