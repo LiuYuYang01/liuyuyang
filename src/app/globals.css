@@ -126,6 +126,35 @@ img {
   will-change: transform;
 }
 
+.story-para em {
+  font-style: normal;
+  color: #d7a35b;
+}
+
+.story-para strong {
+  font-weight: 500;
+  color: #f5efe6;
+  padding: 0 0.2em;
+  background: linear-gradient(180deg, transparent 64%, rgba(83, 157, 253, 0.38) 64%);
+}
+
+.story-keyword {
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
+}
+
+.story-keyword--active {
+  color: #d7a35b;
+  -webkit-text-stroke: 0;
+}
+
+@media (max-width: 1023px) {
+  .story-keyword {
+    font-size: clamp(2.4rem, 12vw, 3.6rem);
+  }
+}
+
 .gallery-track {
   animation: gallery-marquee var(--gallery-duration, 32s) linear infinite;
   will-change: transform;

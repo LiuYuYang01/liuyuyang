@@ -5,7 +5,6 @@ import { Freedom } from './Freedom';
 import { Gallery } from './Gallery';
 import { Location } from './Location';
 import { OpenSource } from './OpenSource';
-import { Path } from './Path';
 import { Quote } from './Quote';
 import { Skills } from './Skills';
 import { Story } from './Story';
@@ -20,7 +19,6 @@ export async function InfoSections() {
     <>
       <Location />
       <Story />
-      <Path />
       <Freedom />
       <OpenSource />
       <Gallery />
