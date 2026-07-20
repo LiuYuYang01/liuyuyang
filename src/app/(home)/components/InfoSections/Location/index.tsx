@@ -100,10 +100,6 @@ export function Location() {
 
       <div className="relative z-10 flex min-h-[100svh] flex-col justify-end px-4 pb-10 pt-28 md:px-8 md:pb-14">
         <div className="mx-auto w-full max-w-7xl">
-          <p data-section-title className="mb-5 text-[11px] font-semibold uppercase tracking-[0.34em] text-[#9fe8d0]">
-            01 — Location
-          </p>
-
           <h2
             data-section-title
             className="max-w-5xl text-balance text-5xl font-black leading-[1.05] tracking-[-0.06em] text-white md:text-7xl lg:text-[6.5rem]"
@@ -114,13 +110,6 @@ export function Location() {
             <br />
             从事前端开发
           </h2>
-
-          <p
-            data-reveal
-            className="mt-6 max-w-xl text-sm leading-7 text-white/70 md:text-base md:leading-8"
-          >
-            东海之滨，代码与潮汐同频。这里是我当下的坐标，也是故事的起点。
-          </p>
 
           <div
             data-reveal

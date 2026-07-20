@@ -67,7 +67,10 @@ export function Story() {
   const highlight = hovered ?? active;
 
   useEffect(() => {
-    setReduceMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const frame = requestAnimationFrame(() => {
+      setReduceMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {

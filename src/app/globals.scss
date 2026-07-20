@@ -1,0 +1,330 @@
+:root {
+  --background: #050608;
+  --foreground: #f4f0e8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(159, 232, 208, 0.08), transparent 28%),
+    radial-gradient(circle at 80% 0%, rgba(215, 163, 91, 0.08), transparent 24%),
+    var(--background);
+  color: var(--foreground);
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+
+  &::before {
+    content: '';
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    opacity: 0.08;
+    mix-blend-mode: screen;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 92%);
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: #b7ffe8;
+  color: #050608;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes gallery-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes gallery-card-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--gallery-tilt, 0deg)) scale(1);
+  }
+
+  50% {
+    transform: translate3d(0, -22px, 0) rotate(var(--gallery-tilt, 0deg)) scale(1.06);
+  }
+}
+
+@keyframes gallery-image-ken {
+  0%,
+  100% {
+    transform: scale(1.1) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.28) translate3d(-3%, 2%, 0);
+  }
+}
+
+@keyframes orbit-tag-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes freedom-video-ken {
+  0%,
+  100% {
+    transform: scale(1.08) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.18) translate3d(-1.5%, 1%, 0);
+  }
+}
+
+@keyframes opensource-video-ken {
+  0%,
+  100% {
+    transform: scale(1.1) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.22) translate3d(1.2%, -1%, 0);
+  }
+}
+
+@keyframes quote-video-ken {
+  0%,
+  100% {
+    transform: scale(1.12) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.32) translate3d(-2%, 1.5%, 0);
+  }
+}
+
+@keyframes quote-peak-pulse {
+  0%,
+  100% {
+    letter-spacing: -0.08em;
+    text-shadow: 0 0 0 transparent;
+  }
+
+  50% {
+    letter-spacing: -0.06em;
+    text-shadow: 0 0 60px rgba(215, 163, 91, 0.35);
+  }
+}
+
+@keyframes quote-watermark-drift {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-50%, -2%, 0) scale(1.04);
+  }
+}
+
+@keyframes location-pin-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 8px rgba(159, 232, 208, 0.18),
+      0 0 40px rgba(159, 232, 208, 0.45);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 14px rgba(159, 232, 208, 0.1),
+      0 0 56px rgba(159, 232, 208, 0.65);
+  }
+}
+
+@keyframes location-radar {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0;
+  }
+}
+
+.orbit-tag-float {
+  animation: orbit-tag-float 4.8s ease-in-out infinite;
+}
+
+.freedom-video {
+  animation: freedom-video-ken 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.opensource-video {
+  animation: opensource-video-ken 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.quote-video {
+  animation: quote-video-ken 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.quote-peak {
+  font-size: clamp(5.5rem, 22vw, 14rem);
+  animation: quote-peak-pulse 4.5s ease-in-out infinite;
+}
+
+.quote-watermark {
+  animation: quote-watermark-drift 14s ease-in-out infinite;
+}
+
+.opensource-signal-track {
+  animation: marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.location-pin-core {
+  animation: location-pin-breathe 2.8s ease-in-out infinite;
+}
+
+.location-ring {
+  animation: location-radar 2.8s ease-out infinite;
+
+  &--2 {
+    animation-delay: 0.9s;
+  }
+
+  &--3 {
+    animation-delay: 1.8s;
+  }
+}
+
+.location-map {
+  pointer-events: none;
+}
+
+.freedom-dest-track {
+  animation: marquee 48s linear infinite;
+  will-change: transform;
+}
+
+.story-para {
+  em {
+    font-style: normal;
+    color: #d7a35b;
+  }
+
+  strong {
+    font-weight: 500;
+    color: #f5efe6;
+    padding: 0 0.2em;
+    background: linear-gradient(180deg, transparent 64%, rgba(83, 157, 253, 0.38) 64%);
+  }
+}
+
+.story-keyword {
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
+
+  &--active {
+    color: #d7a35b;
+    -webkit-text-stroke: 0;
+  }
+
+  @media (max-width: 1023px) {
+    font-size: clamp(2.4rem, 12vw, 3.6rem);
+  }
+}
+
+.gallery-track {
+  animation: gallery-marquee var(--gallery-duration, 32s) linear infinite;
+  will-change: transform;
+
+  &-reverse {
+    animation-direction: reverse;
+  }
+}
+
+.gallery-card {
+  --gallery-tilt: 0deg;
+  animation: gallery-card-bob var(--gallery-bob, 4.6s) ease-in-out infinite;
+  animation-delay: var(--gallery-delay, 0s);
+  will-change: transform;
+
+  img {
+    animation: gallery-image-ken var(--gallery-ken, 12s) ease-in-out infinite;
+    animation-delay: var(--gallery-delay, 0s);
+  }
+
+  &:hover {
+    z-index: 30;
+    animation: none;
+    transform: translate3d(0, -36px, 0) rotate(0deg) scale(1.14);
+
+    img {
+      animation: none;
+      transform: scale(1.18);
+    }
+  }
+}
+
+.gallery-stage:hover {
+  .gallery-track {
+    animation-play-state: paused;
+  }
+
+  .gallery-card,
+  .gallery-card img {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './globals.scss';
 
 export const metadata: Metadata = {
   title: '刘宇阳 · 一个平凡却炽热的人',
