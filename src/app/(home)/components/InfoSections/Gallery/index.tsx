@@ -14,24 +14,15 @@ const galleryImgs = [
 
 const tilts = [-7, 4, -3, 8, -5, 6, -4, 3] as const;
 
-function GalleryCard({
-  src,
-  index,
-  size,
-}: {
-  src: string;
-  index: number;
-  size: 'lg' | 'sm';
-}) {
+function GalleryCard({ src, index, size }: { src: string; index: number; size: 'lg' | 'sm' }) {
   const tilt = tilts[index % tilts.length];
   const isLg = size === 'lg';
 
   return (
     <div
-      className={`gallery-card group relative cursor-pointer overflow-hidden rounded-[28px] border border-white/12 bg-white/[0.04] shadow-[0_24px_60px_rgba(0,0,0,0.45)] ${isLg
-        ? 'h-[240px] w-[340px] md:h-[300px] md:w-[440px]'
-        : 'h-[200px] w-[300px] md:h-[250px] md:w-[380px]'
-        }`}
+      className={`gallery-card group relative cursor-pointer overflow-hidden rounded-[28px] border border-white/12 bg-white/[0.04] shadow-[0_24px_60px_rgba(0,0,0,0.45)] ${
+        isLg ? 'h-[240px] w-[340px] md:h-[300px] md:w-[440px]' : 'h-[200px] w-[300px] md:h-[250px] md:w-[380px]'
+      }`}
       style={
         {
           '--gallery-tilt': `${tilt}deg`,
@@ -41,25 +32,17 @@ function GalleryCard({
         } as CSSProperties
       }
     >
-      <Image
-        src={src}
-        alt={`ThriveX 界面 ${index + 1}`}
-        fill
-        sizes={isLg ? '(min-width: 1024px) 440px, 340px' : '(min-width: 1024px) 380px, 300px'}
-        className="object-cover"
-      />
+      <Image src={src} alt={`ThriveX 界面 ${index + 1}`} fill sizes={isLg ? '(min-width: 1024px) 440px, 340px' : '(min-width: 1024px) 380px, 300px'} className="object-cover" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,6,8,0.02),rgba(5,6,8,0.42))]" />
       <div className="absolute inset-0 opacity-0 ring-1 ring-inset ring-[#9fe8d0]/40 transition-opacity duration-300 group-hover:opacity-100" />
       <div className="absolute bottom-0 left-0 right-0 translate-y-4 p-4 opacity-0 transition-[opacity,transform] duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
-        <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#9fe8d0]">
-          ThriveX · Shot {String((index % 8) + 1).padStart(2, '0')}
-        </span>
+        <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#9fe8d0]">ThriveX · Shot {String((index % 8) + 1).padStart(2, '0')}</span>
       </div>
     </div>
   );
 }
 
-export function HomePageGallery() {
+export function Gallery() {
   const topRow = [...galleryImgs, ...galleryImgs];
   const bottomRow = [...galleryImgs].reverse().concat([...galleryImgs].reverse());
 
@@ -72,16 +55,13 @@ export function HomePageGallery() {
           <p data-section-title className="text-[11px] font-semibold uppercase tracking-[0.34em] text-[#9fe8d0]">
             Project
           </p>
-          <h2 data-section-title className="mt-4 max-w-2xl text-4xl font-black leading-[0.92] tracking-[-0.06em] text-white md:text-6xl">
+          <h2 data-section-title className="mt-4 max-w-2xl text-4xl font-black leading-[1.12] tracking-[-0.06em] text-white md:text-6xl">
             这是我迄今为止投入时间和精力最多的项目。
           </h2>
         </div>
       </div>
 
-      <div
-        data-reveal
-        className="gallery-stage relative overflow-hidden py-12 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] md:py-16"
-      >
+      <div data-reveal className="gallery-stage relative overflow-hidden py-12 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] md:py-16">
         <div className="origin-center rotate-[-2.8deg]">
           <div className="gallery-track flex w-max gap-5 md:gap-7" style={{ '--gallery-duration': '26s' } as CSSProperties}>
             {topRow.map((src, index) => (
@@ -91,10 +71,7 @@ export function HomePageGallery() {
         </div>
 
         <div className="mt-[-1.75rem] origin-center rotate-[2.4deg] md:mt-[-2.5rem]">
-          <div
-            className="gallery-track gallery-track-reverse flex w-max gap-5 md:gap-7"
-            style={{ '--gallery-duration': '34s' } as CSSProperties}
-          >
+          <div className="gallery-track gallery-track-reverse flex w-max gap-5 md:gap-7" style={{ '--gallery-duration': '34s' } as CSSProperties}>
             {bottomRow.map((src, index) => (
               <GalleryCard key={`${src}-r-${index}`} src={src} index={index} size="sm" />
             ))}
