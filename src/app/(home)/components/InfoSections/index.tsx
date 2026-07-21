@@ -10,6 +10,7 @@ import { OpenSource } from './OpenSource';
 import { PhotoWall } from './PhotoWall';
 import { Quote } from './Quote';
 // import { Skills } from './Skills';
+import { Sponsor } from './Sponsor';
 import { Story } from './Story';
 import { Wall } from './Wall';
 // import { Works } from './Works';
@@ -37,6 +38,7 @@ export async function InfoSections() {
       <Gallery />
       {/* <Works /> */}
       {/* <Skills /> */}
+      <Sponsor />
       <Wall walls={walls} />
       <Quote />
       <Milestone milestones={milestones} />
