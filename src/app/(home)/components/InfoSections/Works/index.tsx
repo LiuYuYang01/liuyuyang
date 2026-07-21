@@ -15,7 +15,6 @@ export function Works() {
     <section id="works" data-section className="px-4 py-20 md:px-8 md:py-28">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <SectionTitle
-          label="05 — Works"
           title={
             <>
               我的作品<em className="font-normal text-[#d7a35b]">.</em>

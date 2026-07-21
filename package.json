@@ -2,9 +2,10 @@
  "name": "liuyuyang-homepage",
  "version": "0.1.0",
  "private": true,
- "scripts": {
+  "scripts": {
   "dev": "next dev --turbopack",
   "build": "next build --turbopack",
+  "postbuild": "node scripts/copy-standalone-assets.mjs",
   "start": "next start",
   "lint": "eslint"
  },

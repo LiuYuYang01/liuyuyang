@@ -12,31 +12,36 @@ const galleryImgs = [
   'https://bu.dusays.com/2025/08/09/6896240e1153a.jpg',
 ];
 
-const tilts = [-7, 4, -3, 8, -5, 6, -4, 3] as const;
-
 function GalleryCard({ src, index, size }: { src: string; index: number; size: 'lg' | 'sm' }) {
-  const tilt = tilts[index % tilts.length];
   const isLg = size === 'lg';
 
   return (
     <div
-      className={`gallery-card group relative cursor-pointer overflow-hidden rounded-[28px] border border-white/12 bg-white/[0.04] shadow-[0_24px_60px_rgba(0,0,0,0.45)] ${
-        isLg ? 'h-[240px] w-[340px] md:h-[300px] md:w-[440px]' : 'h-[200px] w-[300px] md:h-[250px] md:w-[380px]'
-      }`}
+      className={`gallery-card-shell relative ${isLg ? 'h-[240px] w-[340px] md:h-[300px] md:w-[440px]' : 'h-[200px] w-[300px] md:h-[250px] md:w-[380px]'}`}
       style={
         {
-          '--gallery-tilt': `${tilt}deg`,
           '--gallery-delay': `${(index % 8) * 0.28}s`,
           '--gallery-bob': `${3.8 + (index % 5) * 0.45}s`,
           '--gallery-ken': `${10 + (index % 4) * 2.5}s`,
         } as CSSProperties
       }
     >
-      <Image src={src} alt={`ThriveX 界面 ${index + 1}`} fill sizes={isLg ? '(min-width: 1024px) 440px, 340px' : '(min-width: 1024px) 380px, 300px'} className="object-cover" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,6,8,0.02),rgba(5,6,8,0.42))]" />
-      <div className="absolute inset-0 opacity-0 ring-1 ring-inset ring-[#9fe8d0]/40 transition-opacity duration-300 group-hover:opacity-100" />
-      <div className="absolute bottom-0 left-0 right-0 translate-y-4 p-4 opacity-0 transition-[opacity,transform] duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
-        <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#9fe8d0]">ThriveX · Shot {String((index % 8) + 1).padStart(2, '0')}</span>
+      <div className="gallery-card group relative h-full w-full cursor-pointer overflow-hidden rounded-[28px] border border-white/12 bg-[#0a0c10] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+        <Image
+          src={src}
+          alt={`ThriveX 界面 ${index + 1}`}
+          fill
+          quality={90}
+          sizes={isLg ? '(min-width: 1024px) 720px, 520px' : '(min-width: 1024px) 620px, 460px'}
+          className="object-cover object-center"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,6,8,0.02),rgba(5,6,8,0.42))]" />
+        <div className="pointer-events-none absolute inset-0 opacity-0 ring-1 ring-inset ring-[#9fe8d0]/40 transition-opacity duration-300 group-hover:opacity-100" />
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 translate-y-4 p-4 opacity-0 transition-[opacity,transform] duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+          <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#9fe8d0]">
+            ThriveX · Shot {String((index % 8) + 1).padStart(2, '0')}
+          </span>
+        </div>
       </div>
     </div>
   );
@@ -56,7 +61,8 @@ export function Gallery() {
             Project
           </p>
           <h2 data-section-title className="mt-4 max-w-2xl text-4xl font-black leading-[1.12] tracking-[-0.06em] text-white md:text-6xl">
-            这是我迄今为止投入时间和精力最多的项目。
+            这是我迄今为止投入<em className="font-normal not-italic text-[#9fe8d0]"> 时间和精力 </em>
+            最多的<em className="font-normal not-italic text-[#d7a35b]"> 项目</em>。
           </h2>
         </div>
       </div>

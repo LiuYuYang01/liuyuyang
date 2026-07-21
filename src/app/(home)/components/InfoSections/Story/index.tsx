@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 
 const KEYWORDS = ['热爱', '全局', '全栈', '架构师'] as const;
 
@@ -51,10 +52,22 @@ const PARAGRAPHS = [
 ] as const;
 
 const STEP_COUNT = PARAGRAPHS.length;
+const LAST_STEP = STEP_COUNT - 1;
+/** 切页占用屏数；末尾再留一点缓冲便于松手离开 */
+const SCROLL_SCREENS = LAST_STEP + 0.25;
+
+function progressToStep(progress: number) {
+  const storyProgress = Math.min(1, (progress * SCROLL_SCREENS) / LAST_STEP);
+  return Math.min(LAST_STEP, Math.max(0, Math.round(storyProgress * LAST_STEP)));
+}
+
+function stepToProgress(step: number) {
+  return (step / LAST_STEP) * (LAST_STEP / SCROLL_SCREENS);
+}
 
 export function Story() {
   const [active, setActive] = useState(0);
-  const [hovered, setHovered] = useState<number | null>(null);
+  const [kwHover, setKwHover] = useState<number | null>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -63,18 +76,21 @@ export function Story() {
   const watermarkRef = useRef<HTMLParagraphElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const pinRef = useRef<ScrollTrigger | null>(null);
-
-  const highlight = hovered ?? active;
+  const activeRef = useRef(0);
+  const scrollingToRef = useRef<number | null>(null);
+  const reduceMotionRef = useRef(false);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      setReduceMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      reduceMotionRef.current = reduced;
+      setReduceMotion(reduced);
     });
     return () => cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
     const section = sectionRef.current;
     if (!section) return;
 
@@ -87,31 +103,35 @@ export function Story() {
         return;
       }
 
-      gsap.set(paras, { autoAlpha: 0, y: 28 });
-      gsap.set(paras[0], { autoAlpha: 1, y: 0 });
+      gsap.set(paras, { autoAlpha: 0, y: 24, pointerEvents: 'none' });
+      gsap.set(paras[0], { autoAlpha: 1, y: 0, pointerEvents: 'auto' });
 
-      // 每一页对应约一屏滚动距离，滚完四页后自动松手继续往下
+      // (n-1) 屏切页 + 少量缓冲，末页后顺畅松手
       const st = ScrollTrigger.create({
         id: 'story-pin',
         trigger: section,
         start: 'top top',
-        end: () => `+=${Math.round(window.innerHeight * STEP_COUNT)}`,
+        end: () => `+=${Math.round(window.innerHeight * SCROLL_SCREENS)}`,
         pin: true,
-        scrub: 0.2,
+        scrub: 0.45,
         anticipatePin: 1,
         invalidateOnRefresh: true,
-        snap: {
-          snapTo: (progress) => Math.round(progress * (STEP_COUNT - 1)) / (STEP_COUNT - 1),
-          duration: 0.35,
-          delay: 0.02,
-          ease: 'power2.out',
-        },
         onUpdate: (self) => {
-          const index = Math.min(STEP_COUNT - 1, Math.round(self.progress * (STEP_COUNT - 1)));
-          setActive((prev) => (prev === index ? prev : index));
+          const index = progressToStep(self.progress);
           if (progressRef.current) {
-            gsap.set(progressRef.current, { scaleY: self.progress });
+            const storyProgress = Math.min(1, (self.progress * SCROLL_SCREENS) / LAST_STEP);
+            gsap.set(progressRef.current, { scaleY: storyProgress });
           }
+          if (scrollingToRef.current !== null) {
+            if (index === scrollingToRef.current) {
+              scrollingToRef.current = null;
+            } else {
+              return;
+            }
+          }
+          if (activeRef.current === index) return;
+          activeRef.current = index;
+          setActive(index);
         },
       });
 
@@ -133,47 +153,89 @@ export function Story() {
     const isLg = window.matchMedia('(min-width: 1024px)').matches;
 
     paras.forEach((para, index) => {
-      const on = index === highlight;
+      const on = index === active;
       gsap.to(para, {
         autoAlpha: on ? 1 : 0,
-        y: on ? 0 : 28,
-        duration: 0.45,
+        y: on ? 0 : index < active ? -18 : 24,
+        pointerEvents: on ? 'auto' : 'none',
+        duration: 0.5,
         ease: 'power3.out',
         overwrite: 'auto',
       });
     });
 
     keywords.forEach((kw, index) => {
-      const on = index === highlight;
+      const on = index === active;
+      const soft = kwHover === index && !on;
       gsap.to(kw, {
-        x: on && isLg ? -18 : 0,
-        scale: on ? 1.1 : 0.92,
-        opacity: on ? 1 : 0.3,
-        duration: 0.4,
-        ease: 'power3.out',
+        x: on && isLg ? -14 : 0,
+        scale: on ? 1.08 : soft ? 1.02 : 0.94,
+        opacity: on ? 1 : soft ? 0.55 : 0.28,
+        duration: 0.35,
+        ease: 'power2.out',
         overwrite: 'auto',
       });
       kw.classList.toggle('story-keyword--active', on);
     });
 
     if (watermark) {
-      watermark.textContent = KEYWORDS[highlight];
-      gsap.fromTo(
-        watermark,
-        { autoAlpha: 0, y: 20, scale: 0.96 },
-        { autoAlpha: 1, y: 0, scale: 1, duration: 0.45, ease: 'power3.out', overwrite: true },
-      );
+      watermark.textContent = KEYWORDS[active];
+      gsap.to(watermark, {
+        autoAlpha: 1,
+        duration: 0.35,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      });
     }
-  }, [highlight, reduceMotion]);
+  }, [active, kwHover, reduceMotion]);
 
   const goToStep = (index: number) => {
-    setActive(index);
+    const next = Math.min(LAST_STEP, Math.max(0, index));
+    setActive(next);
+    activeRef.current = next;
+    setKwHover(null);
+
+    if (reduceMotionRef.current) return;
+
     const st = pinRef.current ?? ScrollTrigger.getById('story-pin');
     if (!st) return;
-    const progress = index / (STEP_COUNT - 1);
+
+    scrollingToRef.current = next;
+    const progress = LAST_STEP === 0 ? 0 : stepToProgress(next);
     const top = st.start + (st.end - st.start) * progress;
-    window.scrollTo({ top, behavior: 'smooth' });
+
+    gsap.to(window, {
+      scrollTo: { y: top, autoKill: true },
+      duration: 0.7,
+      ease: 'power2.inOut',
+      overwrite: 'auto',
+      onComplete: () => {
+        scrollingToRef.current = null;
+      },
+    });
   };
+
+  useEffect(() => {
+    if (reduceMotion) return;
+
+    const onKey = (e: KeyboardEvent) => {
+      const st = pinRef.current;
+      if (!st?.isActive) return;
+      const cur = activeRef.current;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') {
+        if (cur >= LAST_STEP) return;
+        e.preventDefault();
+        goToStep(cur + 1);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        if (cur <= 0) return;
+        e.preventDefault();
+        goToStep(cur - 1);
+      }
+    };
+
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [reduceMotion]);
 
   return (
     <section
@@ -224,10 +286,8 @@ export function Story() {
                 ref={(el) => {
                   parasRef.current[index] = el;
                 }}
-                onMouseEnter={() => setHovered(index)}
-                onMouseLeave={() => setHovered(null)}
-                onClick={() => goToStep(index)}
-                className={`story-para max-w-3xl cursor-pointer pl-0 text-[clamp(1.4rem,2.7vw,2.4rem)] font-light leading-[1.4] tracking-[-0.02em] text-white/85 md:pl-8 ${
+                aria-hidden={reduceMotion ? undefined : index !== active}
+                className={`story-para max-w-3xl pl-0 text-[clamp(1.4rem,2.7vw,2.4rem)] font-light leading-[1.4] tracking-[-0.02em] text-white/85 md:pl-8 ${
                   reduceMotion ? 'relative' : 'absolute inset-x-0 top-0'
                 }`}
               >
@@ -251,9 +311,12 @@ export function Story() {
                   keywordsRef.current[index] = el;
                 }}
                 onClick={() => goToStep(index)}
-                onMouseEnter={() => setHovered(index)}
-                onMouseLeave={() => setHovered(null)}
-                aria-pressed={highlight === index}
+                onMouseEnter={() => setKwHover(index)}
+                onMouseLeave={() => setKwHover(null)}
+                onFocus={() => setKwHover(index)}
+                onBlur={() => setKwHover(null)}
+                aria-current={active === index ? 'step' : undefined}
+                aria-label={`第 ${index + 1} 段：${word}`}
                 className="story-keyword origin-left cursor-pointer border-0 bg-transparent p-0 text-left font-light italic leading-[0.92] tracking-[-0.05em]"
               >
                 {word}
@@ -262,9 +325,26 @@ export function Story() {
           </div>
         </div>
 
-        <p className="mt-10 text-[11px] uppercase tracking-[0.24em] text-white/35 md:mt-14">
-          滚动翻页 · {active + 1}/{STEP_COUNT} · {KEYWORDS[active]}
-        </p>
+        <div className="mt-10 flex items-center gap-4 md:mt-14">
+          <div className="flex items-center gap-2" role="tablist" aria-label="故事进度">
+            {KEYWORDS.map((word, index) => (
+              <button
+                key={word}
+                type="button"
+                role="tab"
+                aria-selected={active === index}
+                aria-label={word}
+                onClick={() => goToStep(index)}
+                className={`h-1.5 cursor-pointer rounded-full ${
+                  active === index ? 'w-7 bg-[#d7a35b]' : 'w-1.5 bg-white/25 hover:bg-white/45'
+                }`}
+              />
+            ))}
+          </div>
+          <p className="text-[11px] uppercase tracking-[0.24em] text-white/35">
+            滚动翻页 · {active + 1}/{STEP_COUNT} · {KEYWORDS[active]}
+          </p>
+        </div>
       </div>
     </section>
   );

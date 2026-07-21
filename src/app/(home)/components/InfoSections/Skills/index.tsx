@@ -31,7 +31,6 @@ export function Skills() {
   return (
     <section id="skills" data-section className="px-4 py-20 md:px-8 md:py-28">
       <SectionTitle
-        label="07 — Skills"
         title={
           <>
             我的 <em className="font-normal text-[#d7a35b]">技术栈</em>

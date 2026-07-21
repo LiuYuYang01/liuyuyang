@@ -72,22 +72,22 @@ img {
 @keyframes gallery-card-bob {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) rotate(var(--gallery-tilt, 0deg)) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 
   50% {
-    transform: translate3d(0, -22px, 0) rotate(var(--gallery-tilt, 0deg)) scale(1.06);
+    transform: translate3d(0, -14px, 0);
   }
 }
 
 @keyframes gallery-image-ken {
   0%,
   100% {
-    transform: scale(1.1) translate3d(0, 0, 0);
+    transform: scale(1.12) translate3d(0, 0, 0);
   }
 
   50% {
-    transform: scale(1.28) translate3d(-3%, 2%, 0);
+    transform: scale(1.2) translate3d(-1.2%, 0.8%, 0);
   }
 }
 
@@ -282,26 +282,40 @@ img {
   }
 }
 
+.gallery-card-shell {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover,
+  &:focus-within {
+    z-index: 30;
+    transform: translate3d(0, -28px, 0) scale(1.08);
+
+    .gallery-card {
+      animation-play-state: paused;
+    }
+
+    img {
+      animation: none;
+      transform: scale(1.16);
+    }
+  }
+}
+
 .gallery-card {
-  --gallery-tilt: 0deg;
   animation: gallery-card-bob var(--gallery-bob, 4.6s) ease-in-out infinite;
   animation-delay: var(--gallery-delay, 0s);
   will-change: transform;
 
   img {
+    position: absolute !important;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: center;
     animation: gallery-image-ken var(--gallery-ken, 12s) ease-in-out infinite;
     animation-delay: var(--gallery-delay, 0s);
-  }
-
-  &:hover {
-    z-index: 30;
-    animation: none;
-    transform: translate3d(0, -36px, 0) rotate(0deg) scale(1.14);
-
-    img {
-      animation: none;
-      transform: scale(1.18);
-    }
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 

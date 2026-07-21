@@ -39,10 +39,10 @@ export function Hero() {
           </div>
           <div data-hero-meta className="mt-7 max-w-2xl space-y-5 text-sm leading-7 text-white/62 md:text-base md:leading-8">
             <p>
-              我是一名02年的 <strong className="text-white">前端工程师</strong>。
+              我是一名02年的 <strong className="text-white">全栈工程师</strong>。
             </p>
             <p>
-              我的梦想是做一名 <strong className="text-white">技术顶尖的架构师</strong>，奈何学历太低。半山腰风景很美，然而我还是更想到山顶去看看。
+            一直对网站开发领域很感兴趣，<strong className="text-white">从小就希望有一个属于自己的网站</strong>，在17年时候成功进入站长圈，并通过各种自学，以及各种折腾，才有了你现在看到的这个网站
             </p>
           </div>
           <div data-hero-meta className="mt-9 flex flex-wrap gap-3">
@@ -56,7 +56,7 @@ export function Hero() {
           <div data-hero-meta className="mt-12 grid gap-3 text-[11px] uppercase tracking-[0.22em] text-white/42 sm:grid-cols-4">
             <div className="rounded-[18px] border border-white/10 bg-white/4 p-4">
               <span className="block text-white/68">角色</span>
-              <strong className="mt-2 block text-sm tracking-normal text-white">前端 / 全栈</strong>
+              <strong className="mt-2 block text-sm tracking-normal text-white">前端 / 后端</strong>
             </div>
             <div className="rounded-[18px] border border-white/10 bg-white/4 p-4">
               <span className="block text-white/68">坐标</span>
