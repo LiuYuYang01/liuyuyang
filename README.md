@@ -1,8 +1,6 @@
-## 项目预览
+**项目预览：** https://my.liuyuyang.net
 
-**网站：** https://my.liuyuyang.net
-
-**作者网站：** https://liuyuyang.net
+**作者博客：** https://liuyuyang.net
 
 
 
