@@ -1,10 +1,12 @@
 'use client';
 
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { flushSync } from 'react-dom';
 import Image from 'next/image';
 
 import PhotoPreview, { type PhotoItem } from '@/components/PhotoPreview';
 
+import { capturePolaroid, playPolaroidMotion } from './polaroidMotion';
 import './photo-wall.scss';
 
 type Slot = {
@@ -38,6 +40,27 @@ const SLOTS: Slot[] = [
 
 const MARQUEE_TILTS = [-11, 4, -7] as const;
 
+type Preview = {
+  index: number;
+  originIndex: number;
+  trigger: HTMLButtonElement;
+  thumb?: string;
+  aspectRatio: number;
+};
+
+function getPolaroid(button: HTMLButtonElement) {
+  return button.querySelector<HTMLElement>('.photo-wall-polaroid') ?? button;
+}
+
+function isVisible(button: HTMLButtonElement) {
+  const { top, right, bottom, left, width, height } = getPolaroid(button).getBoundingClientRect();
+  return width > 0 && height > 0 && right > 0 && bottom > 0 && left < window.innerWidth && top < window.innerHeight;
+}
+
+function prefersMotion() {
+  return window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+}
+
 function buildMarqueeRows(photos: string[]) {
   const rows = [0, 1, 2].map((row) => photos.filter((_, i) => i % 3 === row));
   return rows.map((row) => {
@@ -49,27 +72,76 @@ function buildMarqueeRows(photos: string[]) {
 }
 
 export function PhotoWall({ photos }: { photos: string[] }) {
-  const [previewOpen, setPreviewOpen] = useState(false);
-  const [previewIndex, setPreviewIndex] = useState(0);
+  const wallRef = useRef<HTMLElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const cancelMotionRef = useRef<(() => void) | null>(null);
+  const closingRef = useRef(false);
+  const [preview, setPreview] = useState<Preview | null>(null);
+
+  useEffect(() => () => cancelMotionRef.current?.(), []);
+
+  if (!photos.length) return null;
 
   const previewPhotos: PhotoItem[] = photos.map((url, index) => ({
     id: String(index),
     url,
+    thumb: preview?.originIndex === index ? preview.thumb : undefined,
+    aspectRatio: preview?.originIndex === index ? preview.aspectRatio : undefined,
     alt: '相册照片',
   }));
 
   const collage = photos.slice(0, SLOTS.length);
   const marqueeRows = buildMarqueeRows(photos);
 
-  const openAt = (index: number) => {
-    setPreviewIndex(index);
-    setPreviewOpen(true);
+  const openAt = (index: number, trigger: HTMLButtonElement) => {
+    const wall = wallRef.current;
+    if (!wall || preview) return;
+
+    const frame = getPolaroid(trigger);
+    const image = frame.querySelector('img');
+    const thumb = image?.complete && image.naturalHeight ? image.currentSrc : undefined;
+    const aspectRatio = image?.naturalHeight ? image.naturalWidth / image.naturalHeight : 4 / 3;
+    const scrollbarVisible = window.innerWidth > document.documentElement.clientWidth;
+    wall.setAttribute('data-preview-active', scrollbarVisible ? 'reserve-scrollbar' : '');
+    const animate = prefersMotion();
+    const card = animate ? capturePolaroid(frame) : null;
+    flushSync(() => setPreview({ index, originIndex: index, trigger, thumb, aspectRatio }));
+
+    if (animate && dialogRef.current) {
+      cancelMotionRef.current = playPolaroidMotion(dialogRef.current, card, false, () => {
+        cancelMotionRef.current = null;
+      });
+    }
   };
 
-  if (!photos.length) return null;
+  const closePreview = () => {
+    const wall = wallRef.current;
+    if (!wall || !preview || closingRef.current) return;
+
+    closingRef.current = true;
+    cancelMotionRef.current?.();
+
+    const target = preview.index === preview.originIndex && isVisible(preview.trigger)
+      ? preview.trigger
+      : Array.from(wall.querySelectorAll<HTMLButtonElement>(`[data-photo-index="${preview.index}"]`)).find(isVisible);
+    const frame = target ? getPolaroid(target) : undefined;
+
+    const finish = () => {
+      flushSync(() => setPreview(null));
+      wall.removeAttribute('data-preview-active');
+      cancelMotionRef.current = null;
+      closingRef.current = false;
+      (target ?? preview.trigger).focus({ preventScroll: true });
+    };
+    if (dialogRef.current && prefersMotion()) {
+      cancelMotionRef.current = playPolaroidMotion(dialogRef.current, frame ? capturePolaroid(frame) : null, true, finish);
+    } else {
+      finish();
+    }
+  };
 
   return (
-    <section id="frames" data-section className="photo-wall relative min-h-[100svh] overflow-hidden py-20 md:py-0">
+    <section ref={wallRef} id="frames" data-section className="photo-wall relative min-h-[100svh] overflow-hidden py-20 md:py-0">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_20%,rgba(215,163,91,0.16),transparent_42%)]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_70%,rgba(159,232,208,0.12),transparent_46%)]" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(5,6,8,0.55)_100%)]" />
@@ -117,7 +189,9 @@ export function PhotoWall({ photos }: { photos: string[] }) {
                   '--pw-bob': `${slot.bob}s`,
                 } as CSSProperties
               }
-              onClick={() => openAt(index)}
+              data-photo-index={index}
+              onClick={(event) => openAt(index, event.currentTarget)}
+              aria-haspopup="dialog"
               aria-label={`查看照片 ${index + 1}`}
             >
               <span className="photo-wall-lift block">
@@ -164,7 +238,9 @@ export function PhotoWall({ photos }: { photos: string[] }) {
                     key={`${rowIndex}-${itemIndex}`}
                     type="button"
                     className="photo-wall-polaroid relative h-[200px] w-[260px] shrink-0 cursor-pointer overflow-hidden rounded-[4px] border-0 bg-[#f3eee4] p-2 pb-7 shadow-[0_18px_50px_rgba(0,0,0,0.5)]"
-                    onClick={() => openAt(Math.max(globalIndex, 0))}
+                    data-photo-index={globalIndex}
+                    onClick={(event) => openAt(globalIndex, event.currentTarget)}
+                    aria-haspopup="dialog"
                     aria-label={`查看照片 ${globalIndex + 1}`}
                   >
                     <span className="relative block h-full w-full overflow-hidden">
@@ -192,13 +268,16 @@ export function PhotoWall({ photos }: { photos: string[] }) {
         </a>
       </div>
 
-      <PhotoPreview
-        open={previewOpen}
-        photos={previewPhotos}
-        index={previewIndex}
-        onClose={() => setPreviewOpen(false)}
-        onIndexChange={setPreviewIndex}
-      />
+      {preview && (
+        <PhotoPreview
+          open
+          photos={previewPhotos}
+          index={preview.index}
+          onClose={closePreview}
+          onIndexChange={(index) => setPreview((current) => current && { ...current, index })}
+          dialogRef={dialogRef}
+        />
+      )}
     </section>
   );
 }

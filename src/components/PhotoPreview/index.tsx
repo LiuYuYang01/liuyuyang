@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type Ref } from 'react';
 import { FiChevronLeft, FiChevronRight, FiRotateCcw, FiRotateCw, FiX, FiZoomIn, FiZoomOut } from 'react-icons/fi';
 
 export type PhotoItem = {
@@ -8,6 +8,7 @@ export type PhotoItem = {
   url: string;
   thumb?: string;
   alt?: string;
+  aspectRatio?: number;
 };
 
 type PhotoPreviewProps = {
@@ -16,6 +17,7 @@ type PhotoPreviewProps = {
   index?: number;
   onClose: () => void;
   onIndexChange?: (index: number) => void;
+  dialogRef?: Ref<HTMLDivElement>;
 };
 
 const preloadedUrls = new Set<string>();
@@ -27,10 +29,12 @@ function preloadImage(url: string) {
   img.src = url;
 }
 
-export default function PhotoPreview({ open, photos, index = 0, onClose, onIndexChange }: PhotoPreviewProps) {
+export default function PhotoPreview({ open, photos, index = 0, onClose, onIndexChange, dialogRef }: PhotoPreviewProps) {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [rotation, setRotation] = useState(0);
   const [scale, setScale] = useState(1);
   const [currentIndex, setCurrentIndex] = useState(index);
+  const [decodedUrl, setDecodedUrl] = useState('');
 
   const boundedIndex = Math.min(Math.max(index, 0), Math.max(photos.length - 1, 0));
 
@@ -44,6 +48,10 @@ export default function PhotoPreview({ open, photos, index = 0, onClose, onIndex
 
   const activeIndex = Math.min(Math.max(currentIndex, 0), Math.max(photos.length - 1, 0));
   const activePhoto = photos[activeIndex];
+  const activeUrl = activePhoto?.url;
+  const activeThumb = dialogRef ? activePhoto?.thumb : undefined;
+  const photoAspectRatio = dialogRef ? activePhoto?.aspectRatio : undefined;
+  const hasPhotos = photos.length > 0;
   const hasMultiple = photos.length > 1;
 
   const setIndex = useCallback(
@@ -75,6 +83,29 @@ export default function PhotoPreview({ open, photos, index = 0, onClose, onIndex
   }, [open, photos]);
 
   useEffect(() => {
+    if (!open || !activeUrl || !activeThumb) return;
+    const image = new Image();
+    image.src = activeUrl;
+    let active = true;
+    void image.decode().then(() => {
+      if (active) setDecodedUrl(activeUrl);
+    }, () => {});
+    return () => {
+      active = false;
+    };
+  }, [open, activeUrl, activeThumb]);
+
+  useEffect(() => {
+    if (!open || !hasPhotos) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    if (dialogRef) closeButtonRef.current?.focus({ preventScroll: true });
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open, hasPhotos, dialogRef]);
+
+  useEffect(() => {
     if (!open) return;
 
     const onKey = (e: KeyboardEvent) => {
@@ -83,12 +114,8 @@ export default function PhotoPreview({ open, photos, index = 0, onClose, onIndex
       if (e.key === 'ArrowRight') goNext();
     };
 
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKey);
-    };
+    return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose, goPrev, goNext]);
 
   const onImageWheel = (e: React.WheelEvent<HTMLDivElement>) => {
@@ -103,8 +130,8 @@ export default function PhotoPreview({ open, photos, index = 0, onClose, onIndex
   if (!open || !photos.length || !activePhoto) return null;
 
   return (
-    <div className="fixed inset-0 z-200 flex items-center justify-center bg-black/92" onClick={onClose} role="dialog" aria-modal aria-label="图片预览">
-      <button type="button" onClick={onClose} className="absolute right-5 top-5 z-10 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/80 transition-colors hover:text-white" aria-label="关闭预览">
+    <div ref={dialogRef} className="fixed inset-0 z-200 flex items-center justify-center bg-black/92" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} role="dialog" aria-modal aria-label="图片预览">
+      <button ref={closeButtonRef} type="button" onClick={onClose} className="absolute right-5 top-5 z-10 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/10 text-white/80 hover:text-white" aria-label="关闭预览">
         <FiX className="size-5" />
       </button>
 
@@ -115,7 +142,7 @@ export default function PhotoPreview({ open, photos, index = 0, onClose, onIndex
             e.stopPropagation();
             goPrev();
           }}
-          className="absolute left-5 top-1/2 z-10 inline-flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-neutral-800/45 text-2xl text-white transition-colors hover:bg-neutral-800/60"
+          className="absolute left-5 top-1/2 z-10 inline-flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-neutral-800/45 text-2xl text-white hover:bg-neutral-800/60"
           aria-label="上一张"
         >
           <FiChevronLeft />
@@ -129,43 +156,53 @@ export default function PhotoPreview({ open, photos, index = 0, onClose, onIndex
             e.stopPropagation();
             goNext();
           }}
-          className="absolute right-5 top-1/2 z-10 inline-flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-neutral-800/45 text-2xl text-white transition-colors hover:bg-neutral-800/60"
+          className="absolute right-5 top-1/2 z-10 inline-flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/30 bg-neutral-800/45 text-2xl text-white hover:bg-neutral-800/60"
           aria-label="下一张"
         >
           <FiChevronRight />
         </button>
       ) : null}
 
-      <div onWheel={onImageWheel} onClick={(e) => e.stopPropagation()} className="relative z-2 flex h-[min(760px,calc(100vh-130px))] w-[min(1040px,calc(100vw-96px))] items-center justify-center">
+      <div onWheel={onImageWheel} onClick={(e) => e.stopPropagation()} className="relative z-2 flex h-[min(760px,calc(100vh-130px))] w-[min(1040px,calc(100vw-96px))] items-center justify-center [container-type:size]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={activePhoto.url} alt={activePhoto.alt || ''} className="h-full w-full select-none object-contain" style={{ transform: `rotate(${rotation}deg) scale(${scale})` }} draggable={false} />
+        <img
+          src={activeThumb && decodedUrl !== activeUrl ? activeThumb : activePhoto.url}
+          alt={activePhoto.alt || ''}
+          className={`select-none object-contain ${dialogRef ? 'max-h-full max-w-full' : 'h-full w-full'}`}
+          style={{
+            transform: `rotate(${rotation}deg) scale(${scale})`,
+            aspectRatio: photoAspectRatio,
+            width: photoAspectRatio ? `min(100cqw, ${photoAspectRatio * 100}cqh)` : undefined,
+          }}
+          draggable={false}
+        />
       </div>
 
       <div onClick={(e) => e.stopPropagation()} className="absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/20 bg-neutral-500/30 px-4 py-2.5 backdrop-blur-2xl">
         {hasMultiple ? (
-          <button type="button" onClick={goPrev} className="inline-flex size-[34px] cursor-pointer items-center justify-center rounded-full text-lg text-neutral-100 transition-colors hover:bg-white/10" aria-label="上一张">
+          <button type="button" onClick={goPrev} className="inline-flex size-[34px] cursor-pointer items-center justify-center rounded-full text-lg text-neutral-100 hover:bg-white/10" aria-label="上一张">
             <FiChevronLeft />
           </button>
         ) : null}
 
-        <button type="button" onClick={() => setRotation((prev) => prev - 90)} className="inline-flex size-[34px] cursor-pointer items-center justify-center rounded-full text-lg text-neutral-100 transition-colors hover:bg-white/10" aria-label="向左旋转">
+        <button type="button" onClick={() => setRotation((prev) => prev - 90)} className="inline-flex size-[34px] cursor-pointer items-center justify-center rounded-full text-lg text-neutral-100 hover:bg-white/10" aria-label="向左旋转">
           <FiRotateCcw />
         </button>
 
-        <button type="button" onClick={() => setRotation((prev) => prev + 90)} className="inline-flex size-[34px] cursor-pointer items-center justify-center rounded-full text-lg text-neutral-100 transition-colors hover:bg-white/10" aria-label="向右旋转">
+        <button type="button" onClick={() => setRotation((prev) => prev + 90)} className="inline-flex size-[34px] cursor-pointer items-center justify-center rounded-full text-lg text-neutral-100 hover:bg-white/10" aria-label="向右旋转">
           <FiRotateCw />
         </button>
 
-        <button type="button" onClick={() => setScale((prev) => Math.max(prev - 0.2, 0.4))} className="inline-flex size-[34px] cursor-pointer items-center justify-center rounded-full text-lg text-neutral-100 transition-colors hover:bg-white/10" aria-label="缩小">
+        <button type="button" onClick={() => setScale((prev) => Math.max(prev - 0.2, 0.4))} className="inline-flex size-[34px] cursor-pointer items-center justify-center rounded-full text-lg text-neutral-100 hover:bg-white/10" aria-label="缩小">
           <FiZoomOut />
         </button>
 
-        <button type="button" onClick={() => setScale((prev) => Math.min(prev + 0.2, 3))} className="inline-flex size-[34px] cursor-pointer items-center justify-center rounded-full text-lg text-neutral-100 transition-colors hover:bg-white/10" aria-label="放大">
+        <button type="button" onClick={() => setScale((prev) => Math.min(prev + 0.2, 3))} className="inline-flex size-[34px] cursor-pointer items-center justify-center rounded-full text-lg text-neutral-100 hover:bg-white/10" aria-label="放大">
           <FiZoomIn />
         </button>
 
         {hasMultiple ? (
-          <button type="button" onClick={goNext} className="inline-flex size-[34px] cursor-pointer items-center justify-center rounded-full text-lg text-neutral-100 transition-colors hover:bg-white/10" aria-label="下一张">
+          <button type="button" onClick={goNext} className="inline-flex size-[34px] cursor-pointer items-center justify-center rounded-full text-lg text-neutral-100 hover:bg-white/10" aria-label="下一张">
             <FiChevronRight />
           </button>
         ) : null}

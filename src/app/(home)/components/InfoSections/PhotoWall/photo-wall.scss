@@ -159,6 +159,39 @@
   animation-play-state: paused;
 }
 
+.photo-wall[data-preview-active] {
+  .photo-wall-bob,
+  .photo-wall-marquee,
+  .photo-wall-polaroid img {
+    animation-play-state: paused;
+  }
+}
+
+:root:has(.photo-wall[data-preview-active='reserve-scrollbar']) {
+  scrollbar-gutter: stable;
+}
+
+.photo-wall-flight {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 210;
+  margin: 0;
+  pointer-events: none;
+}
+
+.photo-wall-flight-frame {
+  position: absolute;
+}
+
+.photo-wall-flight-image {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  img {
+    object-fit: cover;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .photo-wall-watermark,
   .photo-wall-bob,
