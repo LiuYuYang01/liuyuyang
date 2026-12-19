@@ -4,7 +4,6 @@ import { useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 
 import PhotoPreview, { type PhotoItem } from '@/components/PhotoPreview';
-import type { AlbumPhoto } from '@/types/album';
 
 import './photo-wall.scss';
 
@@ -39,7 +38,7 @@ const SLOTS: Slot[] = [
 
 const MARQUEE_TILTS = [-11, 4, -7] as const;
 
-function buildMarqueeRows(photos: AlbumPhoto[]) {
+function buildMarqueeRows(photos: string[]) {
   const rows = [0, 1, 2].map((row) => photos.filter((_, i) => i % 3 === row));
   return rows.map((row) => {
     const base = row.length ? row : photos.slice(0, 4);
@@ -49,14 +48,14 @@ function buildMarqueeRows(photos: AlbumPhoto[]) {
   });
 }
 
-export function PhotoWall({ photos }: { photos: AlbumPhoto[] }) {
+export function PhotoWall({ photos }: { photos: string[] }) {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewIndex, setPreviewIndex] = useState(0);
 
-  const previewPhotos: PhotoItem[] = photos.map((p) => ({
-    id: String(p.id),
-    url: p.original_url || p.url,
-    alt: p.description || '相册照片',
+  const previewPhotos: PhotoItem[] = photos.map((url, index) => ({
+    id: String(index),
+    url,
+    alt: '相册照片',
   }));
 
   const collage = photos.slice(0, SLOTS.length);
@@ -104,7 +103,7 @@ export function PhotoWall({ photos }: { photos: AlbumPhoto[] }) {
           const slot = SLOTS[index];
           return (
             <button
-              key={photo.id}
+              key={`${photo}-${index}`}
               type="button"
               className={`photo-wall-frame group absolute cursor-pointer border-0 bg-transparent p-0 text-left ${slot.featured ? 'photo-wall-frame--hero' : ''}`}
               style={
@@ -126,8 +125,8 @@ export function PhotoWall({ photos }: { photos: AlbumPhoto[] }) {
                   <span className="photo-wall-polaroid relative block overflow-hidden rounded-[4px] bg-[#f3eee4] p-[10px] pb-9 shadow-[0_28px_80px_rgba(0,0,0,0.55)]">
                     <span className="relative block aspect-[4/3] overflow-hidden bg-[#1a1b1f]">
                       <Image
-                        src={photo.url}
-                        alt={photo.description || `相册照片 ${index + 1}`}
+                        src={photo}
+                        alt={`相册照片 ${index + 1}`}
                         fill
                         sizes="(min-width: 768px) 420px, 80vw"
                         className="object-cover"
@@ -159,17 +158,17 @@ export function PhotoWall({ photos }: { photos: AlbumPhoto[] }) {
               style={{ '--pw-marquee': `${28 + rowIndex * 6}s` } as CSSProperties}
             >
               {row.map((photo, itemIndex) => {
-                const globalIndex = photos.findIndex((p) => p.id === photo.id);
+                const globalIndex = photos.indexOf(photo);
                 return (
                   <button
-                    key={`${photo.id}-${rowIndex}-${itemIndex}`}
+                    key={`${rowIndex}-${itemIndex}`}
                     type="button"
                     className="photo-wall-polaroid relative h-[200px] w-[260px] shrink-0 cursor-pointer overflow-hidden rounded-[4px] border-0 bg-[#f3eee4] p-2 pb-7 shadow-[0_18px_50px_rgba(0,0,0,0.5)]"
                     onClick={() => openAt(Math.max(globalIndex, 0))}
                     aria-label={`查看照片 ${globalIndex + 1}`}
                   >
                     <span className="relative block h-full w-full overflow-hidden">
-                      <Image src={photo.url} alt="" fill sizes="260px" className="object-cover" />
+                      <Image src={photo} alt="" fill sizes="260px" className="object-cover" />
                     </span>
                   </button>
                 );
