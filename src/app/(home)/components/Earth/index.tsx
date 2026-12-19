@@ -25,16 +25,17 @@ export function Earth() {
   }, []);
 
   return (
-    <>
+    <div data-earth-stage aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <video
         ref={ref}
+        data-earth-video
         autoPlay
         muted
         loop
         playsInline
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover"
       />
-      <div className="pointer-events-none absolute inset-0 bg-black/60" />
-    </>
+      <div className="absolute inset-0 bg-black/60" />
+    </div>
   );
 }

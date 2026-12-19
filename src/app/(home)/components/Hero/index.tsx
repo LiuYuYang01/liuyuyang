@@ -14,7 +14,7 @@ const orbitTags = [
 
 export function Hero() {
   return (
-    <section id="top" data-section className="relative min-h-screen overflow-hidden px-4 pb-10 pt-28 md:px-8 md:pb-16 md:pt-32">
+    <section id="top" data-section className="relative min-h-screen overflow-hidden px-4 pb-10 pt-28 md:px-8 md:pb-16 md:pt-32 motion-safe:lg:overflow-visible">
       <Earth />
       <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div>
