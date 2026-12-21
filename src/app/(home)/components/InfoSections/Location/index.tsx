@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -9,6 +10,7 @@ const COORDS = {
   lat: '29.8683° N',
   lng: '121.5440° E',
 } as const;
+const MAP_CENTER = '64% 42%';
 
 export function Location() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -43,8 +45,8 @@ export function Location() {
             },
           })
           .to(earth, { y: () => window.innerHeight, duration: 1 }, 0)
-          .to(video, { scale: 1.7, transformOrigin: '62% 44%', ease: 'power2.inOut', duration: 0.85 }, 0)
-          .fromTo(backdrop, { clipPath: 'circle(0% at 62% 44%)' }, { clipPath: 'circle(100% at 62% 44%)', ease: 'power2.inOut', duration: 0.47 }, 0.33)
+          .to(video, { scale: 1.7, transformOrigin: MAP_CENTER, ease: 'power2.inOut', duration: 0.85 }, 0)
+          .fromTo(backdrop, { clipPath: `circle(0% at ${MAP_CENTER})` }, { clipPath: `circle(100% at ${MAP_CENTER})`, ease: 'power2.inOut', duration: 0.47 }, 0.33)
           .fromTo(map, { scale: 1.28 }, { scale: 1, ease: 'power2.out', duration: 0.64 }, 0.33)
           .fromTo(pin, { autoAlpha: 0, y: -72, scale: 0.65 }, { autoAlpha: 1, y: 0, scale: 1, ease: 'power2.out', duration: 0.34 }, 0.63)
           .from(radar, { opacity: 0, duration: 0.18 }, 0.82)
@@ -70,55 +72,44 @@ export function Location() {
       ref={sectionRef}
       id="location"
       data-section
-      className="relative z-20 min-h-[100svh] overflow-hidden"
+      className="relative z-20 overflow-hidden"
     >
-      <div ref={backdropRef} className="absolute inset-0 overflow-hidden bg-[#050608]">
-        <div ref={mapRef} className="absolute -top-[14%] -right-[22%] -bottom-[6%] -left-[6%] md:-top-[18%] md:-right-[30%]">
-          <iframe
-            title="宁波地图"
-            tabIndex={-1}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=121.144%2C29.6433%2C121.944%2C30.0933&amp;layer=mapnik"
-            className="location-map h-full w-full border-0 grayscale-[0.7] brightness-[0.55] contrast-[1.2] saturate-[0.35]"
+      <div ref={backdropRef} aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0b1113]">
+        <div ref={mapRef} className="absolute inset-0" style={{ transformOrigin: MAP_CENTER }}>
+          <Image
+            src="/ningbo-map.webp"
+            alt=""
+            fill
+            unoptimized
+            className="object-cover"
+            style={{ objectPosition: MAP_CENTER }}
           />
         </div>
-
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,6,8,0.82)_0%,rgba(5,6,8,0.35)_38%,rgba(5,6,8,0.55)_68%,rgba(5,6,8,0.94)_100%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_22%,rgba(5,6,8,0.72)_100%)]" />
-        <div className="pointer-events-none absolute -left-1/4 top-0 h-[55%] w-[70%] bg-[radial-gradient(ellipse_at_center,rgba(159,232,208,0.14),transparent_65%)]" />
-        <div className="pointer-events-none absolute -right-1/5 bottom-1/4 h-[45%] w-[55%] bg-[radial-gradient(ellipse_at_center,rgba(215,163,91,0.12),transparent_68%)]" />
-
-        <p
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-[10%] -translate-x-1/2 select-none whitespace-nowrap font-black leading-none tracking-[-0.08em] text-[22vw] text-white/[0.05] md:top-[6%] md:text-[16vw]"
-        >
-          NINGBO
-        </p>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_64%_42%,rgba(159,232,208,0.06),transparent_45%),linear-gradient(180deg,#050608_0%,transparent_28%,transparent_44%,#050608_100%)]" />
+        <div className="absolute inset-0 bg-linear-to-r from-[#050608]/70 via-[#050608]/15 to-transparent" />
       </div>
 
       <div
         ref={pinRef}
-        className="pointer-events-none absolute left-[58%] top-[46%] z-[2] -translate-x-1/2 -translate-y-1/2 md:left-[62%] md:top-[44%]"
+        className="pointer-events-none absolute top-[42%] left-[64%] z-[2] -translate-x-1/2 -translate-y-1/2"
       >
-        <div className="location-radar absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-          <span className="location-ring location-ring--1 absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#9fe8d0]/50 md:h-40 md:w-40" />
-          <span className="location-ring location-ring--2 absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#9fe8d0]/40 md:h-40 md:w-40" />
-          <span className="location-ring location-ring--3 absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#d7a35b]/35 md:h-40 md:w-40" />
+        <div className="location-radar absolute top-1/2 left-1/2">
+          <span className="location-ring absolute top-0 left-0 h-20 w-20 rounded-full border border-[#9fe8d0]/35 md:h-24 md:w-24" />
+          <span className="location-ring location-ring--2 absolute top-0 left-0 h-20 w-20 rounded-full border border-[#9fe8d0]/35 md:h-24 md:w-24" />
         </div>
-        <span className="location-pin-core relative flex h-11 w-11 items-center justify-center rounded-full bg-[#9fe8d0] text-[#050608] md:h-12 md:w-12">
-          <HiOutlineMapPin className="h-6 w-6" aria-hidden />
+        <span className="location-pin-core relative flex h-9 w-9 items-center justify-center rounded-full border border-[#9fe8d0]/75 bg-[#102321] text-[#b7ffe8] md:h-10 md:w-10">
+          <HiOutlineMapPin className="h-5 w-5" aria-hidden />
         </span>
-        <span className="absolute top-full left-1/2 mt-2 -translate-x-1/2 rounded-full bg-[#050608]/90 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.16em] whitespace-nowrap text-white uppercase backdrop-blur-sm">
+        <span className="absolute top-full left-1/2 mt-3 -translate-x-1/2 whitespace-nowrap rounded-sm bg-[#0b1113]/90 px-2 py-1 font-mono text-[11px] tracking-[0.16em] text-[#b7ffe8] uppercase">
           Ningbo · 宁波
         </span>
       </div>
 
-      <div className="relative z-10 flex min-h-[100svh] flex-col justify-end px-4 pb-10 pt-28 md:px-8 md:pb-14">
+      <div className="relative z-10 flex min-h-[max(36rem,100svh)] flex-col justify-end px-5 pt-28 pb-9 md:px-8 md:pb-12">
         <div className="mx-auto w-full max-w-7xl">
           <h2
             data-section-title
-            className="max-w-5xl text-balance text-5xl font-black leading-[1.05] tracking-[-0.06em] text-white md:text-7xl lg:text-[6.5rem]"
+            className="max-w-5xl text-[clamp(2.125rem,9.2vw,3.65rem)] leading-[1.1] font-black tracking-[-0.055em] text-white md:text-[clamp(3.65rem,6.4vw,6.25rem)]"
           >
             目前我在{' '}
             <em className="font-normal not-italic text-[#9fe8d0]">浙江</em>{' '}
@@ -129,7 +120,7 @@ export function Location() {
 
           <div
             data-reveal
-            className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/12 pt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-white/45 md:mt-12 md:gap-x-12"
+            className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/12 pt-4 font-mono text-[11px] tracking-[0.16em] text-white/55 uppercase md:mt-10 md:gap-x-10 md:pt-5"
           >
             <span>
               LAT <strong className="ml-2 font-semibold text-[#9fe8d0]">{COORDS.lat}</strong>
@@ -138,6 +129,9 @@ export function Location() {
               LNG <strong className="ml-2 font-semibold text-[#d7a35b]">{COORDS.lng}</strong>
             </span>
             <span className="text-white/55">East China · Frontend</span>
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="cursor-pointer tracking-normal text-white/60 normal-case hover:underline sm:ml-auto">
+              © OpenStreetMap contributors
+            </a>
           </div>
         </div>
       </div>
