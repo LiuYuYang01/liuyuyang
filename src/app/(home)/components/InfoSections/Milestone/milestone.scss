@@ -1,20 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@200;300;400;600;700&display=swap');
 
 .milestone-page:not(.is-active) {
-  .wave-main,
-  .wave-echo,
-  .wave-comet,
-  .timeline-dot,
-  .connector,
-  .glass-card,
   .page-header,
   .arr {
     animation: none !important;
   }
 
-  .glass-card,
-  .timeline-dot,
-  .connector,
   .page-header {
     opacity: 0;
   }
@@ -70,10 +61,7 @@
     stroke: url(#waveGrad);
     stroke-width: 2;
     stroke-linecap: round;
-    filter: url(#glow);
-    stroke-dasharray: 6000;
-    stroke-dashoffset: 6000;
-    animation: milestone-draw-wave 3s cubic-bezier(0.4, 0, 0.2, 1) forwards 0.5s;
+    opacity: 0.5;
   }
 
   .wave-echo {
@@ -81,28 +69,68 @@
     stroke: rgba(232, 160, 48, 0.06);
     stroke-width: 1;
     stroke-linecap: round;
-    stroke-dasharray: 6000;
-    stroke-dashoffset: 6000;
-    animation: milestone-draw-wave 3s cubic-bezier(0.4, 0, 0.2, 1) forwards 0.7s;
   }
 
-  .wave-comet {
+  .wave-trace {
     fill: none;
-    stroke: rgba(255, 236, 170, 0.88);
-    stroke-width: 3;
+    stroke: rgba(240, 192, 96, 0.58);
+    stroke-width: 2;
     stroke-linecap: round;
-    stroke-dasharray: 90 6200;
-    stroke-dashoffset: 0;
+  }
+
+  .wave-comet-tail {
+    fill: none;
+    stroke: url(#milestone-tail);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .wave-comet-head {
     filter: url(#glow);
-    opacity: 0;
-    animation:
-      milestone-draw-wave 3s cubic-bezier(0.4, 0, 0.2, 1) forwards 0.9s,
-      milestone-comet-run 7s linear infinite 3.2s;
   }
 
   .timeline-dot {
     transform: translate(-50%, -50%);
-    animation: milestone-dot-pop 0.5s ease forwards;
+  }
+
+  .milestone-event:not([data-arrived]) {
+    visibility: hidden;
+  }
+
+  .milestone-event[data-arrived] {
+    .timeline-dot {
+      animation: milestone-dot-pop 0.48s ease-out both;
+    }
+
+    .connector {
+      animation: milestone-conn-in 0.48s ease-out 0.07s both;
+    }
+
+    .slide-down {
+      animation: milestone-slide-down 0.56s cubic-bezier(0.4, 0, 0.2, 1) 0.14s both;
+    }
+
+    .slide-up {
+      animation: milestone-slide-up 0.56s cubic-bezier(0.4, 0, 0.2, 1) 0.14s both;
+    }
+  }
+
+  [data-latest][data-arrived] .dot-core {
+    background: #fff1bd;
+    box-shadow: 0 0 15px #f0c060, 0 0 34px rgba(232, 160, 48, 0.75);
+  }
+
+  &[data-comet-landed] [data-latest] .dot-core {
+    animation: milestone-comet-land 0.7s ease-out;
+  }
+
+  &[data-intro-skipped] .milestone-event[data-arrived] {
+    .timeline-dot,
+    .connector,
+    .glass-card {
+      animation: none;
+      opacity: 1;
+    }
   }
 
   .dot-orbit {
@@ -118,7 +146,6 @@
   }
 
   .connector {
-    animation: milestone-conn-in 0.6s ease forwards;
     transform-origin: top;
 
     &.from-above {
@@ -153,21 +180,10 @@
       transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    &.visible {
-      opacity: 1;
-    }
-
     &:hover::after {
       transform: translateX(130%);
     }
 
-    &.slide-down {
-      animation: milestone-slide-down 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    }
-
-    &.slide-up {
-      animation: milestone-slide-up 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    }
   }
 
   .card-image-wrap::after {
@@ -254,26 +270,13 @@
   }
 }
 
-@keyframes milestone-draw-wave {
+@keyframes milestone-comet-land {
+  from {
+    transform: scale(2.2);
+  }
+
   to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes milestone-comet-run {
-  0% {
-    opacity: 0;
-    stroke-dashoffset: 0;
-  }
-
-  8%,
-  72% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-    stroke-dashoffset: -6200;
+    transform: scale(1);
   }
 }
 

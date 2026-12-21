@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
 
 import PhotoPreview, { type PhotoItem } from '@/components/PhotoPreview';
 import type { Milestone as MilestoneType } from '@/types/milestone';
@@ -14,6 +15,7 @@ const WAVE_AMP = 60;
 const CONN_GAP = 45;
 const WAVE_PERIOD = 1120;
 const CARD_H_ESTIMATE = 260;
+const COMET_TAIL = 150;
 
 const WK = (2 * Math.PI) / WAVE_PERIOD;
 const WPHI = Math.PI / 2 - WK * SIDE_PAD;
@@ -25,7 +27,7 @@ const orbClass = 'pointer-events-none absolute z-1 rounded-full opacity-20 blur-
 const starsClass = 'stars pointer-events-none absolute left-0 top-0 z-1 size-px will-change-transform';
 const timelineDotClass = 'timeline-dot absolute z-20 opacity-0';
 const glassCardClass =
-  'glass-card visible absolute z-25 w-[300px] overflow-hidden rounded-[18px] border border-white/10 bg-[linear-gradient(145deg,rgba(255,255,255,0.075),rgba(255,255,255,0.026))] opacity-0 shadow-[0_4px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-3xl backdrop-saturate-[1.25] will-change-transform transition-[transform,box-shadow] duration-700 ease-out hover:!-translate-y-[7px] hover:!scale-[1.018] hover:shadow-[0_24px_70px_rgba(0,0,0,0.45),0_0_48px_rgba(232,160,48,0.12),inset_0_1px_0_rgba(255,255,255,0.1)]';
+  'glass-card absolute z-25 w-[300px] overflow-hidden rounded-[18px] border border-white/10 bg-[linear-gradient(145deg,rgba(255,255,255,0.075),rgba(255,255,255,0.026))] opacity-0 shadow-[0_4px_24px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-3xl backdrop-saturate-[1.25] will-change-transform transition-[transform,box-shadow] duration-700 ease-out hover:!-translate-y-[7px] hover:!scale-[1.018] hover:shadow-[0_24px_70px_rgba(0,0,0,0.45),0_0_48px_rgba(232,160,48,0.12),inset_0_1px_0_rgba(255,255,255,0.1)]';
 
 function formatEventDate(value: number) {
   return new Date(value).toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '.');
@@ -45,14 +47,13 @@ interface LayoutItem {
   x: number;
   waveY: number;
   isAbove: boolean;
-  delay: number;
   cardTop: number;
   connTop: number;
   connHeight: number;
 }
 
 function buildWavePath(totalW: number, centerY: number, offsetY = 0) {
-  const pts = 300;
+  const pts = Math.ceil(totalW / 12);
   let d = '';
   for (let i = 0; i <= pts; i++) {
     const x = (totalW / pts) * i;
@@ -79,6 +80,13 @@ export function Milestone({ milestones }: MilestoneProps) {
   const starsRef = useRef<HTMLDivElement>(null);
   const starsNearRef = useRef<HTMLDivElement>(null);
   const auroraRef = useRef<HTMLDivElement>(null);
+  const traceRef = useRef<SVGPathElement>(null);
+  const tailRef = useRef<SVGPathElement>(null);
+  const tailGradientRef = useRef<SVGLinearGradientElement>(null);
+  const cometRef = useRef<SVGGElement>(null);
+  const introPlayedRef = useRef(false);
+  const skipIntroRef = useRef<(() => void) | null>(null);
+  const userNavigatedRef = useRef(false);
   const [viewportH, setViewportH] = useState(800);
   const [hintHidden, setHintHidden] = useState(false);
   const [starsShadow, setStarsShadow] = useState('');
@@ -108,6 +116,8 @@ export function Milestone({ milestones }: MilestoneProps) {
   const totalW = events.length > 0 ? SIDE_PAD * 2 + CARD_SP * (events.length - 1) : 1200;
   const wavePath = useMemo(() => buildWavePath(totalW, centerY), [totalW, centerY]);
   const waveEchoPath = useMemo(() => buildWavePath(totalW, centerY, 3), [totalW, centerY]);
+  const lastEventX = totalW - SIDE_PAD;
+  const cometPath = useMemo(() => buildWavePath(lastEventX, centerY), [lastEventX, centerY]);
 
   const layoutItems = useMemo<LayoutItem[]>(() => {
     const waveY = (x: number) => centerY + WAVE_AMP * Math.sin(WK * x + WPHI);
@@ -116,7 +126,6 @@ export function Milestone({ milestones }: MilestoneProps) {
       const x = SIDE_PAD + CARD_SP * index;
       const dy = waveY(x);
       const isAbove = index % 2 === 0;
-      const delay = 1.5 + index * 0.35;
 
       let cardTop: number;
       let connTop: number;
@@ -132,7 +141,7 @@ export function Milestone({ milestones }: MilestoneProps) {
         connHeight = CONN_GAP;
       }
 
-      return { event, index, x, waveY: dy, isAbove, delay, cardTop, connTop, connHeight };
+      return { event, index, x, waveY: dy, isAbove, cardTop, connTop, connHeight };
     });
   }, [events, centerY]);
 
@@ -154,12 +163,12 @@ export function Milestone({ milestones }: MilestoneProps) {
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.intersectionRatio >= 0.65) {
           setIsActive(true);
           io.disconnect();
         }
       },
-      { threshold: 0.35 },
+      { threshold: 0.65 },
     );
     io.observe(root);
 
@@ -168,6 +177,87 @@ export function Milestone({ milestones }: MilestoneProps) {
       io.disconnect();
     };
   }, []);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const sc = scrollRef.current;
+    const trace = traceRef.current;
+    const tail = tailRef.current;
+    const gradient = tailGradientRef.current;
+    const comet = cometRef.current;
+    if (!isActive || !root || !sc || !trace || !tail || !gradient || !comet) return;
+
+    const nodes = sc.querySelectorAll<HTMLElement>('.milestone-event');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reached = 0;
+    let flight: gsap.core.Tween | undefined;
+
+    const revealThrough = (x: number) => {
+      while (reached < nodes.length && x + 1 >= SIDE_PAD + CARD_SP * reached) {
+        nodes[reached].setAttribute('data-arrived', '');
+        reached += 1;
+      }
+    };
+
+    const finish = (skipped: boolean) => {
+      flight?.kill();
+      motion.removeEventListener('change', skip);
+      if (skipped) root.setAttribute('data-intro-skipped', '');
+      else root.setAttribute('data-comet-landed', '');
+      revealThrough(Infinity);
+      trace.style.strokeDashoffset = '0';
+      trace.style.opacity = '1';
+      tail.style.opacity = '0';
+      comet.style.opacity = '0';
+      introPlayedRef.current = true;
+      skipIntroRef.current = null;
+    };
+    const skip = () => finish(true);
+
+    if (introPlayedRef.current || motion.matches || userNavigatedRef.current || sc.scrollLeft > 0) {
+      finish(true);
+      return;
+    }
+
+    introPlayedRef.current = true;
+    const length = trace.getTotalLength();
+    trace.style.strokeDasharray = String(length);
+    trace.style.strokeDashoffset = String(length);
+    trace.style.opacity = '1';
+    tail.style.strokeDasharray = `${COMET_TAIL} ${length}`;
+    tail.style.strokeDashoffset = String(COMET_TAIL);
+    tail.style.opacity = '1';
+    comet.style.opacity = '1';
+
+    const progress = { distance: 0 };
+    const update = () => {
+      const point = trace.getPointAtLength(progress.distance);
+      trace.style.strokeDashoffset = String(length - progress.distance);
+      tail.style.strokeDashoffset = String(COMET_TAIL - progress.distance);
+      gradient.setAttribute('x1', String(point.x - COMET_TAIL));
+      gradient.setAttribute('x2', String(point.x));
+      comet.setAttribute('transform', `translate(${point.x} ${point.y})`);
+      sc.scrollLeft = Math.max(0, point.x - sc.clientWidth * 0.48);
+      revealThrough(point.x);
+    };
+
+    skipIntroRef.current = skip;
+    motion.addEventListener('change', skip);
+    update();
+    flight = gsap.to(progress, {
+      distance: length,
+      duration: Math.min(8.5, 2 + events.length * 0.65),
+      ease: 'sine.inOut',
+      onUpdate: update,
+      onComplete: () => finish(false),
+    });
+
+    return () => {
+      flight?.kill();
+      motion.removeEventListener('change', skip);
+      skipIntroRef.current = null;
+    };
+  }, [isActive, events]);
 
   useEffect(() => {
     if (!previewOpen) return;
@@ -191,7 +281,7 @@ export function Milestone({ milestones }: MilestoneProps) {
     if (auroraRef.current) {
       auroraRef.current.style.transform = `translate3d(${-sl * 0.08}px,0,0) rotate(-8deg)`;
     }
-    if (!hintHidden && sl > 60) {
+    if (!hintHidden && userNavigatedRef.current && sl > 60) {
       setHintHidden(true);
     }
   }, [hintHidden]);
@@ -200,6 +290,10 @@ export function Milestone({ milestones }: MilestoneProps) {
     const sc = scrollRef.current;
     if (!sc) return;
 
+    const takeControl = () => {
+      userNavigatedRef.current = true;
+      skipIntroRef.current?.();
+    };
     const onMouseDown = (e: MouseEvent) => {
       dragState.current = { isDown: true, startX: e.pageX, scrollLeft: sc.scrollLeft };
       sc.classList.add('is-dragging');
@@ -216,6 +310,7 @@ export function Milestone({ milestones }: MilestoneProps) {
     const onWheel = (e: WheelEvent) => {
       const delta = e.deltaY || e.deltaX;
       if (!delta) return;
+      takeControl();
 
       const maxScroll = sc.scrollWidth - sc.clientWidth;
       const atStart = sc.scrollLeft <= 0;
@@ -236,16 +331,20 @@ export function Milestone({ milestones }: MilestoneProps) {
       if (!inView) return;
 
       if (e.key === 'ArrowRight') {
+        takeControl();
         e.preventDefault();
         sc.scrollLeft += 300;
       }
       if (e.key === 'ArrowLeft') {
+        takeControl();
         e.preventDefault();
         sc.scrollLeft -= 300;
       }
     };
 
     sc.addEventListener('mousedown', onMouseDown);
+    sc.addEventListener('pointerdown', takeControl);
+    sc.addEventListener('focusin', takeControl);
     window.addEventListener('mouseup', onMouseUp);
     window.addEventListener('mousemove', onMouseMove);
     sc.addEventListener('wheel', onWheel, { passive: false });
@@ -254,6 +353,8 @@ export function Milestone({ milestones }: MilestoneProps) {
 
     return () => {
       sc.removeEventListener('mousedown', onMouseDown);
+      sc.removeEventListener('pointerdown', takeControl);
+      sc.removeEventListener('focusin', takeControl);
       window.removeEventListener('mouseup', onMouseUp);
       window.removeEventListener('mousemove', onMouseMove);
       sc.removeEventListener('wheel', onWheel);
@@ -283,7 +384,7 @@ export function Milestone({ milestones }: MilestoneProps) {
       ) : (
         <div ref={scrollRef} className="scroll-container relative z-10 h-full w-full cursor-grab overflow-x-auto overflow-y-hidden [-ms-overflow-style:none] scrollbar-none active:cursor-grabbing">
           <div className="relative h-full min-h-[600px]" style={{ width: totalW }}>
-            <svg className="pointer-events-none absolute left-0 top-0 overflow-visible" width={totalW} height={viewportH} style={{ width: totalW, height: '100%' }}>
+            <svg aria-hidden="true" className="pointer-events-none absolute left-0 top-0 overflow-visible" width={totalW} height={viewportH} style={{ width: totalW, height: '100%' }}>
               <defs>
                 <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="rgba(232,160,48,.06)" />
@@ -291,6 +392,11 @@ export function Milestone({ milestones }: MilestoneProps) {
                   <stop offset="50%" stopColor="rgba(240,180,60,.7)" />
                   <stop offset="85%" stopColor="rgba(232,160,48,.5)" />
                   <stop offset="100%" stopColor="rgba(232,160,48,.06)" />
+                </linearGradient>
+                <linearGradient ref={tailGradientRef} id="milestone-tail" gradientUnits="userSpaceOnUse" x1={-COMET_TAIL} x2={0} y1={0} y2={0}>
+                  <stop offset="0%" stopColor="#e8a030" stopOpacity={0} />
+                  <stop offset="70%" stopColor="#f0c060" stopOpacity={0.6} />
+                  <stop offset="100%" stopColor="#fff1bd" />
                 </linearGradient>
                 <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
                   <feGaussianBlur stdDeviation="4" result="g" />
@@ -303,11 +409,17 @@ export function Milestone({ milestones }: MilestoneProps) {
               <path d={wavePath} className="wave-glow" />
               <path d={wavePath} className="wave-main" />
               <path d={waveEchoPath} className="wave-echo" />
-              <path d={wavePath} className="wave-comet" />
+              <path ref={traceRef} d={cometPath} className="wave-trace" opacity={0} />
+              <path ref={tailRef} d={cometPath} className="wave-comet-tail" opacity={0} />
+              <g ref={cometRef} className="wave-comet-head" opacity={0}>
+                <circle r="14" fill="#e8a030" opacity={0.32} />
+                <circle r="6" fill="#fff1bd" />
+                <circle r="2.5" fill="#fffaf0" />
+              </g>
             </svg>
 
             {layoutItems.map((item) => (
-              <div key={item.event.id}>
+              <div key={item.event.id} className="milestone-event" data-latest={item.index === events.length - 1 ? '' : undefined}>
                 <div
                   className="pointer-events-none absolute z-5 -translate-x-1/2 -translate-y-1/2 select-none font-['Playfair_Display',serif] text-[64px] font-normal italic text-white/2.5"
                   style={{
@@ -318,10 +430,10 @@ export function Milestone({ milestones }: MilestoneProps) {
                   {extractYear(item.event.eventDate)}
                 </div>
 
-                <div className={timelineDotClass} style={{ left: item.x, top: item.waveY, animationDelay: `${item.delay}s` }}>
+                <div className={timelineDotClass} style={{ left: item.x, top: item.waveY }}>
                   <div className="absolute left-[18px] top-[-28px] font-['DM_Mono',monospace] text-[10px] tracking-[0.12em] text-[rgba(255,236,170,0.5)] [text-shadow:0_0_20px_rgba(232,160,48,0.55)]">{String(item.index + 1).padStart(2, '0')}</div>
                   <div className="dot-orbit absolute inset-[-22px] rounded-full border border-[rgba(232,160,48,0.18)] border-b-transparent border-l-[rgba(255,236,170,0.75)]" />
-                  <div className="size-3 rounded-full bg-[linear-gradient(135deg,#f0c060,#d89828)] shadow-[0_0_15px_rgba(232,160,48,0.5),0_0_30px_rgba(232,160,48,0.15)]" />
+                  <div className="dot-core size-3 rounded-full bg-[linear-gradient(135deg,#f0c060,#d89828)] shadow-[0_0_15px_rgba(232,160,48,0.5),0_0_30px_rgba(232,160,48,0.15)]" />
                   <div className="dot-ring absolute inset-[-8px] rounded-full border-[1.5px] border-[rgba(232,160,48,0.2)]" />
                   <div className="dot-ring-outer absolute inset-[-16px] rounded-full border border-[rgba(232,160,48,0.08)]" />
                 </div>
@@ -332,7 +444,6 @@ export function Milestone({ milestones }: MilestoneProps) {
                     left: item.x,
                     top: item.connTop,
                     height: item.connHeight,
-                    animationDelay: `${item.delay + 0.1}s`,
                   }}
                 />
 
@@ -342,7 +453,6 @@ export function Milestone({ milestones }: MilestoneProps) {
                     left: item.x - CARD_W / 2,
                     top: item.cardTop,
                     width: CARD_W,
-                    animationDelay: `${item.delay + 0.2}s`,
                   }}
                 >
                   <div className="card-image-wrap relative -mb-px overflow-hidden">
