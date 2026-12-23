@@ -1,3 +1,4 @@
+import { getRecentArticlesAPI } from '@/api/article';
 import { getMilestoneListAPI } from '@/api/milestone';
 import { getWallListAPI } from '@/api/wall';
 
@@ -8,6 +9,7 @@ import { OpenSource } from './OpenSource';
 import { PhotoWall } from './PhotoWall';
 import { ALBUM_PHOTOS, pickRandomPhotos } from './PhotoWall/photos';
 import { Quote } from './Quote';
+import { RecentArticles } from './RecentArticles';
 // import { Skills } from './Skills';
 import { Sponsor } from './Sponsor';
 import { Story } from './Story';
@@ -17,7 +19,11 @@ import { Wall } from './Wall';
 const PHOTO_WALL_COUNT = 14;
 
 export async function InfoSections() {
-  const [wallRes, milestoneRes] = await Promise.all([getWallListAPI(), getMilestoneListAPI()]);
+  const [wallRes, milestoneRes, articles] = await Promise.all([
+    getWallListAPI(),
+    getMilestoneListAPI(),
+    getRecentArticlesAPI(),
+  ]);
   const walls = Array.isArray(wallRes.data?.result) ? wallRes.data.result.slice(0, 42) : [];
   const milestones = Array.isArray(milestoneRes.data?.result) ? milestoneRes.data.result : [];
   const photos = pickRandomPhotos(ALBUM_PHOTOS, PHOTO_WALL_COUNT);
@@ -32,6 +38,7 @@ export async function InfoSections() {
       {/* <Works /> */}
       {/* <Skills /> */}
       <Sponsor />
+      <RecentArticles articles={articles} />
       <Wall walls={walls} />
       <Quote />
       <Milestone milestones={milestones} />

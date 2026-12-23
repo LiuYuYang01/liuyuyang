@@ -5,7 +5,7 @@ import { Motion } from './components/Motion';
 
 function Page() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#050608] text-[#f4f0e8] selection:bg-[#b7ffe8] selection:text-[#050608]">
+    <main className="min-h-screen overflow-clip bg-[#050608] text-[#f4f0e8] selection:bg-[#b7ffe8] selection:text-[#050608]">
       <Motion>
         <div data-earth-to-location className="relative isolate overflow-clip">
           <Hero />

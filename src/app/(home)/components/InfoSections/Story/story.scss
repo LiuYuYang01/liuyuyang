@@ -1,0 +1,36 @@
+.story-para {
+  em,
+  strong {
+    font-style: normal;
+    font-weight: 500;
+    color: #ebbb78;
+  }
+
+  em {
+    white-space: nowrap;
+  }
+
+  strong {
+    text-decoration: underline;
+    text-decoration-color: #d7a35b66;
+    text-underline-offset: 0.22em;
+  }
+}
+
+.story-link[aria-current='location'] {
+  border-bottom-color: #d7a35b;
+  color: #ebbb78;
+
+  @media (min-width: 64rem) {
+    background: linear-gradient(90deg, #d7a35b16, transparent);
+    box-shadow: inset 2px 0 #d7a35b;
+  }
+}
+
+.story-link[aria-current='location'],
+.story-link:hover,
+.story-link:focus-visible {
+  .story-link-arrow {
+    opacity: 1;
+  }
+}

@@ -1,5 +1,7 @@
 type RequestOptions = {
     params?: object;
+    revalidate?: number;
+    signal?: AbortSignal;
 };
 
 const API_URL = 'https://api.liuyuyang.net/api';
@@ -30,7 +32,8 @@ export const Request = async <T>(method: string, api: string, data?: RequestOpti
             'Content-Type': 'application/json',
         },
         ...(method === 'POST' ? { body: JSON.stringify(data ?? {}) } : {}),
-        cache: 'no-store',
+        ...(data?.revalidate === undefined ? { cache: 'no-store' } : { next: { revalidate: data.revalidate } }),
+        signal: data?.signal,
     });
 
     return res.json() as Promise<ResponseData<T>>;

@@ -117,22 +117,6 @@ export function Location() {
             <br />
             从事前端开发
           </h2>
-
-          <div
-            data-reveal
-            className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/12 pt-4 font-mono text-[11px] tracking-[0.16em] text-white/55 uppercase md:mt-10 md:gap-x-10 md:pt-5"
-          >
-            <span>
-              LAT <strong className="ml-2 font-semibold text-[#9fe8d0]">{COORDS.lat}</strong>
-            </span>
-            <span>
-              LNG <strong className="ml-2 font-semibold text-[#d7a35b]">{COORDS.lng}</strong>
-            </span>
-            <span className="text-white/55">East China · Frontend</span>
-            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="cursor-pointer tracking-normal text-white/60 normal-case hover:underline sm:ml-auto">
-              © OpenStreetMap contributors
-            </a>
-          </div>
         </div>
       </div>
     </section>
