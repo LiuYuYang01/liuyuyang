@@ -59,38 +59,6 @@ img {
   }
 }
 
-@keyframes gallery-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes gallery-card-bob {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: translate3d(0, -14px, 0);
-  }
-}
-
-@keyframes gallery-image-ken {
-  0%,
-  100% {
-    transform: scale(1.12) translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: scale(1.2) translate3d(-1.2%, 0.8%, 0);
-  }
-}
-
 @keyframes orbit-tag-float {
   0%,
   100% {
@@ -234,63 +202,6 @@ img {
 .freedom-dest-track {
   animation: marquee 48s linear infinite;
   will-change: transform;
-}
-
-.gallery-track {
-  animation: gallery-marquee var(--gallery-duration, 32s) linear infinite;
-  will-change: transform;
-
-  &-reverse {
-    animation-direction: reverse;
-  }
-}
-
-.gallery-card-shell {
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-
-  &:hover,
-  &:focus-within {
-    z-index: 30;
-    transform: translate3d(0, -28px, 0) scale(1.08);
-
-    .gallery-card {
-      animation-play-state: paused;
-    }
-
-    img {
-      animation: none;
-      transform: scale(1.16);
-    }
-  }
-}
-
-.gallery-card {
-  animation: gallery-card-bob var(--gallery-bob, 4.6s) ease-in-out infinite;
-  animation-delay: var(--gallery-delay, 0s);
-  will-change: transform;
-
-  img {
-    position: absolute !important;
-    inset: 0;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover;
-    object-position: center;
-    animation: gallery-image-ken var(--gallery-ken, 12s) ease-in-out infinite;
-    animation-delay: var(--gallery-delay, 0s);
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-}
-
-.gallery-stage:hover {
-  .gallery-track {
-    animation-play-state: paused;
-  }
-
-  .gallery-card,
-  .gallery-card img {
-    animation-play-state: paused;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

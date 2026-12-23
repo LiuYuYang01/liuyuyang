@@ -1,89 +1,215 @@
-import type { CSSProperties } from 'react';
-import Image from 'next/image';
+'use client';
 
-const galleryImgs = [
-  'https://bu.dusays.com/2025/08/09/689624f3698af.jpg',
-  'https://bu.dusays.com/2025/08/09/6896247e7aaf6.jpg',
-  'https://bu.dusays.com/2025/08/09/689623fe118af.jpg',
-  'https://bu.dusays.com/2025/08/09/6896246086c01.jpg',
-  'https://bu.dusays.com/2025/08/09/689624cac990f.jpg',
-  'https://bu.dusays.com/2025/08/09/6896247f92f1f.jpg',
-  'https://bu.dusays.com/2025/08/09/689624d0475a5.jpg',
-  'https://bu.dusays.com/2025/08/09/6896240e1153a.jpg',
+import Image from 'next/image';
+import { useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { createPortal } from 'react-dom';
+import { FiArrowLeft, FiArrowRight, FiMaximize2 } from 'react-icons/fi';
+
+import PhotoPreview from '@/components/PhotoPreview';
+
+import styles from './index.module.scss';
+
+const galleryPhotos = [
+  '689624f3698af',
+  '6896247e7aaf6',
+  '689623fe118af',
+  '6896246086c01',
+  '689624cac990f',
+  '6896247f92f1f',
+  '689624d0475a5',
+  '6896240e1153a',
+].map((id, index) => ({
+  id,
+  url: `https://bu.dusays.com/2025/08/09/${id}.jpg`,
+  alt: `ThriveX 界面 ${index + 1}`,
+}));
+
+const slots = [
+  { x: 0, y: 0, turn: 0, tilt: 0, scale: 1, depth: 4 },
+  { x: 27.5, y: -1.2, turn: -31, tilt: 7, scale: 0.65, depth: 3 },
+  { x: 40.1, y: 9, turn: -37, tilt: 10, scale: 0.53, depth: 2 },
+  { x: 17.6, y: 13.5, turn: -15, tilt: 4, scale: 0.42, depth: 2 },
+  { x: 0, y: 15, turn: 0, tilt: 0, scale: 0.36, depth: 1 },
+  { x: -17.6, y: 13.5, turn: 15, tilt: -4, scale: 0.42, depth: 2 },
+  { x: -40.1, y: 9, turn: 37, tilt: -10, scale: 0.53, depth: 2 },
+  { x: -27.5, y: -1.2, turn: 31, tilt: -7, scale: 0.65, depth: 3 },
 ];
 
-function GalleryCard({ src, index, size }: { src: string; index: number; size: 'lg' | 'sm' }) {
-  const isLg = size === 'lg';
-
-  return (
-    <div
-      className={`gallery-card-shell relative ${isLg ? 'h-[240px] w-[340px] md:h-[300px] md:w-[440px]' : 'h-[200px] w-[300px] md:h-[250px] md:w-[380px]'}`}
-      style={
-        {
-          '--gallery-delay': `${(index % 8) * 0.28}s`,
-          '--gallery-bob': `${3.8 + (index % 5) * 0.45}s`,
-          '--gallery-ken': `${10 + (index % 4) * 2.5}s`,
-        } as CSSProperties
-      }
-    >
-      <div className="gallery-card group relative h-full w-full cursor-pointer overflow-hidden rounded-[28px] border border-white/12 bg-[#0a0c10] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-        <Image
-          src={src}
-          alt={`ThriveX 界面 ${index + 1}`}
-          fill
-          quality={90}
-          sizes={isLg ? '(min-width: 1024px) 720px, 520px' : '(min-width: 1024px) 620px, 460px'}
-          className="object-cover object-center"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,6,8,0.02),rgba(5,6,8,0.42))]" />
-        <div className="pointer-events-none absolute inset-0 opacity-0 ring-1 ring-inset ring-[#9fe8d0]/40 transition-opacity duration-300 group-hover:opacity-100" />
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 translate-y-4 p-4 opacity-0 transition-[opacity,transform] duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
-          <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#9fe8d0]">
-            ThriveX · Shot {String((index % 8) + 1).padStart(2, '0')}
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function Gallery() {
-  const topRow = [...galleryImgs, ...galleryImgs];
-  const bottomRow = [...galleryImgs].reverse().concat([...galleryImgs].reverse());
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [previewIndex, setPreviewIndex] = useState<number | null>(null);
+  const activeCardRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
+  const count = galleryPhotos.length;
+
+  function step(direction: number) {
+    setActiveIndex((index) => (index + direction + count) % count);
+  }
+
+  function endSwipe(event: PointerEvent<HTMLDivElement>) {
+    if (!touchStart.current) return;
+
+    const x = event.clientX - touchStart.current.x;
+    const y = event.clientY - touchStart.current.y;
+    touchStart.current = null;
+    if (Math.abs(x) < 36 || Math.abs(x) < Math.abs(y) * 1.2) return;
+
+    swiped.current = true;
+    step(x < 0 ? 1 : -1);
+  }
 
   return (
-    <section id="studio" data-section className="relative overflow-hidden px-4 py-20 md:px-8 md:py-28">
-      <div className="pointer-events-none absolute inset-x-0 top-1/3 h-[40%] bg-[radial-gradient(ellipse_at_center,rgba(159,232,208,0.1),transparent_68%)]" />
+    <section
+      id="studio"
+      data-section
+      aria-labelledby="studio-title"
+      className={`${styles.gallery} relative isolate overflow-clip pt-18 pb-18 md:pt-24 md:pb-24`}
+      onKeyDown={(event) => {
+        if (previewIndex !== null || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+        event.preventDefault();
+        step(event.key === 'ArrowLeft' ? -1 : 1);
+        if (event.target === activeCardRef.current) {
+          requestAnimationFrame(() => activeCardRef.current?.focus({ preventScroll: true }));
+        }
+      }}
+    >
+      <header className="relative z-10 mx-auto max-w-3xl px-5 text-center">
+        <h2
+          id="studio-title"
+          data-section-title
+          className="font-sans text-[clamp(3.75rem,11vw,9rem)] leading-[0.9] font-black tracking-[-0.055em] text-[#f4f0e8]"
+        >
+          Thrive<span className={styles.titleAccent}>X</span>
+        </h2>
+        <p data-section-title className="mt-5 text-sm leading-relaxed text-white/65 md:mt-6 md:text-base">
+          这是我迄今为止投入时间和精力最多的开源项目。
+        </p>
+      </header>
 
-      <div className="mx-auto mb-12 grid max-w-7xl gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-        <div>
-          <p data-section-title className="text-[11px] font-semibold uppercase tracking-[0.34em] text-[#9fe8d0]">
-            Project
+      <div className={`${styles.frame} mx-auto mt-5 md:mt-7`}>
+        <div
+          className={styles.stage}
+          onPointerDown={(event) => {
+            swiped.current = false;
+            touchStart.current = event.pointerType === 'touch' ? { x: event.clientX, y: event.clientY } : null;
+          }}
+          onPointerUp={endSwipe}
+          onPointerCancel={() => { touchStart.current = null; }}
+          onPointerMove={(event) => {
+            if (event.pointerType !== 'mouse') return;
+            const bounds = event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty('--light-x', `${(event.clientX - bounds.left - bounds.width / 2) * 0.2}px`);
+          }}
+          onPointerLeave={(event) => event.currentTarget.style.removeProperty('--light-x')}
+          onClickCapture={(event) => {
+            if (!swiped.current || event.detail === 0) return;
+            swiped.current = false;
+            event.stopPropagation();
+          }}
+        >
+          <div data-reveal aria-hidden="true" className={styles.scenery}>
+            <div className={styles.halo} />
+            <div className={styles.floor} />
+            <div className={`${styles.rim} ${styles.rimRear}`} />
+            <div className={styles.rim} />
+          </div>
+
+          {galleryPhotos.map((photo, index) => {
+            const offset = (index - activeIndex + count) % count;
+            const active = offset === 0;
+            const slot = slots[offset];
+
+            return (
+              <div
+                key={photo.id}
+                className={styles.slot}
+                data-position={offset === count - 1 ? 'left' : offset === 1 ? 'right' : active ? 'center' : 'back'}
+                style={{
+                  '--x': `${slot.x}cqw`,
+                  '--y': `${slot.y}cqw`,
+                  '--turn': `${slot.turn}deg`,
+                  '--tilt': `${slot.tilt}deg`,
+                  '--scale': slot.scale,
+                  zIndex: slot.depth,
+                } as CSSProperties}
+              >
+                <div data-reveal>
+                  <button
+                    ref={active ? activeCardRef : undefined}
+                    type="button"
+                    className={styles.card}
+                    tabIndex={active ? 0 : -1}
+                    aria-label={`${active ? '放大' : '切换至'}${photo.alt}`}
+                    aria-haspopup={active ? 'dialog' : undefined}
+                    onClick={() => {
+                      if (active) setPreviewIndex(index);
+                      else setActiveIndex(index);
+                    }}
+                  >
+                    <span className={styles.screen}>
+                      <Image
+                        src={photo.url}
+                        alt=""
+                        fill
+                        draggable={false}
+                        sizes="(min-width: 1700px) 570px, (min-width: 768px) 35vw, (min-width: 640px) 500px, 78vw"
+                        className="object-cover object-top"
+                      />
+                    </span>
+                    {active && (
+                      <span aria-hidden="true" className="absolute right-2.5 bottom-2.5 grid size-8 place-items-center rounded-md bg-[#050608]/85 text-white md:right-3 md:bottom-3 md:size-9">
+                        <FiMaximize2 className="size-3.5" />
+                      </span>
+                    )}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="relative z-10 mx-auto flex w-fit items-center gap-2 font-sans md:gap-5">
+        <button type="button" className={styles.arrow} onClick={() => step(-1)} aria-label="上一张界面">
+          <FiArrowLeft aria-hidden="true" className="size-4" />
+        </button>
+        <div className="flex flex-col items-center gap-0.5">
+          <p aria-live="polite" aria-atomic="true" className="text-center text-xs leading-none tracking-widest text-white/65 tabular-nums">
+            界面 <span className="text-[#e1fff5]">{String(activeIndex + 1).padStart(2, '0')}</span> / {String(count).padStart(2, '0')}
           </p>
-          <h2 data-section-title className="mt-4 max-w-2xl text-4xl font-black leading-[1.12] tracking-[-0.06em] text-white md:text-6xl">
-            这是我迄今为止投入<em className="font-normal not-italic text-[#9fe8d0]"> 时间和精力 </em>
-            最多的<em className="font-normal not-italic text-[#d7a35b]"> 项目</em>。
-          </h2>
-        </div>
-      </div>
-
-      <div data-reveal className="gallery-stage relative overflow-hidden py-12 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] md:py-16">
-        <div className="origin-center rotate-[-2.8deg]">
-          <div className="gallery-track flex w-max gap-5 md:gap-7" style={{ '--gallery-duration': '26s' } as CSSProperties}>
-            {topRow.map((src, index) => (
-              <GalleryCard key={`${src}-${index}`} src={src} index={index} size="lg" />
+          <div className="flex" role="group" aria-label="选择项目截图">
+            {galleryPhotos.map((photo, index) => (
+              <button
+                key={photo.id}
+                type="button"
+                className={styles.marker}
+                aria-label={photo.alt}
+                aria-current={index === activeIndex ? 'true' : undefined}
+                onClick={() => setActiveIndex(index)}
+              />
             ))}
           </div>
         </div>
-
-        <div className="mt-[-1.75rem] origin-center rotate-[2.4deg] md:mt-[-2.5rem]">
-          <div className="gallery-track gallery-track-reverse flex w-max gap-5 md:gap-7" style={{ '--gallery-duration': '34s' } as CSSProperties}>
-            {bottomRow.map((src, index) => (
-              <GalleryCard key={`${src}-r-${index}`} src={src} index={index} size="sm" />
-            ))}
-          </div>
-        </div>
+        <button type="button" className={styles.arrow} onClick={() => step(1)} aria-label="下一张界面">
+          <FiArrowRight aria-hidden="true" className="size-4" />
+        </button>
       </div>
+
+      {previewIndex !== null && createPortal(
+        <PhotoPreview
+          open
+          photos={galleryPhotos}
+          index={previewIndex}
+          dialogRef={dialogRef}
+          onClose={() => {
+            setPreviewIndex(null);
+            requestAnimationFrame(() => activeCardRef.current?.focus({ preventScroll: true }));
+          }}
+        />,
+        document.body,
+      )}
     </section>
   );
 }
