@@ -1,174 +1,142 @@
-.story-para {
-  em,
-  strong {
-    font-style: normal;
-    font-weight: 500;
-    color: #ebbb78;
-  }
-
-  em {
-    white-space: nowrap;
-  }
-
-  strong {
-    text-decoration: underline;
-    text-decoration-color: #d7a35b66;
-    text-underline-offset: 0.22em;
-  }
+.story-comic {
+  background:
+    radial-gradient(ellipse at 14% 5%, #44321f38, transparent 36rem),
+    #08090a;
 }
 
-.story-link[aria-current='location'] {
-  border-bottom-color: #d7a35b;
-  color: #ebbb78;
-  background: linear-gradient(0deg, #d7a35b16, transparent);
+.story-intro {
+  display: grid;
+  align-items: end;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(1rem, 5vw, 5rem) clamp(2.25rem, 6vw, 5rem);
+}
+
+.story-comic-nav {
+  border-block: 1px solid #e4d6bc24;
+  background: #08090af2;
+}
+
+.story-link {
+  box-shadow: inset 0 -2px transparent;
+
+  &[aria-current='location'] {
+    color: #ebbb78;
+    box-shadow: inset 0 -2px #d7a35b;
+  }
 }
 
 .story-chapter {
-  scroll-margin-top: calc(var(--story-panel-height, calc(min(66.667vw - 1.67rem, 36svh) + 3.25rem)) + 0.75rem);
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  padding-block: clamp(2.25rem, 6vw, 6rem) clamp(3rem, 8vw, 8rem);
+  scroll-margin-top: 3rem;
+
+  &:focus-visible {
+    outline: 1px solid #d7a35b;
+    outline-offset: 4px;
+  }
+
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: min(9rem, 30%);
+    height: 1px;
+    background: linear-gradient(90deg, #d7a35b80, transparent);
+  }
 }
 
-.story-workbench,
-.story-chapter-nav {
-  width: min(100%, 54svh);
+.story-panel,
+.story-detail {
+  position: relative;
+  grid-row: 1;
+  overflow: hidden;
+  border: 1px solid #eee0c934;
+  background: #171513;
+}
+
+.story-panel {
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 2;
+}
+
+.story-detail {
+  z-index: 1;
+  grid-column: 8 / -1;
+  align-self: end;
+  margin: 0 0.25rem -0.75rem 0;
+  aspect-ratio: 7 / 4;
+  box-shadow: 0 14px 32px #0009;
+
+  img {
+    transform: scale(1.85);
+    transform-origin: 66% 70%;
+  }
+}
+
+.story-copy {
+  z-index: 2;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-self: start;
+  max-width: 29rem;
+  padding-top: 2.25rem;
+}
+
+#story-full-stack .story-detail img {
+  transform-origin: 78% 72%;
+}
+
+@media (min-width: 48rem) {
+  .story-intro {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
 }
 
 @media (min-width: 64rem) {
   .story-chapter {
-    scroll-margin-top: 24svh;
+    column-gap: 1rem;
+    scroll-margin-top: 4rem;
   }
 
-  .story-workbench,
-  .story-chapter-nav {
-    width: min(100%, 105svh);
-  }
-}
-
-.story-workbench {
-  position: relative;
-  container-type: inline-size;
-  aspect-ratio: 3 / 2;
-  overflow: clip;
-  border: 1px solid #f4e7d22b;
-  border-radius: 0.75rem;
-  background: #14100f;
-  box-shadow: 0 24px 70px #0007;
-}
-
-.story-workbench-layer {
-  position: absolute;
-  opacity: 0;
-  transition: opacity 520ms ease, transform 720ms cubic-bezier(0.2, 0.72, 0.26, 1), clip-path 720ms cubic-bezier(0.2, 0.72, 0.26, 1);
-
-  &[data-visible='true'] {
-    opacity: 1;
-    transform: none;
-    clip-path: inset(0);
-  }
-}
-
-.story-workbench-plans {
-  top: 45%;
-  right: 10%;
-  width: 37%;
-  aspect-ratio: 3 / 1;
-  transform: translate(5%, -5%) rotate(-4deg);
-  clip-path: inset(0 0 0 85%);
-  filter: drop-shadow(0 3px 4px #160e0ab3);
-}
-
-.story-workbench-server {
-  right: 11%;
-  bottom: 7%;
-  width: 31%;
-  aspect-ratio: 3 / 1;
-  filter: drop-shadow(0 4px 8px #000c);
-}
-
-.story-workbench-diagram {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  clip-path: inset(0 0 100%);
-  transition: opacity 400ms ease, clip-path 1050ms cubic-bezier(0.2, 0.72, 0.26, 1);
-
-  &[data-visible='true'] {
-    opacity: 1;
-    clip-path: inset(0);
-  }
-}
-
-.story-workbench-nodes {
-  position: absolute;
-  z-index: 1;
-  top: 12%;
-  left: 43%;
-  right: 7%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3cqw;
-  color: #c7ffe9;
-  font-size: clamp(9px, 2cqw, 13px);
-  line-height: 1.4;
-  text-align: center;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    inset-inline: 12%;
-    border-top: 1px solid #9fe8d0a6;
+  .story-panel {
+    grid-column: 3 / -1;
+    align-self: start;
+    aspect-ratio: 1.7;
   }
 
-  span {
-    position: relative;
-    padding: 0.65cqw 0;
-    border: 1px solid #9fe8d0a6;
-    border-radius: 0.25rem;
-    background: #152823;
-    box-shadow: 0 0 18px #9fe8d02b;
+  .story-detail {
+    grid-column: 10 / -1;
+    margin: 0 1.25rem -2.75rem 0;
   }
-}
 
-.story-workbench-trace {
-  position: absolute;
-  top: 17%;
-  border: 1px solid #9fe8d09c;
-  border-top: 0;
-  border-left: 0;
-  filter: drop-shadow(0 0 4px #91fbc6aa);
-
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -3px;
-    left: -2px;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #c7ffe9;
+  .story-copy {
+    grid-column: 1 / 6;
+    grid-row: 1;
+    align-self: end;
+    margin-block: clamp(14rem, 30vw, 29rem) 0.75rem;
+    border-left: 1px solid #d7a35b86;
+    padding: clamp(1.15rem, 2vw, 2rem);
+    background: #08090af5;
+    box-shadow: 0 16px 48px #0007;
   }
-}
 
-.story-workbench-trace--interface {
-  left: 37%;
-  width: 13.3%;
-  height: 41%;
-}
+  #story-perspective {
+    .story-panel { grid-column: 1 / 11; }
+    .story-copy { grid-column: 8 / -1; justify-self: end; }
+  }
 
-.story-workbench-trace--design {
-  left: 68%;
-  height: 34%;
-}
+  #story-full-stack {
+    .story-panel { grid-column: 1 / -1; aspect-ratio: 1.88; }
+    .story-detail { grid-column: 1 / 5; margin: 0 0 -2rem 1.25rem; }
+    .story-copy { grid-column: 8 / -1; justify-self: end; }
+  }
 
-.story-workbench-trace--service {
-  left: 77%;
-  width: 8.7%;
-  height: 64%;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .story-workbench-layer,
-  .story-workbench-diagram {
-    transition: none;
+  #story-architect {
+    .story-panel { grid-column: 2 / -1; aspect-ratio: 1.82; }
+    .story-copy { grid-column: 1 / 6; }
   }
 }

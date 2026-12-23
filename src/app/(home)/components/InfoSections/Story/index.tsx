@@ -2,171 +2,179 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { FiArrowUpRight } from 'react-icons/fi';
 
 import './story.scss';
 
 const CHAPTERS = [
   {
     id: 'story-passion',
-    title: '热爱',
-    scene: '工作台上，暖色台灯照亮键盘。',
-    body: (
-      <>
-        对于很多人来说写代码是一件 <em>痛苦不堪</em> 的事情，而我不一样，这正是我的 <em>爱好</em>。
-      </>
-    ),
+    label: '起点',
+    title: ['让朋友打开', '我的网站'],
+    time: '2017—2019',
+    art: 'first-site',
+    alt: '年轻的开发者坐在家用电脑前，试着搭出自己的第一个网页。',
+    detail: true,
+    body: '2017 年，我进了站长圈。第一次看到朋友输入域名，就能打开我部署的网站，我特别有成就感。2019 年，我有了自己的个人博客，也开始自学编程，想弄懂网页是怎么做出来的。',
+    link: undefined,
   },
   {
     id: 'story-perspective',
-    title: '全局',
-    scene: '同一张工作台上，项目规划手稿铺在键盘旁。',
-    body: (
-      <>
-        所谓：<strong>“不谋全局者，不足谋一域”</strong>。
-        <br className="hidden lg:block" />
-        只专注一个领域，是无法做出一个完整的项目。
-      </>
-    ),
+    label: '做完整',
+    title: ['网页背后', '还有什么？'],
+    time: '从前台到后台',
+    art: 'building',
+    alt: '桌上摊着手绘的项目草图，线条把页面、后台和数据连起来。',
+    detail: false,
+    body: '我用原生 JavaScript 写过博客前台，后来换成 Vue 3。页面能看了，我又用 Flask 和 MySQL 做后端，给自己做了一个管理后台。一篇文章从写下、保存到被读者打开，我终于能把这几步接起来。',
+    link: undefined,
   },
   {
     id: 'story-full-stack',
-    title: '全栈',
-    scene: '键盘和手稿留在桌上，桌下的小型服务器亮起。',
-    body: (
-      <>
-        如果只会前端，做出来的项目是 <em>没有灵魂</em> 的项目；只会后端，连界面都看不到又能有什么意义。
-      </>
-    ),
+    label: '开源',
+    title: ['终于换上', '自己写的博客'],
+    time: '2022—2024',
+    art: 'release',
+    alt: '显示器同时展示博客前台和文章管理后台，一旁的服务器亮着指示灯。',
+    detail: true,
+    body: '我用过 WordPress 和 Typecho，也在做自己的博客系统。2022 年，我发布了 Thrive 1.0。到了 2024 年，ThriveX 2.0 发布，我正式把博客换成了自己写的系统。',
+    link: { href: 'https://github.com/LiuYuYang01/ThriveX-Admin', label: '查看 ThriveX' },
   },
   {
     id: 'story-architect',
-    title: '架构师',
-    scene: '系统图从工作台上的物件延伸出来，连起界面、设计与服务。',
-    body: (
-      <>
-        我想具备的是能够 <em>一个人完成整个项目研发</em> 的能力，因此，我踏入了 <strong>全栈工程师</strong> 的探索之路。
-      </>
-    ),
+    label: '下一页',
+    title: ['还是那个起点'],
+    time: '2026 · ThriveX 4.0',
+    art: 'next-page',
+    alt: '傍晚的工作室里，开发者坐在电脑旁，窗外是亮起灯火的城市。',
+    detail: false,
+    body: '到了 ThriveX 4.0，我开始花更多时间打磨站长日常会用到的地方，从第一次安装，到后台里的评论和文件管理。做了这么多年，我还是很享受把一个想法变成一个能用的网站。',
+    link: { href: 'https://liuyuyang.net/article/2290', label: '读 ThriveX 4.0 的发布故事' },
   },
 ] as const;
 
+const IMAGE_SIZES = '(min-width: 1280px) 1000px, (min-width: 1024px) 80vw, 100vw';
+
 export function Story() {
   const sectionRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
     const section = sectionRef.current;
-    const stage = stageRef.current;
-    if (!section || !stage) return;
+    if (!section) return;
 
-    const chapters = [...section.querySelectorAll('article')];
-    const desktop = window.matchMedia('(min-width: 64rem)');
+    const chapters = Array.from(section.querySelectorAll<HTMLElement>('.story-chapter'));
     let frame = 0;
-    let panelHeight = 0;
 
     const update = () => {
       frame = 0;
-      const readingLine = desktop.matches ? window.innerHeight * 0.42 : panelHeight + 56;
-      let index = chapters.length - 1;
-
-      while (index > 0 && chapters[index].getBoundingClientRect().top > readingLine) {
-        index--;
-      }
-
-      setActive(index);
+      const readingLine = window.innerHeight * 0.42;
+      const index = chapters.findLastIndex((chapter) => chapter.getBoundingClientRect().top <= readingLine);
+      setActive(Math.max(0, index));
     };
     const scheduleUpdate = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    const resize = () => {
-      panelHeight = stage.offsetHeight;
-      section.style.setProperty('--story-panel-height', `${panelHeight}px`);
-      scheduleUpdate();
-    };
-    const observer = new ResizeObserver(resize);
 
-    observer.observe(stage);
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia(section);
+
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      chapters.forEach((chapter) => {
+        const panel = chapter.querySelector('.story-panel');
+        const image = panel?.querySelector('img');
+        const copy = chapter.querySelector('.story-copy');
+        const detail = chapter.querySelector('.story-detail');
+        if (!panel || !image || !copy) return;
+
+        const motion = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: { trigger: chapter, start: 'top 94%', end: 'bottom 12%', scrub: 0.55 },
+        });
+
+        motion
+          .fromTo(image, { scale: 1.11, yPercent: -4 }, { scale: 1.11, yPercent: 4, duration: 1 }, 0)
+          .fromTo(panel, { clipPath: 'inset(9% 0 4% 0)' }, { clipPath: 'inset(0%)', duration: 0.42 }, 0)
+          .fromTo(copy, { y: 28, opacity: 0.68 }, { y: 0, opacity: 1, duration: 0.42 }, 0.02);
+
+        if (detail) motion.fromTo(detail, { y: 48, rotate: -3 }, { y: -24, rotate: 1, duration: 1 }, 0);
+      });
+    });
+
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', resize);
-    resize();
+    window.addEventListener('resize', scheduleUpdate);
+    scheduleUpdate();
 
     return () => {
-      observer.disconnect();
+      media.revert();
       window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', scheduleUpdate);
       cancelAnimationFrame(frame);
     };
   }, []);
 
   return (
-    <section ref={sectionRef} id="story" aria-labelledby="story-title" className="relative isolate px-5 py-18 sm:px-8 md:py-24 lg:pt-28 lg:pb-20">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(100svh,880px)] bg-[radial-gradient(ellipse_at_15%_28%,#d7a35b1a,transparent_56%),radial-gradient(ellipse_at_88%_70%,#539dfd12,transparent_48%)]"
-      />
-
+    <section ref={sectionRef} id="story" aria-labelledby="story-title" className="story-comic relative isolate px-5 py-20 sm:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <h2 id="story-title" className="sr-only">我的故事</h2>
-        <div className="lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] lg:gap-x-[clamp(2rem,5vw,5rem)]">
-          <div ref={stageRef} className="sticky top-0 z-10 self-start bg-[#08090b] pb-2 lg:col-start-2 lg:row-start-1 lg:top-[clamp(2rem,10svh,7rem)] lg:bg-transparent lg:pb-0">
-            <div className="story-workbench mx-auto" role="img" aria-label={CHAPTERS[active].scene}>
-              <Image src="/story/workbench.webp" alt="" fill unoptimized className="object-cover" />
-              <div className="story-workbench-layer story-workbench-plans" data-visible={active >= 1} aria-hidden="true">
-                <Image src="/story/workbench-plans.webp" alt="" fill unoptimized className="object-contain" />
-              </div>
-              <div className="story-workbench-layer story-workbench-server" data-visible={active >= 2} aria-hidden="true">
-                <Image src="/story/workbench-server.webp" alt="" fill unoptimized className="object-contain" />
-              </div>
-              <div className="story-workbench-diagram" data-visible={active === 3} aria-hidden="true">
-                <div className="story-workbench-nodes font-mono">
-                  <span>界面</span>
-                  <span>设计</span>
-                  <span>服务</span>
-                </div>
-                <span className="story-workbench-trace story-workbench-trace--interface" />
-                <span className="story-workbench-trace story-workbench-trace--design" />
-                <span className="story-workbench-trace story-workbench-trace--service" />
-              </div>
-            </div>
+        <header className="story-intro">
+          <h2 id="story-title" className="text-[clamp(3.35rem,9vw,8rem)] leading-[0.96] font-black tracking-[-0.075em] text-balance text-[#f4e7d2]">
+            从一个网站<br />
+            <em className="font-normal text-[#ebbb78] not-italic">开始</em>
+          </h2>
+          <p className="max-w-[24em] text-base leading-relaxed text-[#c5b9a7] sm:text-xl sm:leading-loose">
+            我小时候想有个自己的网站。后来，这件小事成了我写代码、做开源项目的起点。
+          </p>
+        </header>
 
-            <nav aria-label="故事章节" className="story-chapter-nav mx-auto">
-              <ol className="grid grid-cols-4 border-b border-white/12">
-                {CHAPTERS.map((chapter, index) => (
-                  <li key={chapter.id}>
-                    <a
-                      href={`#${chapter.id}`}
-                      aria-current={active === index ? 'location' : undefined}
-                      className="story-link flex min-h-11 cursor-pointer items-center justify-center gap-2 border-b-2 border-transparent px-1 text-sm text-[#b8b0a4] hover:text-[#f4f0e8] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#d7a35b] lg:min-h-14 lg:text-base"
-                    >
-                      <span aria-hidden="true" className="hidden font-mono text-[11px] tracking-[0.12em] sm:inline">{String(index + 1).padStart(2, '0')}</span>
-                      {chapter.title}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          </div>
-
-          <div className="min-w-0 lg:col-start-1 lg:row-start-1">
-            {CHAPTERS.map((chapter) => (
-              <article
-                key={chapter.id}
-                id={chapter.id}
-                aria-labelledby={`${chapter.id}-title`}
-                tabIndex={-1}
-                className="story-chapter flex min-h-[clamp(14rem,42svh,26rem)] flex-col border-b border-white/12 py-10 last:border-b-0 focus:outline-none sm:py-12 lg:min-h-[clamp(20rem,62svh,38rem)] lg:justify-center lg:py-14"
-              >
-                <h3 id={`${chapter.id}-title`} className="text-[clamp(3.25rem,7vw,6.5rem)] leading-[1.1] font-black tracking-[-0.07em] text-[#f4e7d2]">
-                  {chapter.title}
-                </h3>
-                <p className="story-para mt-5 max-w-[28em] text-[clamp(1.075rem,1.55vw,1.375rem)] leading-[1.85] text-[#cbc3b8] sm:mt-7">
-                  {chapter.body}
-                </p>
-              </article>
+        <nav aria-label="故事章节" className="story-comic-nav sticky top-0 z-10">
+          <ol className="grid grid-cols-4">
+            {CHAPTERS.map((chapter, index) => (
+              <li key={chapter.id}>
+                <a
+                  href={`#${chapter.id}`}
+                  aria-current={active === index ? 'location' : undefined}
+                  className="story-link flex min-h-12 cursor-pointer items-center justify-center gap-2 px-1 text-sm text-[#c5b9a7] hover:text-[#f4e7d2] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#d7a35b] sm:justify-start sm:px-4"
+                >
+                  <span aria-hidden="true" className="hidden font-mono text-[11px] tabular-nums sm:inline">0{index + 1}</span>
+                  {chapter.label}
+                </a>
+              </li>
             ))}
-          </div>
-        </div>
+          </ol>
+        </nav>
+
+        {CHAPTERS.map((chapter) => (
+          <article key={chapter.id} id={chapter.id} aria-labelledby={`${chapter.id}-title`} className="story-chapter" tabIndex={-1}>
+            <figure className="story-panel">
+              <Image src={`/story/${chapter.art}.webp`} alt={chapter.alt} fill sizes={IMAGE_SIZES} className="object-cover" />
+            </figure>
+            {chapter.detail && (
+              <div className="story-detail" aria-hidden="true">
+                <Image src={`/story/${chapter.art}.webp`} alt="" fill sizes={IMAGE_SIZES} className="object-cover" />
+              </div>
+            )}
+
+            <div className="story-copy">
+              <p className="font-mono text-xs tracking-[0.15em] text-[#ebbb78]">{chapter.time}</p>
+              <h3 id={`${chapter.id}-title`} className="mt-3 text-[clamp(2rem,4.2vw,4rem)] leading-[1.1] font-black tracking-[-0.055em] text-balance text-[#f4e7d2]">
+                {chapter.title.map((phrase) => <span key={phrase} className="inline-block whitespace-nowrap">{phrase}</span>)}
+              </h3>
+              <p className="mt-4 text-[clamp(1rem,1.4vw,1.2rem)] leading-[1.85] text-[#d1c7b5] sm:mt-5">{chapter.body}</p>
+              {chapter.link && (
+                <a
+                  href={chapter.link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-[#ebbb78] underline underline-offset-4 hover:text-[#f4e7d2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d7a35b]"
+                >
+                  {chapter.link.label}<FiArrowUpRight aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
