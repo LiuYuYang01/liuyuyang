@@ -33,9 +33,10 @@ export function RecentArticles({ articles }: { articles: RecentArticle[] }) {
         </header>
 
         {articles.length ? (
-          <ul data-reveal className={`grid gap-4 ${articles.length > 1 ? 'lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]' : 'max-w-2xl'}`}>
+          <ul data-reveal className={`grid gap-4 lg:gap-6 ${articles.length > 1 ? 'lg:grid-cols-2' : 'max-w-2xl'}`}>
             {articles.map((article, index) => {
               const featured = index === 0;
+              const coverOnLeft = index % 2 === 1;
               const date = new Date(article.publishedAt);
 
               return (
@@ -44,27 +45,32 @@ export function RecentArticles({ articles }: { articles: RecentArticle[] }) {
                     href={`${BLOG_URL}/article/${article.id}`}
                     target="_blank"
                     rel="noreferrer"
-                    className={`group relative flex h-full cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#101013] hover:border-[#d7a35b]/55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d7a35b] ${featured ? 'flex-col' : 'min-h-36 flex-row-reverse items-center gap-3 pr-4 sm:gap-5 sm:pr-5'}`}
+                    className={`group relative isolate flex h-full cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#101013] hover:border-[#d7a35b]/55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d7a35b] ${featured ? 'min-h-72 items-end' : `min-h-40 bg-[radial-gradient(ellipse_at_center,#d7a35b26,transparent)] lg:min-h-44 ${coverOnLeft ? '' : 'flex-row-reverse'}`}`}
                   >
-                    {article.cover ? (
-                      <div className={`relative shrink-0 overflow-hidden bg-[#1d1b19] ${featured ? 'aspect-[2.15] w-full border-b border-white/10' : 'aspect-square w-20 rounded-lg border border-white/10 sm:w-28'}`}>
-                        <ArticleCover
-                          src={article.cover}
-                          sizes={featured ? '(min-width: 1280px) 640px, (min-width: 1024px) 54vw, 92vw' : '(min-width: 640px) 112px, 80px'}
-                        />
+                    {article.cover && (
+                      <div className={featured
+                        ? 'absolute inset-0 -z-10'
+                        : `relative w-[36%] shrink-0 sm:w-[45%] ${coverOnLeft ? '[clip-path:polygon(0_0,100%_0,89%_100%,0_100%)]' : '[clip-path:polygon(11%_0,100%_0,100%_100%,0_100%)]'}`}
+                      >
+                        <ArticleCover src={article.cover} sizes={featured ? '(min-width: 1216px) 564px, (min-width: 1024px) 47vw, 92vw' : '(min-width: 1216px) 254px, (min-width: 1024px) 22vw, (min-width: 640px) 43vw, 34vw'} />
+                        <div aria-hidden="true" className={`pointer-events-none absolute inset-0 ${featured ? 'bg-linear-to-t from-[#101013] via-[#101013]/60 to-black/5' : 'bg-black/15'}`} />
                       </div>
-                    ) : null}
-                    <div className={`relative min-w-0 flex-1 ${featured ? 'px-5 py-6 sm:px-7' : 'py-4 pl-4 sm:pl-5'}`}>
-                      <div className="mb-2 flex items-center justify-between gap-3">
-                        <time dateTime={date.toISOString()} className="font-mono text-xs tracking-[0.1em] text-[#ebbb78]">
+                    )}
+                    <div className={`relative flex min-w-0 flex-1 flex-col ${featured ? 'p-5 sm:p-8' : 'justify-between gap-2 px-4 py-4 sm:px-6'}`}>
+                      <div className={featured ? 'mb-3' : `order-last flex ${coverOnLeft ? 'justify-end' : ''}`}>
+                        <time dateTime={date.toISOString()} className="inline-flex rounded-full bg-white/12 px-2.5 py-1 font-mono text-xs leading-none tracking-wider text-[#ebbb78]">
                           {dateFormat.format(date).replaceAll('/', '.')}
                         </time>
-                        <FiArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-[#b8b0a4] group-hover:text-[#ebbb78]" />
                       </div>
-                      <h3 className={`line-clamp-2 text-balance leading-snug font-semibold text-[#f5efe6] ${featured ? 'text-2xl md:text-3xl' : 'text-lg sm:text-xl'}`}>
+                      <h3 className={`leading-snug font-semibold text-[#f5efe6] ${featured ? 'line-clamp-2 text-2xl text-balance md:text-3xl' : 'line-clamp-2 text-base sm:line-clamp-1 sm:text-xl'}`}>
                         {article.title}
                       </h3>
-                      {article.description ? <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#c1b9ae]">{article.description}</p> : null}
+                      {article.description && <p className={`line-clamp-2 text-sm leading-relaxed text-[#c1b9ae] ${featured ? 'mt-2' : 'sm:indent-8'}`}>{article.description}</p>}
+                      {featured && (
+                        <span className="mt-4 inline-flex items-center gap-1 self-start text-sm font-semibold text-[#f5efe6] group-hover:text-[#ebbb78]">
+                          阅读全文 <FiArrowUpRight aria-hidden="true" className="size-4" />
+                        </span>
+                      )}
                     </div>
                   </a>
                 </li>
