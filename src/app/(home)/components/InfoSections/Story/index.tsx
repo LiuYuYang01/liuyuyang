@@ -66,7 +66,7 @@ const [site, stack, study, thrive] = CHAPTERS;
 function ChapterHeading({ chapter }: { chapter: (typeof CHAPTERS)[number] }) {
   return (
     <header className="story-chapter-heading">
-      <p className="story-chapter-time font-mono">{chapter.time}</p>
+      {/* <p className="story-chapter-time font-mono">{chapter.time}</p> */}
       <h3 id={`${chapter.id}-title`}>{chapter.title.join('')}</h3>
     </header>
   );
@@ -120,15 +120,11 @@ export function Story() {
         defaults: { ease: 'none' },
         scrollTrigger: { trigger: '.story-opening', start: 'top top', end: 'bottom bottom', scrub: 0.35 },
       })
-        .to('.story-opening-room', { scale: 1.19, yPercent: -9, rotate: -3, duration: 1 }, 0)
-        .to('.story-opening-monitor', { xPercent: 12, yPercent: -38, rotate: 6, scale: 1.18, duration: 1 }, 0)
-        .to('.story-opening-hands', { xPercent: -13, yPercent: -58, rotate: -9, scale: 1.29, duration: 1 }, 0)
-        .to('.story-opening-copy', { yPercent: -36, opacity: 0, duration: 0.57 }, 0)
-        .fromTo('.story-opening-beat', { yPercent: 95, opacity: 0 }, { yPercent: -22, opacity: 1, duration: 0.25 }, 0.22)
-        .to('.story-opening-beat', { yPercent: -120, opacity: 0, duration: 0.22 }, 0.51)
-        .fromTo('.story-opening-leaf', { y: 0, yPercent: 110 }, { y: 0, yPercent: 0, duration: 0.47, ease: 'power2.inOut' }, 0.53)
-        .fromTo('.story-opening-cut', { yPercent: 65, rotate: -11, opacity: 0 }, { yPercent: -69, rotate: 3, opacity: 1, duration: 0.34 }, 0.53)
-        .to('.story-opening-cut', { yPercent: -125, opacity: 0, duration: 0.13 }, 0.87);
+        .to('.story-opening-room', { scale: 1.08, yPercent: -3 * distance, duration: 1 }, 0)
+        .to('.story-opening-monitor', { yPercent: -9 * distance, scale: 1.06, duration: 1 }, 0)
+        .to('.story-opening-hands', { yPercent: -15 * distance, scale: 1.1, duration: 1 }, 0)
+        .to('.story-opening-copy', { y: -14 * distance, autoAlpha: 0, duration: 0.34, ease: 'power1.inOut' }, 0.38)
+        .fromTo('.story-opening-leaf', { yPercent: 110 }, { yPercent: 84, duration: 0.28, ease: 'power1.in' }, 0.72);
 
       section.querySelectorAll<HTMLElement>('.story-chapter-heading, .story-interlude blockquote').forEach((heading) => {
         gsap.from(heading.matches('header') ? heading.children : heading, {
@@ -227,11 +223,7 @@ export function Story() {
               向下读 <FiArrowDown aria-hidden="true" />
             </a>
           </div>
-          <p className="story-opening-beat" aria-hidden="true">让大家通过域名访问。</p>
           <div className="story-opening-leaf" aria-hidden="true" />
-          <div className="story-opening-cut" aria-hidden="true">
-            <Image src="/story/site-upload.webp" alt="" fill sizes="(min-width: 768px) 50vw, 72vw" className="object-cover" />
-          </div>
         </div>
       </header>
 
@@ -273,18 +265,18 @@ export function Story() {
               <StoryFrame art="building" alt="纸上画着把博客前台、后台和数据接起来的草图。" shot="stack-notes" depth={53} />
               <StoryFrame art={stack.art} alt={stack.alt} shot="stack-screen" depth={-55} />
             </div>
-            <div className="story-interlude">
-              <blockquote>「{stack.quote}」</blockquote>
-              <p className="story-caption">{stack.body[1]}</p>
-              <div className="story-ridge" aria-hidden="true">
-                <Image src="/story/paper-ridge.webp" alt="" fill sizes="(min-width: 64rem) 53rem, 92vw" className="object-contain" data-story-depth="14" />
-              </div>
+          </div>
+          <div className="story-interlude">
+            <blockquote>「{stack.quote}」</blockquote>
+            <p className="story-caption">{stack.body[1]}</p>
+            <div className="story-ridge" aria-hidden="true">
+              <Image src="/story/paper-ridge.webp" alt="" fill sizes="(min-width: 84rem) 73rem, 92vw" className="object-contain" data-story-depth="14" />
             </div>
-            <div className="story-reflection">
-              <p className="story-caption">{stack.body[2]}</p>
-              <div className="story-making" aria-hidden="true">
-                <Image src="/story/paper-making.webp" alt="" fill sizes="(min-width: 64rem) 24rem, (min-width: 48rem) 40vw, 85vw" className="object-contain" data-story-depth="14" />
-              </div>
+          </div>
+          <div className="story-reflection">
+            <p className="story-caption">{stack.body[2]}</p>
+            <div className="story-making" aria-hidden="true">
+              <Image src="/story/paper-making.webp" alt="" fill sizes="(min-width: 88rem) 42rem, (min-width: 48rem) 50vw, 90vw" className="object-contain" data-story-depth="14" />
             </div>
           </div>
         </article>
