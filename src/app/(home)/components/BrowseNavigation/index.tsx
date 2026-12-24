@@ -8,11 +8,10 @@ import styles from './index.module.scss';
 const sections = [
   ['top', '首页'],
   ['story', '我的故事'],
+  ['studio', 'ThriveX 展台'],
   ['location', '坐标'],
   ['freedom', '自由'],
   ['frames', '摄影'],
-  ['open-source', '开源'],
-  ['studio', 'ThriveX 展台'],
   ['sponsor', '赞助'],
   ['recent-articles', '最近文章'],
   ['wall', '留言'],

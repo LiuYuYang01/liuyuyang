@@ -6,7 +6,6 @@ import { Freedom } from './Freedom';
 import { Gallery } from './Gallery';
 import { Location } from './Location';
 import { Milestone } from './Milestone';
-import { OpenSource } from './OpenSource';
 import { PhotoWall } from './PhotoWall';
 import { ALBUM_PHOTOS, pickRandomPhotos } from './PhotoWall/photos';
 import { Quote } from './Quote';
@@ -32,11 +31,10 @@ export async function InfoSections() {
   return (
     <>
       <Story />
+      <Gallery />
       <Location />
       <Freedom />
       <PhotoWall photos={photos} />
-      <OpenSource />
-      <Gallery />
       {/* <Works /> */}
       {/* <Skills /> */}
       <Sponsor />

@@ -81,7 +81,7 @@ img {
   }
 }
 
-@keyframes opensource-video-ken {
+@keyframes hero-earth-ken {
   0%,
   100% {
     transform: scale(1.1) translate3d(0, 0, 0);
@@ -152,8 +152,8 @@ img {
   will-change: transform;
 }
 
-.opensource-video {
-  animation: opensource-video-ken 24s ease-in-out infinite;
+.hero-earth-video {
+  animation: hero-earth-ken 24s ease-in-out infinite;
   will-change: transform;
 }
 
@@ -165,11 +165,6 @@ img {
 .quote-peak {
   font-size: clamp(5.5rem, 22vw, 14rem);
   animation: quote-peak-pulse 4.5s ease-in-out infinite;
-}
-
-.opensource-signal-track {
-  animation: marquee 42s linear infinite;
-  will-change: transform;
 }
 
 .location-pin-core {

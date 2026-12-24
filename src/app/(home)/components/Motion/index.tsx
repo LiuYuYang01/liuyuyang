@@ -24,9 +24,10 @@ export function Motion({ children }: { children: ReactNode }) {
       gsap
         .timeline({ defaults: { ease: 'expo.out' } })
         .to('[data-hero-word]', { yPercent: 0, scaleY: 1, rotateX: 0, autoAlpha: 1, duration: 1.1, stagger: 0.12 })
-        .to('[data-hero-meta], [data-hero-visual]', { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.95, stagger: 0.1 }, '-=0.72')
-        .to('[data-orbit-avatar]', { scale: 1, rotate: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.95 }, '-=0.65')
-        .to('[data-orbit-tag]', { y: 0, scale: 1, autoAlpha: 1, filter: 'blur(0px)', duration: 0.9, stagger: 0.09 }, '-=0.55');
+        .to('[data-hero-meta], [data-hero-visual]', { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.95, stagger: 0.1, clearProps: 'filter' }, '-=0.72')
+        .to('[data-orbit-avatar]', { scale: 1, rotate: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.95, clearProps: 'filter' }, '-=0.65')
+        // 入场结束后必须清掉内联 filter，否则父级的 filter 会让子元素 backdrop-filter 取不到背景，磨砂效果失效
+        .to('[data-orbit-tag]', { y: 0, scale: 1, autoAlpha: 1, filter: 'blur(0px)', duration: 0.9, stagger: 0.09, clearProps: 'filter' }, '-=0.55');
 
       root.querySelectorAll<HTMLElement>('[data-section]').forEach((section) => {
         // 不用 clip-path / blur：二者都会裁切中文字形溢出的墨水区域

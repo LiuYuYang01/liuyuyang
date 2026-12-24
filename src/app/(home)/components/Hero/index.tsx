@@ -50,7 +50,7 @@ export function Hero() {
             <a href="https://liuyuyang.net" target="_blank" rel="noreferrer" className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#539dfd] px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#050608] shadow-[0_10px_30px_rgba(83,157,253,0.2)] motion-safe:transition-[translate,scale,box-shadow] motion-safe:duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.02] hover:shadow-[0_14px_34px_rgba(83,157,253,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#539dfd]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608]">
               个人博客 <FaBookOpen className="transition-transform duration-300 ease-out group-hover:scale-110" />
             </a>
-            <a href="https://github.com/LiuYuYang01" target="_blank" rel="noreferrer" className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/12 bg-white/4 px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-white/82 shadow-[0_10px_30px_rgba(0,0,0,0.16)] motion-safe:transition-[translate,scale,box-shadow] motion-safe:duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.02] hover:border-[#539dfd]/35 hover:bg-white/8 hover:text-white hover:shadow-[0_14px_34px_rgba(0,0,0,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#539dfd]/55 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608]">
+            <a href="https://github.com/LiuYuYang01" target="_blank" rel="noreferrer" className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/10 px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-white shadow-lg shadow-blue-500/20 backdrop-blur-xl motion-safe:transition-[translate,scale,box-shadow] motion-safe:duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.02] hover:border-white/25 hover:bg-white/15 hover:shadow-[0_14px_34px_rgba(59,130,246,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#539dfd]/55 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608]">
               GitHub <FaGithub className="transition-transform duration-300 ease-out group-hover:rotate-12" />
             </a>
             <a href="#story" className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 text-sm text-[#9fe8d0] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9fe8d0]">
@@ -58,19 +58,19 @@ export function Hero() {
             </a>
           </div>
           <div data-hero-meta className="mt-12 grid gap-3 text-[11px] uppercase tracking-[0.22em] text-white/42 sm:grid-cols-4">
-            <div className="rounded-[18px] border border-white/10 bg-white/4 p-4">
+            <div className="rounded-[18px] border border-white/15 bg-white/10 p-4 shadow-lg shadow-blue-500/20 backdrop-blur-xl">
               <span className="block text-white/68">角色</span>
               <strong className="mt-2 block text-sm tracking-normal text-white">前端 / 后端</strong>
             </div>
-            <div className="rounded-[18px] border border-white/10 bg-white/4 p-4">
+            <div className="rounded-[18px] border border-white/15 bg-white/10 p-4 shadow-lg shadow-blue-500/20 backdrop-blur-xl">
               <span className="block text-white/68">坐标</span>
               <strong className="mt-2 block text-sm tracking-normal text-white">浙江 · 宁波</strong>
             </div>
-            <div className="rounded-[18px] border border-white/10 bg-white/4 p-4">
+            <div className="rounded-[18px] border border-white/15 bg-white/10 p-4 shadow-lg shadow-blue-500/20 backdrop-blur-xl">
               <span className="block text-white/68">开源</span>
               <strong className="mt-2 block text-sm tracking-normal text-white">ThriveX</strong>
             </div>
-            <div className="rounded-[18px] border border-white/10 bg-white/4 p-4">
+            <div className="rounded-[18px] border border-white/15 bg-white/10 p-4 shadow-lg shadow-blue-500/20 backdrop-blur-xl">
               <span className="block text-white/68">态度</span>
               <strong className="mt-2 block text-sm tracking-normal text-white">热爱驱动</strong>
             </div>
@@ -89,7 +89,7 @@ export function Hero() {
 
             {orbitTags.map((tag, index) => (
               <div key={tag.label} data-orbit-tag className={`absolute ${tag.className} z-20 flex justify-center ${index % 2 === 0 ? 'md:justify-start' : 'md:justify-end'}`} style={{ animationDelay: `${index * 0.35}s` }}>
-                <span className="orbit-tag-float inline-flex max-w-full cursor-pointer items-center rounded-full border border-white/12 bg-[#20252f]/90 px-4 py-2 text-[11px] font-medium leading-5 text-white/82 shadow-[0_12px_40px_rgba(0,0,0,0.22)] backdrop-blur-md transition-transform duration-500 ease-out hover:scale-[1.06]">
+                <span className="orbit-tag-float inline-flex max-w-full cursor-pointer items-center rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[11px] font-medium leading-5 text-white shadow-lg shadow-blue-500/20 backdrop-blur-xl transition-transform duration-500 ease-out hover:scale-[1.06]">
                   {tag.label}
                 </span>
               </div>
