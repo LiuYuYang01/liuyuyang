@@ -16,8 +16,8 @@ const sections = [
   ['sponsor', '赞助'],
   ['recent-articles', '最近文章'],
   ['wall', '留言'],
-  ['quote', '山顶'],
   ['milestone', '里程碑'],
+  ['quote', '山顶'],
 ] as const;
 
 export function BrowseNavigation() {

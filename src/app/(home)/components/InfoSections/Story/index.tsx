@@ -206,6 +206,7 @@ export function Story() {
 
   return (
     <section ref={sectionRef} id="story" aria-labelledby="story-title" className="story-comic relative isolate">
+      <h2 id="story-title" className="sr-only">我的故事</h2>
       <header className="story-opening">
         <div className="story-opening-stage">
           <div className="story-opening-room" aria-hidden="true">
@@ -218,9 +219,10 @@ export function Story() {
             <Image src="/story/ink-hands.webp" alt="" fill sizes="(min-width: 768px) 60vw, 100vw" className="object-contain" />
           </div>
           <div className="story-opening-copy">
-            <h2 id="story-title">🌐 Hello，<br /><em>我是刘宇阳</em></h2>
-            <p>02 年，全栈工程师 💻，代码狂热爱好者 🔥</p>
-            <p>✨ 我喜欢任何能给我带来成就感的事，比如编程、设计、剪辑，当然不止这些……</p>
+            <p>
+              ✨ 我喜欢任何能给我带来<strong>成就感</strong>的事，
+              <span>比如编程、设计、剪辑，当然不止这些……</span>
+            </p>
             <a href="#story-passion" className="story-read-link cursor-pointer">
               向下读 <FiArrowDown aria-hidden="true" />
             </a>

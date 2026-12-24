@@ -72,30 +72,28 @@
   width: min(100% - 4rem, 72rem);
   margin-inline: auto;
   padding-block: 3rem;
-  color: #f3eadd;
-
-  h2 {
-    font-size: clamp(3.1rem, 8.7vw, 8.2rem);
-    font-weight: 900;
-    line-height: 0.99;
-    letter-spacing: -0.075em;
-  }
-
-  em {
-    color: #ebbb78;
-    font-weight: 500;
-    font-style: normal;
-  }
 
   p {
-    max-width: 28em;
-    margin-top: 0.9rem;
-    color: #e3d7c7;
-    font-size: clamp(0.96rem, 1.5vw, 1.22rem);
-    line-height: 1.8;
+    max-width: min(100%, 35rem);
+    color: #f3eadd;
+    font-size: clamp(1.65rem, 2.9vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.45;
+    text-wrap: balance;
   }
 
-  h2 + p { margin-top: 1.45rem; }
+  strong { color: #ebbb78; }
+
+  p span {
+    display: block;
+    margin-top: 0.6rem;
+    color: #e3d7c7;
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    font-weight: 400;
+    line-height: 1.75;
+  }
+
+  .story-read-link { font-size: 1rem; font-weight: 600; }
 }
 
 .story-read-link {

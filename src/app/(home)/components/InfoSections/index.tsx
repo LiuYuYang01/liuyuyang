@@ -40,8 +40,8 @@ export async function InfoSections() {
       <Sponsor />
       <RecentArticles articles={articles} />
       <Wall walls={walls} />
-      <Quote />
       <Milestone milestones={milestones} />
+      <Quote />
     </>
   );
 }
