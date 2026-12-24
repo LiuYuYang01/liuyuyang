@@ -1,3 +1,8 @@
+'use client';
+
+import { useState } from 'react';
+import { FiPause, FiPlay } from 'react-icons/fi';
+
 import type { Wall } from '@/types/wall';
 
 import { SectionTitle } from '../../SectionTitle';
@@ -22,6 +27,7 @@ const padWallRow = (row: Wall[], minCount = 8) => {
 };
 
 export function Wall({ walls }: { walls: Wall[] }) {
+  const [paused, setPaused] = useState(false);
   const wallRows = getWallRows(walls);
 
   return (
@@ -33,6 +39,18 @@ export function Wall({ walls }: { walls: Wall[] }) {
           </>
         }
       />
+      {walls.length > 0 && (
+        <div className="mb-3 flex justify-center motion-reduce:hidden">
+          <button
+            type="button"
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/14 px-4 text-sm text-white/75 hover:border-[#9fe8d0]/45 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9fe8d0]"
+            onClick={() => setPaused((value) => !value)}
+          >
+            {paused ? <FiPlay aria-hidden="true" /> : <FiPause aria-hidden="true" />}
+            {paused ? '继续滚动留言' : '暂停滚动留言'}
+          </button>
+        </div>
+      )}
       <div data-reveal className="w-full py-5 md:py-6">
         {walls.length ? (
           <div className="relative h-[70vh] min-h-[560px] w-full overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
@@ -48,6 +66,7 @@ export function Wall({ walls }: { walls: Wall[] }) {
                       className="flex w-max items-stretch gap-3"
                       style={{
                         animation: `marquee ${duration}s linear infinite${reverse ? ' reverse' : ''}`,
+                        animationPlayState: paused ? 'paused' : 'running',
                       }}
                     >
                       {rowWalls.map((wall, itemIndex) => (

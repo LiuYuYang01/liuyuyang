@@ -19,6 +19,8 @@
   position: relative;
   height: clamp(286px, 34cqw, 545px);
   touch-action: pan-y pinch-zoom;
+
+  &[data-dragging] .card { cursor: grabbing; }
 }
 
 .scenery {
@@ -95,6 +97,13 @@
     rotateZ(var(--tilt))
     scale(var(--scale));
   transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-dragging] .slot {
+    translate: var(--drag-x, 0px) 0;
+    transition: none;
+  }
 }
 
 .card {

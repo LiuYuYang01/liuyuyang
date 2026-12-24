@@ -33,7 +33,7 @@ export function RecentArticles({ articles }: { articles: RecentArticle[] }) {
         </header>
 
         {articles.length ? (
-          <ul data-reveal className={`grid gap-4 lg:gap-6 ${articles.length > 1 ? 'lg:grid-cols-2' : 'max-w-2xl'}`}>
+          <ul data-reveal-group className={`grid gap-4 lg:gap-6 ${articles.length > 1 ? 'lg:grid-cols-2' : 'max-w-2xl'}`}>
             {articles.map((article, index) => {
               const featured = index === 0;
               const coverOnLeft = index % 2 === 1;

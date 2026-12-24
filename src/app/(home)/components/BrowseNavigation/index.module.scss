@@ -1,0 +1,99 @@
+.navigation {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  color: #f5efe6;
+  pointer-events: none;
+}
+
+.progress {
+  height: 2px;
+  background: linear-gradient(90deg, #539dfd, #9fe8d0);
+  transform: scaleX(var(--page-progress, 0));
+  transform-origin: left;
+}
+
+.dock {
+  position: absolute;
+  right: max(0.9rem, env(safe-area-inset-right));
+  bottom: max(0.9rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: 500 0.83rem / 1.35 ui-sans-serif, system-ui, sans-serif;
+  pointer-events: auto;
+}
+
+.menu { position: relative; }
+
+.summary,
+.top {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 1px solid #ffffff30;
+  border-radius: 999px;
+  background: #10151b;
+  box-shadow: 0 6px 22px #0006;
+  cursor: pointer;
+
+  &:hover { color: #9fe8d0; }
+  svg { flex: none; }
+}
+
+.summary {
+  min-width: 7.6rem;
+  padding-inline: 0.85rem;
+  list-style: none;
+
+  &::-webkit-details-marker { display: none; }
+}
+
+.chevron { opacity: 0.66; }
+.menu[open] .chevron { rotate: 180deg; }
+.menu:not([open]) .links { display: none; }
+.top { width: 2.75rem; }
+
+.links {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(17rem, calc(100vw - 4.6rem));
+  max-height: 64svh;
+  padding: 0.45rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  gap: 0.15rem;
+  border: 1px solid #ffffff30;
+  border-radius: 1rem;
+  background: #10151b;
+  box-shadow: 0 10px 40px #0008;
+
+  a {
+    display: flex;
+    min-height: 2.65rem;
+    align-items: center;
+    padding: 0.35rem 0.62rem;
+    border-radius: 0.6rem;
+    cursor: pointer;
+
+    &:hover { background: #ffffff12; }
+    &[aria-current='location'] { background: #9fe8d021; color: #b7ffe8; }
+  }
+}
+
+.dock :focus-visible { outline: 2px solid #9fe8d0; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chevron { transition: rotate 200ms ease-out; }
+  .menu[open] .links { animation: navigation-in 180ms ease-out both; }
+}
+
+@keyframes navigation-in {
+  from { opacity: 0; translate: 0 0.4rem; }
+  to { opacity: 1; translate: 0 0; }
+}

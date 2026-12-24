@@ -40,7 +40,7 @@ export function Gallery() {
   const [previewIndex, setPreviewIndex] = useState<number | null>(null);
   const activeCardRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const dragStart = useRef<{ id: number; x: number; y: number } | null>(null);
   const swiped = useRef(false);
   const count = galleryPhotos.length;
 
@@ -48,12 +48,19 @@ export function Gallery() {
     setActiveIndex((index) => (index + direction + count) % count);
   }
 
-  function endSwipe(event: PointerEvent<HTMLDivElement>) {
-    if (!touchStart.current) return;
+  function resetDrag(stage: HTMLDivElement) {
+    dragStart.current = null;
+    stage.removeAttribute('data-dragging');
+    stage.style.removeProperty('--drag-x');
+  }
 
-    const x = event.clientX - touchStart.current.x;
-    const y = event.clientY - touchStart.current.y;
-    touchStart.current = null;
+  function endSwipe(event: PointerEvent<HTMLDivElement>) {
+    const start = dragStart.current;
+    if (start?.id !== event.pointerId) return;
+
+    const x = event.clientX - start.x;
+    const y = event.clientY - start.y;
+    resetDrag(event.currentTarget);
     if (Math.abs(x) < 36 || Math.abs(x) < Math.abs(y) * 1.2) return;
 
     swiped.current = true;
@@ -92,17 +99,35 @@ export function Gallery() {
         <div
           className={styles.stage}
           onPointerDown={(event) => {
+            if (!event.isPrimary || event.button !== 0) return;
             swiped.current = false;
-            touchStart.current = event.pointerType === 'touch' ? { x: event.clientX, y: event.clientY } : null;
+            dragStart.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
           }}
           onPointerUp={endSwipe}
-          onPointerCancel={() => { touchStart.current = null; }}
+          onPointerCancel={(event) => resetDrag(event.currentTarget)}
           onPointerMove={(event) => {
+            const stage = event.currentTarget;
+            const start = dragStart.current;
+            if (start?.id === event.pointerId) {
+              const x = event.clientX - start.x;
+              const y = event.clientY - start.y;
+              if (Math.abs(x) > 10 && Math.abs(x) > Math.abs(y) * 1.2) {
+                if (!stage.hasPointerCapture(event.pointerId)) stage.setPointerCapture(event.pointerId);
+                stage.setAttribute('data-dragging', '');
+              }
+              if (stage.hasAttribute('data-dragging')) {
+                stage.style.setProperty('--drag-x', `${Math.max(-54, Math.min(54, x * 0.33))}px`);
+              }
+            }
             if (event.pointerType !== 'mouse') return;
-            const bounds = event.currentTarget.getBoundingClientRect();
-            event.currentTarget.style.setProperty('--light-x', `${(event.clientX - bounds.left - bounds.width / 2) * 0.2}px`);
+            const bounds = stage.getBoundingClientRect();
+            stage.style.setProperty('--light-x', `${(event.clientX - bounds.left - bounds.width / 2) * 0.2}px`);
           }}
-          onPointerLeave={(event) => event.currentTarget.style.removeProperty('--light-x')}
+          onPointerLeave={(event) => {
+            const stage = event.currentTarget;
+            if (!stage.hasPointerCapture(event.pointerId)) resetDrag(stage);
+            stage.style.removeProperty('--light-x');
+          }}
           onClickCapture={(event) => {
             if (!swiped.current || event.detail === 0) return;
             swiped.current = false;
@@ -196,6 +221,7 @@ export function Gallery() {
           <FiArrowRight aria-hidden="true" className="size-4" />
         </button>
       </div>
+      <p className="mt-3 text-center font-sans text-xs text-white/60">拖动或滑动切换界面</p>
 
       {previewIndex !== null && createPortal(
         <PhotoPreview

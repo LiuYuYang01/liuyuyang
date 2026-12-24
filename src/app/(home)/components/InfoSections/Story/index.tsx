@@ -28,9 +28,10 @@ const CHAPTERS = [
     time: '自学编程',
     art: 'next-page',
     alt: '开发者坐在电脑前，窗外是亮起灯火的城市。',
+    quote: '半山腰的风景很美，然而我还是更想到山顶去看看。',
     body: [
       '🚀 再往后，我决定自学编程。我了解到网站开发是由前后端组成的。🌐 我认为如果只会前端，那么做出来的不是一个完整的项目，而只会后端，那么连界面都看不到又有什么意义呢？我认为一个对计算机编程真正感兴趣的人一定不会仅限于前端或后端。所谓「不谋全局者，不足谋一域」，自此开启了我的全栈之路。',
-      '🏔️「半山腰的风景很美，然而我还是更想到山顶去看看。」我的梦想是做一名技术顶尖的程序员，也就是架构师。有句话说得好，「不想当架构师的程序员不是一个好的程序员」。',
+      '我的梦想是做一名技术顶尖的程序员，也就是架构师。有句话说得好，「不想当架构师的程序员不是一个好的程序员」。',
       '其实我享受的不仅仅是编写代码的过程，更是亲手将一个想法变成真正可用的产品。这种从无到有、从构想到落地的成就感，正是我始终热爱编程的原因之一。',
     ],
   },
@@ -87,6 +88,8 @@ export function Story() {
     const section = sectionRef.current;
     if (!section) return;
 
+    const book = section.querySelector<HTMLElement>('.story-book');
+    const navigation = book?.querySelector<HTMLElement>('.story-comic-nav');
     const chapters = Array.from(section.querySelectorAll<HTMLElement>('.story-chapter'));
     let frame = 0;
 
@@ -95,6 +98,12 @@ export function Story() {
       const readingLine = window.innerHeight * 0.42;
       const index = chapters.findLastIndex((chapter) => chapter.getBoundingClientRect().top <= readingLine);
       setActive(Math.max(0, index));
+
+      if (book && navigation) {
+        const { top, height } = book.getBoundingClientRect();
+        const progress = gsap.utils.clamp(0, 1, (readingLine - top) / height);
+        navigation.style.setProperty('--story-progress', `${progress}`);
+      }
     };
     const scheduleUpdate = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -103,7 +112,10 @@ export function Story() {
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia(section);
 
-    media.add('(prefers-reduced-motion: no-preference)', () => {
+    media.add({ motion: '(prefers-reduced-motion: no-preference)', desktop: '(min-width: 768px)' }, ({ conditions }) => {
+      if (!conditions?.motion) return;
+      const distance = conditions.desktop ? 1 : 0.5;
+
       gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: { trigger: '.story-opening', start: 'top top', end: 'bottom bottom', scrub: 0.35 },
@@ -118,12 +130,50 @@ export function Story() {
         .fromTo('.story-opening-cut', { yPercent: 65, rotate: -11, opacity: 0 }, { yPercent: -69, rotate: 3, opacity: 1, duration: 0.34 }, 0.53)
         .to('.story-opening-cut', { yPercent: -125, opacity: 0, duration: 0.13 }, 0.87);
 
-      gsap.utils.toArray<HTMLElement>('[data-story-depth]').forEach((element) => {
-        const depth = Number(element.dataset.storyDepth);
-        gsap.fromTo(element, { y: depth, x: depth * 0.27, rotate: depth * 0.05 }, {
+      section.querySelectorAll<HTMLElement>('.story-chapter-heading, .story-interlude blockquote').forEach((heading) => {
+        gsap.from(heading.matches('header') ? heading.children : heading, {
+          y: 26 * distance,
+          opacity: 0.25,
+          duration: 0.8,
+          ease: 'power3.out',
+          stagger: 0.12,
+          scrollTrigger: { trigger: heading, start: 'top 88%', once: true },
+        });
+      });
+
+      section.querySelectorAll<HTMLElement>('.story-frame').forEach((panel) => {
+        gsap.fromTo(panel, { clipPath: 'inset(6% 4% 14% 4%)', opacity: 0.2 }, {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          opacity: 1,
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'clipPath,opacity',
+          scrollTrigger: { trigger: panel, start: 'top 91%', once: true },
+        });
+      });
+
+      gsap.fromTo('.story-ridge', { clipPath: 'inset(0% 92% 0% 0%)', opacity: 0.25 }, {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        opacity: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: '.story-ridge', start: 'top 97%', end: 'center 58%', scrub: 0.45 },
+      });
+
+      section.querySelectorAll<HTMLElement>('.story-making, .story-classroom').forEach((art) => {
+        gsap.from(art, {
+          x: 30 * distance,
+          scale: 0.96,
+          opacity: 0.18,
+          duration: 1,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: art, start: 'top 90%', once: true },
+        });
+      });
+
+      section.querySelectorAll<HTMLElement>('[data-story-depth]').forEach((element) => {
+        const depth = Number(element.dataset.storyDepth) * (conditions.desktop ? 1 : 0.35);
+        gsap.fromTo(element, { y: depth }, {
           y: -depth * 0.45,
-          x: 0,
-          rotate: -depth * 0.035,
           ease: 'none',
           scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 0.45 },
         });
@@ -204,59 +254,74 @@ export function Story() {
         <article id={site.id} aria-labelledby={`${site.id}-title`} className="story-chapter story-paper" tabIndex={-1}>
           <div className="story-inner">
             <ChapterHeading chapter={site} />
-            <p className="story-caption story-caption--left" data-story-depth="19">{site.body[0]}</p>
+            <p className="story-caption story-caption--left">{site.body[0]}</p>
             <div className="story-spread story-spread--site">
               <StoryFrame art={site.art} alt={site.alt} shot="site" depth={54} />
               <StoryFrame art="site-address" alt="桌上的笔记本画着一幅关于网站地址的草图。" shot="site-detail" depth={-82} />
             </div>
-            <p className="story-caption story-caption--right" data-story-depth="-21">{site.body[1]}</p>
+            <p className="story-caption story-caption--right">{site.body[1]}</p>
           </div>
         </article>
 
-        <article id={stack.id} aria-labelledby={`${stack.id}-title`} className="story-chapter story-paper" tabIndex={-1}>
+        <article id={stack.id} aria-labelledby={`${stack.id}-title`} className="story-chapter story-paper story-paper--stack" tabIndex={-1}>
           <div className="story-inner">
             <ChapterHeading chapter={stack} />
-            <p className="story-caption" data-story-depth="22">{stack.body[0]}</p>
+            <p className="story-caption">{stack.body[0]}</p>
             <div className="story-spread story-spread--stack">
               <StoryFrame art="building" alt="纸上画着把博客前台、后台和数据接起来的草图。" shot="stack-notes" depth={53} />
               <StoryFrame art={stack.art} alt={stack.alt} shot="stack-screen" depth={-55} />
             </div>
             <div className="story-interlude">
-              <p data-story-depth="32">{stack.body[1]}</p>
+              <blockquote>「{stack.quote}」</blockquote>
+              <p className="story-caption">{stack.body[1]}</p>
+              <div className="story-ridge" aria-hidden="true">
+                <Image src="/story/paper-ridge.webp" alt="" fill sizes="(min-width: 64rem) 53rem, 92vw" className="object-contain" data-story-depth="14" />
+              </div>
             </div>
             <div className="story-reflection">
-              <p className="story-caption story-caption--right" data-story-depth="16">{stack.body[2]}</p>
+              <p className="story-caption">{stack.body[2]}</p>
+              <div className="story-making" aria-hidden="true">
+                <Image src="/story/paper-making.webp" alt="" fill sizes="(min-width: 64rem) 24rem, (min-width: 48rem) 40vw, 85vw" className="object-contain" data-story-depth="14" />
+              </div>
             </div>
           </div>
         </article>
 
         <article id={study.id} aria-labelledby={`${study.id}-title`} className="story-chapter story-paper story-paper--study" tabIndex={-1}>
           <div className="story-inner">
-            <ChapterHeading chapter={study} />
-            <p className="story-caption story-caption--left" data-story-depth="17">{study.body[0]}</p>
+            <div className="story-study-opening">
+              <div className="story-study-copy">
+                <ChapterHeading chapter={study} />
+                <p className="story-caption">{study.body[0]}</p>
+              </div>
+              <div className="story-classroom" aria-hidden="true">
+                <Image src="/story/paper-classroom.webp" alt="" fill sizes="(min-width: 768px) 46vw, 90vw" className="object-contain object-right" data-story-depth="26" />
+              </div>
+            </div>
             <div className="story-spread story-spread--study">
               <StoryFrame art={study.art} alt={study.alt} shot="study" depth={48} />
               <StoryFrame art="study-explain" alt="两位同学隔着过道一起看纸上的练习题。" shot="study-detail" depth={-67} />
-              <StoryFrame art="study-after-class" alt="夜晚课桌上放着打开的练习本、铅笔和耳机。" shot="study-notes" depth={70} />
             </div>
           </div>
         </article>
 
         <article id={thrive.id} aria-labelledby={`${thrive.id}-title`} className="story-chapter story-night" tabIndex={-1}>
           <div className="story-night-backdrop" aria-hidden="true">
-            <Image src="/story/release-night.webp" alt="" fill sizes="100vw" className="story-night-landscape object-cover" />
+            <div className="story-night-landscape">
+              <Image src="/story/release-night.webp" alt="" fill sizes="100vw" className="object-cover" />
+            </div>
             <div className="story-night-server">
               <Image src="/story/workbench-server.webp" alt="" fill sizes="20vw" className="object-contain" />
             </div>
           </div>
           <div className="story-inner story-night-pages">
             <ChapterHeading chapter={thrive} />
-            <p className="story-caption story-caption--left" data-story-depth="22">{thrive.body[0]}</p>
+            <p className="story-caption story-caption--left">{thrive.body[0]}</p>
             <div className="story-spread story-spread--night">
               <StoryFrame art={thrive.art} alt={thrive.alt} shot="thrive-site" depth={-70} />
               <StoryFrame art="release-console" alt="暗处的电脑上亮着部署终端，旁边是小型服务器。" shot="thrive-detail" depth={104} />
             </div>
-            <p className="story-caption story-caption--right" data-story-depth="-24">{thrive.body[1]}</p>
+            <p className="story-caption story-caption--right">{thrive.body[1]}</p>
             <div className="story-ending">
               <a href={thrive.link.href} target="_blank" rel="noreferrer" className="story-read-link cursor-pointer">
                 {thrive.link.label}<FiArrowUpRight aria-hidden="true" />

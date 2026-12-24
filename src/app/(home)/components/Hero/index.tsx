@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { FaBookOpen, FaGithub } from 'react-icons/fa6';
+import { FiArrowDown } from 'react-icons/fi';
 
 import { Earth } from '../Earth';
 
@@ -46,11 +47,14 @@ export function Hero() {
             </p>
           </div>
           <div data-hero-meta className="mt-9 flex flex-wrap gap-3">
-            <a href="https://liuyuyang.net" target="_blank" rel="noreferrer" className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#539dfd] px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#050608] shadow-[0_10px_30px_rgba(83,157,253,0.2)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_14px_34px_rgba(83,157,253,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#539dfd]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608]">
+            <a href="https://liuyuyang.net" target="_blank" rel="noreferrer" className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#539dfd] px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#050608] shadow-[0_10px_30px_rgba(83,157,253,0.2)] motion-safe:transition-[translate,scale,box-shadow] motion-safe:duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.02] hover:shadow-[0_14px_34px_rgba(83,157,253,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#539dfd]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608]">
               个人博客 <FaBookOpen className="transition-transform duration-300 ease-out group-hover:scale-110" />
             </a>
-            <a href="https://github.com/LiuYuYang01" target="_blank" rel="noreferrer" className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/12 bg-white/4 px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-white/82 shadow-[0_10px_30px_rgba(0,0,0,0.16)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-[#539dfd]/35 hover:bg-white/8 hover:text-white hover:shadow-[0_14px_34px_rgba(0,0,0,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#539dfd]/55 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608]">
+            <a href="https://github.com/LiuYuYang01" target="_blank" rel="noreferrer" className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/12 bg-white/4 px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-white/82 shadow-[0_10px_30px_rgba(0,0,0,0.16)] motion-safe:transition-[translate,scale,box-shadow] motion-safe:duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.02] hover:border-[#539dfd]/35 hover:bg-white/8 hover:text-white hover:shadow-[0_14px_34px_rgba(0,0,0,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#539dfd]/55 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608]">
               GitHub <FaGithub className="transition-transform duration-300 ease-out group-hover:rotate-12" />
+            </a>
+            <a href="#location" className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 text-sm text-[#9fe8d0] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9fe8d0]">
+              开始浏览 <FiArrowDown aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5 motion-safe:group-focus-visible:translate-y-0.5" />
             </a>
           </div>
           <div data-hero-meta className="mt-12 grid gap-3 text-[11px] uppercase tracking-[0.22em] text-white/42 sm:grid-cols-4">
@@ -73,9 +77,9 @@ export function Hero() {
           </div>
         </div>
 
-        <div data-hero-visual data-parallax className="relative mx-auto flex w-full max-w-[560px] items-center justify-center py-8 lg:py-10">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.03),transparent_62%)]" />
-          <div className="relative flex h-[520px] w-full items-center justify-center md:h-[560px]">
+        <div data-hero-visual className="relative mx-auto flex w-full max-w-[560px] items-center justify-center py-8 lg:py-10">
+          <div data-hero-light aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,#539dfd26,transparent_62%)]" />
+          <div data-parallax className="relative flex h-[520px] w-full items-center justify-center md:h-[560px]">
             <div data-orbit-avatar className="absolute z-10 h-[220px] w-[220px] cursor-pointer overflow-hidden rounded-full border border-white/12 bg-[#0b0f14] p-2 shadow-[0_24px_70px_rgba(0,0,0,0.55)] transition-transform duration-500 ease-out hover:scale-[1.04] md:h-[250px] md:w-[250px]">
               <div className="relative h-full w-full overflow-hidden rounded-full bg-white/5">
                 <Image src="https://q.qlogo.cn/g?b=qq&nk=3311118881&s=640" alt="刘宇阳头像" fill priority sizes="(min-width:1024px)250px,250px" className="object-cover object-center" />

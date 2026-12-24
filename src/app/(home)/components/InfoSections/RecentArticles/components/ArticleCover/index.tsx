@@ -22,7 +22,7 @@ export function ArticleCover({ src, sizes }: { src: string; sizes: string }) {
       fill
       sizes={sizes}
       onError={() => setFailedSrc(src)}
-      className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]"
+      className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04] motion-safe:group-focus-visible:scale-[1.04]"
     />
   );
 }
