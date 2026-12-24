@@ -4,58 +4,80 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { FiArrowUpRight } from 'react-icons/fi';
+import { FiArrowDown, FiArrowUpRight } from 'react-icons/fi';
 
 import './story.scss';
 
 const CHAPTERS = [
   {
     id: 'story-passion',
-    label: '起点',
-    title: ['让朋友打开', '我的网站'],
-    time: '2017—2019',
+    label: '建站',
+    title: ['网站是怎么', '做出来的？'],
+    time: '2019 · 建站起点',
     art: 'first-site',
     alt: '年轻的开发者坐在家用电脑前，试着搭出自己的第一个网页。',
-    detail: true,
-    body: '2017 年，我进了站长圈。第一次看到朋友输入域名，就能打开我部署的网站，我特别有成就感。2019 年，我有了自己的个人博客，也开始自学编程，想弄懂网页是怎么做出来的。',
-    link: undefined,
+    body: [
+      '💡 我从小就对计算机非常感兴趣，尤其是软件领域。起初，我经常在网上寻找别人开发好的源码，把它部署到服务器，再让大家通过域名访问。我觉得这是一件非常有成就感的事情。⚡',
+      '⏳ 记得 2019 年的某一天，我通过搜索引擎了解到了网站是怎么制作的。🌐 从此，命运的齿轮开始转动，⚙️ 为多年以后的恍惚埋下了伏笔。',
+    ],
   },
   {
     id: 'story-perspective',
-    label: '做完整',
-    title: ['网页背后', '还有什么？'],
-    time: '从前台到后台',
-    art: 'building',
-    alt: '桌上摊着手绘的项目草图，线条把页面、后台和数据连起来。',
-    detail: false,
-    body: '我用原生 JavaScript 写过博客前台，后来换成 Vue 3。页面能看了，我又用 Flask 和 MySQL 做后端，给自己做了一个管理后台。一篇文章从写下、保存到被读者打开，我终于能把这几步接起来。',
-    link: undefined,
+    label: '全栈',
+    title: ['不谋全局者，', '不足谋一域'],
+    time: '自学编程',
+    art: 'next-page',
+    alt: '开发者坐在电脑前，窗外是亮起灯火的城市。',
+    body: [
+      '🚀 再往后，我决定自学编程。我了解到网站开发是由前后端组成的。🌐 我认为如果只会前端，那么做出来的不是一个完整的项目，而只会后端，那么连界面都看不到又有什么意义呢？我认为一个对计算机编程真正感兴趣的人一定不会仅限于前端或后端。所谓「不谋全局者，不足谋一域」，自此开启了我的全栈之路。',
+      '🏔️「半山腰的风景很美，然而我还是更想到山顶去看看。」我的梦想是做一名技术顶尖的程序员，也就是架构师。有句话说得好，「不想当架构师的程序员不是一个好的程序员」。',
+      '其实我享受的不仅仅是编写代码的过程，更是亲手将一个想法变成真正可用的产品。这种从无到有、从构想到落地的成就感，正是我始终热爱编程的原因之一。',
+    ],
   },
   {
     id: 'story-full-stack',
-    label: '开源',
-    title: ['终于换上', '自己写的博客'],
-    time: '2022—2024',
-    art: 'release',
-    alt: '显示器同时展示博客前台和文章管理后台，一旁的服务器亮着指示灯。',
-    detail: true,
-    body: '我用过 WordPress 和 Typecho，也在做自己的博客系统。2022 年，我发布了 Thrive 1.0。到了 2024 年，ThriveX 2.0 发布，我正式把博客换成了自己写的系统。',
-    link: { href: 'https://github.com/LiuYuYang01/ThriveX-Admin', label: '查看 ThriveX' },
+    label: '求学',
+    title: ['在传智', '学习的三年'],
+    time: '传智教育',
+    art: 'ink-study',
+    alt: '几位同学在课堂里围着电脑和项目手稿讨论。',
+    body: [
+      '我没有选择传统的教育体系，而是选择了传智教育这家 IT 培训机构，因为我觉得这所学校很适合我的节奏。在这里，我认识了来自五湖四海的伙伴，三年里共同学习、共同进步。',
+    ],
   },
   {
     id: 'story-architect',
-    label: '下一页',
-    title: ['还是那个起点'],
-    time: '2026 · ThriveX 4.0',
-    art: 'next-page',
-    alt: '傍晚的工作室里，开发者坐在电脑旁，窗外是亮起灯火的城市。',
-    detail: false,
-    body: '到了 ThriveX 4.0，我开始花更多时间打磨站长日常会用到的地方，从第一次安装，到后台里的评论和文件管理。做了这么多年，我还是很享受把一个想法变成一个能用的网站。',
-    link: { href: 'https://liuyuyang.net/article/2290', label: '读 ThriveX 4.0 的发布故事' },
+    label: 'ThriveX',
+    title: ['做一款属于', '自己的博客系统'],
+    time: '2023—2024 · ThriveX',
+    art: 'release',
+    alt: '显示器同时展示博客前台和文章管理后台，一旁的服务器亮着指示灯。',
+    body: [
+      '🎉 经过多年的技术沉淀，⏳ 我终于成为了一名独当一面的全栈工程师！👑 这时候我想做出点东西。刚好当时我在用别人的博客系统 Typecho。📚 因为这个系统是用 PHP 写的，我不懂这门语言，没办法扩展功能。我当时觉得这套技术栈已经不算主流，也没必要再花精力去学。最关键的是，那时这个博客系统已经断更了很多年。于是我打算开发一款属于自己的博客系统。💡 我是一个执行力非常强的人，💪 只要我下定决心做一件事，就会不惜一切代价去完成它。🔥',
+      '🛠️ 终于在 2023 年，我发布了第一版，使用 Vue 3 和 Python Flask。但当时考虑得不周到，前端没有采用服务端渲染，对 SEO 不够友好。🔍 到了 2024 年底，我陆续发布了第二版，🚀 使用 Next.js 和 Spring Boot，🍃 弥补了旧版的很多缺陷。这个版本我一直在维护，⚡ 项目已经在 GitHub 开源，并且会持续更新、永不收费。💰',
+    ],
+    link: { href: 'https://github.com/LiuYuYang01/ThriveX-Admin', label: '查看 ThriveX 源码' },
   },
 ] as const;
 
-const IMAGE_SIZES = '(min-width: 1280px) 1000px, (min-width: 1024px) 80vw, 100vw';
+const [site, stack, study, thrive] = CHAPTERS;
+
+function ChapterHeading({ chapter }: { chapter: (typeof CHAPTERS)[number] }) {
+  return (
+    <header className="story-chapter-heading">
+      <p className="story-chapter-time font-mono">{chapter.time}</p>
+      <h3 id={`${chapter.id}-title`}>{chapter.title.join('')}</h3>
+    </header>
+  );
+}
+
+function StoryFrame({ art, alt, shot, depth }: { art: string; alt: string; shot: string; depth: number }) {
+  return (
+    <figure className="story-frame" data-shot={shot} data-story-depth={depth} aria-hidden={alt ? undefined : true}>
+      <Image src={`/story/${art}.webp`} alt={alt} fill sizes="(min-width: 1024px) 48vw, 92vw" className="object-cover" />
+    </figure>
+  );
+}
 
 export function Story() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -82,62 +104,96 @@ export function Story() {
     const media = gsap.matchMedia(section);
 
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      chapters.forEach((chapter) => {
-        const panel = chapter.querySelector('.story-panel');
-        const image = panel?.querySelector('img');
-        const copy = chapter.querySelector('.story-copy');
-        const detail = chapter.querySelector('.story-detail');
-        if (!panel || !image || !copy) return;
+      gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: '.story-opening', start: 'top top', end: 'bottom bottom', scrub: 0.35 },
+      })
+        .to('.story-opening-room', { scale: 1.19, yPercent: -9, rotate: -3, duration: 1 }, 0)
+        .to('.story-opening-monitor', { xPercent: 12, yPercent: -38, rotate: 6, scale: 1.18, duration: 1 }, 0)
+        .to('.story-opening-hands', { xPercent: -13, yPercent: -58, rotate: -9, scale: 1.29, duration: 1 }, 0)
+        .to('.story-opening-copy', { yPercent: -36, opacity: 0, duration: 0.57 }, 0)
+        .fromTo('.story-opening-beat', { yPercent: 95, opacity: 0 }, { yPercent: -22, opacity: 1, duration: 0.25 }, 0.22)
+        .to('.story-opening-beat', { yPercent: -120, opacity: 0, duration: 0.22 }, 0.51)
+        .fromTo('.story-opening-leaf', { y: 0, yPercent: 110 }, { y: 0, yPercent: 0, duration: 0.47, ease: 'power2.inOut' }, 0.53)
+        .fromTo('.story-opening-cut', { yPercent: 65, rotate: -11, opacity: 0 }, { yPercent: -69, rotate: 3, opacity: 1, duration: 0.34 }, 0.53)
+        .to('.story-opening-cut', { yPercent: -125, opacity: 0, duration: 0.13 }, 0.87);
 
-        const motion = gsap.timeline({
-          defaults: { ease: 'none' },
-          scrollTrigger: { trigger: chapter, start: 'top 94%', end: 'bottom 12%', scrub: 0.55 },
+      gsap.utils.toArray<HTMLElement>('[data-story-depth]').forEach((element) => {
+        const depth = Number(element.dataset.storyDepth);
+        gsap.fromTo(element, { y: depth, x: depth * 0.27, rotate: depth * 0.05 }, {
+          y: -depth * 0.45,
+          x: 0,
+          rotate: -depth * 0.035,
+          ease: 'none',
+          scrollTrigger: { trigger: element, start: 'top bottom', end: 'bottom top', scrub: 0.45 },
         });
-
-        motion
-          .fromTo(image, { scale: 1.11, yPercent: -4 }, { scale: 1.11, yPercent: 4, duration: 1 }, 0)
-          .fromTo(panel, { clipPath: 'inset(9% 0 4% 0)' }, { clipPath: 'inset(0%)', duration: 0.42 }, 0)
-          .fromTo(copy, { y: 28, opacity: 0.68 }, { y: 0, opacity: 1, duration: 0.42 }, 0.02);
-
-        if (detail) motion.fromTo(detail, { y: 48, rotate: -3 }, { y: -24, rotate: 1, duration: 1 }, 0);
       });
+
+      gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: '.story-night', start: 'top bottom', end: 'bottom bottom', scrub: 0.65 },
+      })
+        .to('.story-night-room', { scale: 1.21, xPercent: -9, yPercent: -7 }, 0)
+        .to('.story-night-monitor', { x: '55vw', yPercent: -22, rotate: 4 }, 0);
     });
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);
-    scheduleUpdate();
+    const anchor = chapters.find((chapter) => `#${chapter.id}` === window.location.hash);
+    const anchorFrame = requestAnimationFrame(() => {
+      anchor?.scrollIntoView({ behavior: 'instant' });
+      scheduleUpdate();
+    });
 
     return () => {
       media.revert();
       window.removeEventListener('scroll', scheduleUpdate);
       window.removeEventListener('resize', scheduleUpdate);
+      cancelAnimationFrame(anchorFrame);
       cancelAnimationFrame(frame);
     };
   }, []);
 
   return (
-    <section ref={sectionRef} id="story" aria-labelledby="story-title" className="story-comic relative isolate px-5 py-20 sm:px-8 md:py-28">
-      <div className="mx-auto max-w-7xl">
-        <header className="story-intro">
-          <h2 id="story-title" className="text-[clamp(3.35rem,9vw,8rem)] leading-[0.96] font-black tracking-[-0.075em] text-balance text-[#f4e7d2]">
-            从一个网站<br />
-            <em className="font-normal text-[#ebbb78] not-italic">开始</em>
-          </h2>
-          <p className="max-w-[24em] text-base leading-relaxed text-[#c5b9a7] sm:text-xl sm:leading-loose">
-            我小时候想有个自己的网站。后来，这件小事成了我写代码、做开源项目的起点。
-          </p>
-        </header>
+    <section ref={sectionRef} id="story" aria-labelledby="story-title" className="story-comic relative isolate">
+      <header className="story-opening">
+        <div className="story-opening-stage">
+          <div className="story-opening-room" aria-hidden="true">
+            <Image src="/story/ink-room.webp" alt="" fill sizes="100vw" className="object-cover" />
+          </div>
+          <div className="story-opening-monitor" aria-hidden="true">
+            <Image src="/story/ink-monitor.webp" alt="" fill sizes="(min-width: 768px) 40vw, 75vw" className="object-contain" />
+          </div>
+          <div className="story-opening-hands" aria-hidden="true">
+            <Image src="/story/ink-hands.webp" alt="" fill sizes="(min-width: 768px) 60vw, 100vw" className="object-contain" />
+          </div>
+          <div className="story-opening-copy">
+            <h2 id="story-title">🌐 Hello，<br /><em>我是刘宇阳</em></h2>
+            <p>02 年，全栈工程师 💻，代码狂热爱好者 🔥</p>
+            <p>✨ 我喜欢任何能给我带来成就感的事，比如编程、设计、剪辑，当然不止这些……</p>
+            <a href="#story-passion" className="story-read-link cursor-pointer">
+              向下读 <FiArrowDown aria-hidden="true" />
+            </a>
+          </div>
+          <p className="story-opening-beat" aria-hidden="true">让大家通过域名访问。</p>
+          <div className="story-opening-leaf" aria-hidden="true" />
+          <div className="story-opening-cut" aria-hidden="true">
+            <Image src={`/story/${site.art}.webp`} alt="" fill sizes="(min-width: 768px) 50vw, 72vw" className="object-cover" />
+          </div>
+        </div>
+      </header>
 
-        <nav aria-label="故事章节" className="story-comic-nav sticky top-0 z-10">
-          <ol className="grid grid-cols-4">
+      <div className="story-book">
+        <nav aria-label="故事章节" className="story-comic-nav">
+          <ol>
             {CHAPTERS.map((chapter, index) => (
               <li key={chapter.id}>
                 <a
                   href={`#${chapter.id}`}
                   aria-current={active === index ? 'location' : undefined}
-                  className="story-link flex min-h-12 cursor-pointer items-center justify-center gap-2 px-1 text-sm text-[#c5b9a7] hover:text-[#f4e7d2] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#d7a35b] sm:justify-start sm:px-4"
+                  className="story-link cursor-pointer"
                 >
-                  <span aria-hidden="true" className="hidden font-mono text-[11px] tabular-nums sm:inline">0{index + 1}</span>
+                  <span aria-hidden="true" className="font-mono">0{index + 1}</span>
                   {chapter.label}
                 </a>
               </li>
@@ -145,36 +201,67 @@ export function Story() {
           </ol>
         </nav>
 
-        {CHAPTERS.map((chapter) => (
-          <article key={chapter.id} id={chapter.id} aria-labelledby={`${chapter.id}-title`} className="story-chapter" tabIndex={-1}>
-            <figure className="story-panel">
-              <Image src={`/story/${chapter.art}.webp`} alt={chapter.alt} fill sizes={IMAGE_SIZES} className="object-cover" />
-            </figure>
-            {chapter.detail && (
-              <div className="story-detail" aria-hidden="true">
-                <Image src={`/story/${chapter.art}.webp`} alt="" fill sizes={IMAGE_SIZES} className="object-cover" />
-              </div>
-            )}
-
-            <div className="story-copy">
-              <p className="font-mono text-xs tracking-[0.15em] text-[#ebbb78]">{chapter.time}</p>
-              <h3 id={`${chapter.id}-title`} className="mt-3 text-[clamp(2rem,4.2vw,4rem)] leading-[1.1] font-black tracking-[-0.055em] text-balance text-[#f4e7d2]">
-                {chapter.title.map((phrase) => <span key={phrase} className="inline-block whitespace-nowrap">{phrase}</span>)}
-              </h3>
-              <p className="mt-4 text-[clamp(1rem,1.4vw,1.2rem)] leading-[1.85] text-[#d1c7b5] sm:mt-5">{chapter.body}</p>
-              {chapter.link && (
-                <a
-                  href={chapter.link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-[#ebbb78] underline underline-offset-4 hover:text-[#f4e7d2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d7a35b]"
-                >
-                  {chapter.link.label}<FiArrowUpRight aria-hidden="true" />
-                </a>
-              )}
+        <article id={site.id} aria-labelledby={`${site.id}-title`} className="story-chapter story-paper" tabIndex={-1}>
+          <div className="story-inner">
+            <ChapterHeading chapter={site} />
+            <p className="story-caption story-caption--left" data-story-depth="19">{site.body[0]}</p>
+            <div className="story-spread story-spread--site">
+              <StoryFrame art={site.art} alt={site.alt} shot="site" depth={54} />
+              <StoryFrame art={site.art} alt="" shot="site-detail" depth={-82} />
             </div>
-          </article>
-        ))}
+            <p className="story-caption story-caption--right" data-story-depth="-21">{site.body[1]}</p>
+          </div>
+        </article>
+
+        <article id={stack.id} aria-labelledby={`${stack.id}-title`} className="story-chapter story-paper" tabIndex={-1}>
+          <div className="story-inner">
+            <ChapterHeading chapter={stack} />
+            <p className="story-caption" data-story-depth="22">{stack.body[0]}</p>
+            <div className="story-spread story-spread--stack">
+              <StoryFrame art="building" alt="纸上画着把博客前台、后台和数据接起来的草图。" shot="stack-notes" depth={53} />
+              <StoryFrame art={stack.art} alt={stack.alt} shot="stack-screen" depth={-55} />
+            </div>
+            <div className="story-interlude">
+              <p data-story-depth="32">{stack.body[1]}</p>
+            </div>
+            <p className="story-caption story-caption--right" data-story-depth="16">{stack.body[2]}</p>
+          </div>
+        </article>
+
+        <article id={study.id} aria-labelledby={`${study.id}-title`} className="story-chapter story-paper" tabIndex={-1}>
+          <div className="story-inner">
+            <ChapterHeading chapter={study} />
+            <p className="story-caption story-caption--left" data-story-depth="17">{study.body[0]}</p>
+            <div className="story-spread story-spread--study">
+              <StoryFrame art={study.art} alt={study.alt} shot="study" depth={48} />
+              <StoryFrame art={study.art} alt="" shot="study-detail" depth={-67} />
+              <StoryFrame art="building" alt="" shot="study-notes" depth={70} />
+            </div>
+          </div>
+        </article>
+
+        <article id={thrive.id} aria-labelledby={`${thrive.id}-title`} className="story-chapter story-night" tabIndex={-1}>
+          <div className="story-night-backdrop" aria-hidden="true">
+            <Image src="/story/ink-room.webp" alt="" fill sizes="100vw" className="story-night-room object-cover" />
+            <div className="story-night-monitor">
+              <Image src="/story/ink-monitor.webp" alt="" fill sizes="20vw" className="object-contain" />
+            </div>
+          </div>
+          <div className="story-inner story-night-pages">
+            <ChapterHeading chapter={thrive} />
+            <p className="story-caption story-caption--left" data-story-depth="22">{thrive.body[0]}</p>
+            <div className="story-spread story-spread--night">
+              <StoryFrame art={thrive.art} alt={thrive.alt} shot="thrive-site" depth={-70} />
+              <StoryFrame art={thrive.art} alt="" shot="thrive-detail" depth={104} />
+            </div>
+            <p className="story-caption story-caption--right" data-story-depth="-24">{thrive.body[1]}</p>
+            <div className="story-ending">
+              <a href={thrive.link.href} target="_blank" rel="noreferrer" className="story-read-link cursor-pointer">
+                {thrive.link.label}<FiArrowUpRight aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   );
