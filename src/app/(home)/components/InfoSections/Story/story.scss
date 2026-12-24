@@ -267,8 +267,6 @@
   align-self: end;
   aspect-ratio: 0.98;
   margin-bottom: -1.5rem;
-
-  img { transform: scale(1.75); transform-origin: 84% 66%; }
 }
 
 [data-shot='stack-notes'] { --story-tilt: -2deg; grid-column: 1 / 8; }
@@ -280,7 +278,10 @@
   place-items: center;
   margin-block: clamp(1.75rem, 6svh, 5rem);
   padding: clamp(2rem, 6vw, 5rem);
-  background: radial-gradient(ellipse at 56% 65%, #c6794526, transparent 68%);
+  background:
+    linear-gradient(90deg, #f0dfc938 2%, #f3e5d5a0 26%, #f3e5d5f2 47%, #eed9c2),
+    url('/story/paper-ridge.webp') left bottom / min(74%, 42rem) auto no-repeat,
+    #dec1a1;
   text-align: center;
 
   p {
@@ -291,21 +292,56 @@
   }
 }
 
+.story-reflection {
+  position: relative;
+  isolation: isolate;
+  color: #f4eadd;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: clamp(-1.7rem, -2.4vw, -1rem) auto;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background:
+      linear-gradient(90deg, #27232235 22%, #272322 54%),
+      url('/story/paper-making.webp') 16% center / min(36%, 29rem) auto no-repeat,
+      #272322;
+    pointer-events: none;
+  }
+}
+
+.story-paper--study {
+  isolation: isolate;
+  background: linear-gradient(160deg, #dce6e1, #e9eee8 63%, #f2ebdf);
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: clamp(13rem, 36vw, 23rem);
+    background:
+      linear-gradient(90deg, transparent 30%, #dfe8e4cd 53%, transparent 89%),
+      url('/story/paper-classroom.webp') right 5% top / min(49%, 42rem) auto no-repeat;
+    opacity: 0.62;
+    pointer-events: none;
+  }
+}
+
 [data-shot='study'] { --story-tilt: -1.4deg; grid-area: 1 / 1 / 2 / 9; }
 [data-shot='study-detail'] {
   --story-tilt: 2deg;
   grid-area: 1 / 9 / 2 / 13;
   align-self: end;
   aspect-ratio: 0.95;
-
-  img { transform: scale(1.75); transform-origin: 77% 52%; }
 }
 [data-shot='study-notes'] {
   --story-tilt: -2.5deg;
   grid-area: 2 / 3 / 3 / 8;
   aspect-ratio: 2;
-
-  img { transform: scale(1.35); transform-origin: 72% 62%; }
 }
 
 .story-night {
@@ -345,13 +381,13 @@
   }
 }
 
-.story-night-monitor {
+.story-night-server {
   position: absolute;
-  top: 37%;
+  top: 46%;
   left: 9%;
   width: clamp(4.2rem, 19vw, 14rem);
-  aspect-ratio: 1.15;
-  filter: drop-shadow(0 0 2rem #df9f614d);
+  aspect-ratio: 3.2;
+  filter: drop-shadow(0 0 2rem #7ad6a140);
 
   img { opacity: 0.86; }
 }
@@ -370,8 +406,6 @@
   --story-tilt: -3deg;
   grid-area: 2 / 8 / 3 / 13;
   aspect-ratio: 1.1;
-
-  img { transform: scale(1.7); transform-origin: 85% 47%; }
 }
 
 .story-ending { margin-top: clamp(3rem, 10svh, 7rem); text-align: center; }
@@ -405,7 +439,20 @@
   .story-inner { width: calc(100% - 2.5rem); }
   .story-caption--left, .story-caption--right { margin-inline: 0; }
   .story-link span { display: none; }
-  .story-interlude { padding-inline: 0.7rem; }
+  .story-interlude {
+    padding-inline: 0.7rem;
+    background:
+      linear-gradient(#efdcc8f7 25%, #efdcc8bb 79%, #efdcc879),
+      url('/story/paper-ridge.webp') left bottom / 100% auto no-repeat,
+      #e3c7a8;
+  }
+  .story-reflection::before {
+    background:
+      linear-gradient(#272322ea, #272322d9),
+      url('/story/paper-making.webp') left bottom / 60% auto no-repeat,
+      #272322;
+  }
+  .story-paper--study::before { opacity: 0.28; }
   [data-shot='site'] { grid-column: 1 / 10; }
   [data-shot='site-detail'] { grid-column: 9 / 13; }
   [data-shot='thrive-site'] { grid-column: 1 / 9; }

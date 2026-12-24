@@ -133,8 +133,8 @@ export function Story() {
         defaults: { ease: 'none' },
         scrollTrigger: { trigger: '.story-night', start: 'top bottom', end: 'bottom bottom', scrub: 0.65 },
       })
-        .to('.story-night-room', { scale: 1.21, xPercent: -9, yPercent: -7 }, 0)
-        .to('.story-night-monitor', { x: '55vw', yPercent: -22, rotate: 4 }, 0);
+        .to('.story-night-landscape', { scale: 1.21, xPercent: -9, yPercent: -7 }, 0)
+        .to('.story-night-server', { x: '55vw', yPercent: -22, rotate: 4 }, 0);
     });
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
@@ -178,7 +178,7 @@ export function Story() {
           <p className="story-opening-beat" aria-hidden="true">让大家通过域名访问。</p>
           <div className="story-opening-leaf" aria-hidden="true" />
           <div className="story-opening-cut" aria-hidden="true">
-            <Image src={`/story/${site.art}.webp`} alt="" fill sizes="(min-width: 768px) 50vw, 72vw" className="object-cover" />
+            <Image src="/story/site-upload.webp" alt="" fill sizes="(min-width: 768px) 50vw, 72vw" className="object-cover" />
           </div>
         </div>
       </header>
@@ -207,7 +207,7 @@ export function Story() {
             <p className="story-caption story-caption--left" data-story-depth="19">{site.body[0]}</p>
             <div className="story-spread story-spread--site">
               <StoryFrame art={site.art} alt={site.alt} shot="site" depth={54} />
-              <StoryFrame art={site.art} alt="" shot="site-detail" depth={-82} />
+              <StoryFrame art="site-address" alt="桌上的笔记本画着一幅关于网站地址的草图。" shot="site-detail" depth={-82} />
             </div>
             <p className="story-caption story-caption--right" data-story-depth="-21">{site.body[1]}</p>
           </div>
@@ -224,27 +224,29 @@ export function Story() {
             <div className="story-interlude">
               <p data-story-depth="32">{stack.body[1]}</p>
             </div>
-            <p className="story-caption story-caption--right" data-story-depth="16">{stack.body[2]}</p>
+            <div className="story-reflection">
+              <p className="story-caption story-caption--right" data-story-depth="16">{stack.body[2]}</p>
+            </div>
           </div>
         </article>
 
-        <article id={study.id} aria-labelledby={`${study.id}-title`} className="story-chapter story-paper" tabIndex={-1}>
+        <article id={study.id} aria-labelledby={`${study.id}-title`} className="story-chapter story-paper story-paper--study" tabIndex={-1}>
           <div className="story-inner">
             <ChapterHeading chapter={study} />
             <p className="story-caption story-caption--left" data-story-depth="17">{study.body[0]}</p>
             <div className="story-spread story-spread--study">
               <StoryFrame art={study.art} alt={study.alt} shot="study" depth={48} />
-              <StoryFrame art={study.art} alt="" shot="study-detail" depth={-67} />
-              <StoryFrame art="building" alt="" shot="study-notes" depth={70} />
+              <StoryFrame art="study-explain" alt="两位同学隔着过道一起看纸上的练习题。" shot="study-detail" depth={-67} />
+              <StoryFrame art="study-after-class" alt="夜晚课桌上放着打开的练习本、铅笔和耳机。" shot="study-notes" depth={70} />
             </div>
           </div>
         </article>
 
         <article id={thrive.id} aria-labelledby={`${thrive.id}-title`} className="story-chapter story-night" tabIndex={-1}>
           <div className="story-night-backdrop" aria-hidden="true">
-            <Image src="/story/ink-room.webp" alt="" fill sizes="100vw" className="story-night-room object-cover" />
-            <div className="story-night-monitor">
-              <Image src="/story/ink-monitor.webp" alt="" fill sizes="20vw" className="object-contain" />
+            <Image src="/story/release-night.webp" alt="" fill sizes="100vw" className="story-night-landscape object-cover" />
+            <div className="story-night-server">
+              <Image src="/story/workbench-server.webp" alt="" fill sizes="20vw" className="object-contain" />
             </div>
           </div>
           <div className="story-inner story-night-pages">
@@ -252,7 +254,7 @@ export function Story() {
             <p className="story-caption story-caption--left" data-story-depth="22">{thrive.body[0]}</p>
             <div className="story-spread story-spread--night">
               <StoryFrame art={thrive.art} alt={thrive.alt} shot="thrive-site" depth={-70} />
-              <StoryFrame art={thrive.art} alt="" shot="thrive-detail" depth={104} />
+              <StoryFrame art="release-console" alt="暗处的电脑上亮着部署终端，旁边是小型服务器。" shot="thrive-detail" depth={104} />
             </div>
             <p className="story-caption story-caption--right" data-story-depth="-24">{thrive.body[1]}</p>
             <div className="story-ending">
