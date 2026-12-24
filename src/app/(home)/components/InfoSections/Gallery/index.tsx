@@ -10,29 +10,27 @@ import PhotoPreview from '@/components/PhotoPreview';
 import styles from './index.module.scss';
 
 const galleryPhotos = [
-  '689624f3698af',
-  '6896247e7aaf6',
-  '689623fe118af',
-  '6896246086c01',
-  '689624cac990f',
-  '6896247f92f1f',
-  '689624d0475a5',
-  '6896240e1153a',
-].map((id, index) => ({
-  id,
-  url: `https://bu.dusays.com/2025/08/09/${id}.jpg`,
-  alt: `ThriveX 界面 ${index + 1}`,
-}));
+  { id: '689624f3698af', url: 'https://bu.dusays.com/2025/08/09/689624f3698af.jpg' },
+  { id: 'dashboard', url: '/gallery/dashboard.png' },
+  { id: 'sites', url: '/gallery/sites.png' },
+  { id: 'editor', url: '/gallery/editor.png' },
+  { id: 'files', url: '/gallery/files.png' },
+  { id: '6896247e7aaf6', url: 'https://bu.dusays.com/2025/08/09/6896247e7aaf6.jpg' },
+  { id: '689623fe118af', url: 'https://bu.dusays.com/2025/08/09/689623fe118af.jpg' },
+  { id: '6896246086c01', url: 'https://bu.dusays.com/2025/08/09/6896246086c01.jpg' },
+  { id: '6896247f92f1f', url: 'https://bu.dusays.com/2025/08/09/6896247f92f1f.jpg' },
+].map((photo, index) => ({ ...photo, alt: `ThriveX 界面 ${index + 1}` }));
 
 const slots = [
   { x: 0, y: 0, turn: 0, tilt: 0, scale: 1, depth: 4 },
-  { x: 27.5, y: -1.2, turn: -31, tilt: 7, scale: 0.65, depth: 3 },
-  { x: 40.1, y: 9, turn: -37, tilt: 10, scale: 0.53, depth: 2 },
-  { x: 17.6, y: 13.5, turn: -15, tilt: 4, scale: 0.42, depth: 2 },
-  { x: 0, y: 15, turn: 0, tilt: 0, scale: 0.36, depth: 1 },
-  { x: -17.6, y: 13.5, turn: 15, tilt: -4, scale: 0.42, depth: 2 },
-  { x: -40.1, y: 9, turn: 37, tilt: -10, scale: 0.53, depth: 2 },
-  { x: -27.5, y: -1.2, turn: 31, tilt: -7, scale: 0.65, depth: 3 },
+  { x: 27.5, y: -1.2, turn: -31, tilt: 7, scale: 0.64, depth: 3 },
+  { x: 40.5, y: 8.5, turn: -37, tilt: 10, scale: 0.52, depth: 2 },
+  { x: 24.5, y: 14, turn: -21, tilt: 6, scale: 0.42, depth: 2 },
+  { x: 9, y: 16.8, turn: -8, tilt: 2.5, scale: 0.36, depth: 1 },
+  { x: -9, y: 16.8, turn: 8, tilt: -2.5, scale: 0.36, depth: 1 },
+  { x: -24.5, y: 14, turn: 21, tilt: -6, scale: 0.42, depth: 2 },
+  { x: -40.5, y: 8.5, turn: 37, tilt: -10, scale: 0.52, depth: 2 },
+  { x: -27.5, y: -1.2, turn: 31, tilt: -7, scale: 0.64, depth: 3 },
 ];
 
 export function Gallery() {
