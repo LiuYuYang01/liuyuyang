@@ -25,10 +25,9 @@ export function Earth() {
   }, []);
 
   return (
-    <div data-earth-stage aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <video
         ref={ref}
-        data-earth-video
         autoPlay
         muted
         loop

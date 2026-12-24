@@ -81,13 +81,6 @@ export function Quote() {
       <div className="pointer-events-none absolute -left-1/4 top-1/4 h-[55%] w-[70%] bg-[radial-gradient(ellipse_at_center,rgba(215,163,91,0.22),transparent_68%)]" />
       <div className="pointer-events-none absolute -right-1/5 bottom-1/5 h-[48%] w-[55%] bg-[radial-gradient(ellipse_at_center,rgba(159,232,208,0.12),transparent_68%)]" />
 
-      <p
-        aria-hidden
-        className="quote-watermark pointer-events-none absolute left-1/2 top-[6%] z-[1] -translate-x-1/2 select-none whitespace-nowrap font-black leading-none tracking-[-0.08em] text-[26vw] text-white/[0.07] md:top-[2%] md:text-[20vw]"
-      >
-        SUMMIT
-      </p>
-
       <div className="relative z-10 flex min-h-[100svh] flex-col justify-center px-4 py-24 md:px-8 md:py-28">
         <div className="mx-auto w-full max-w-7xl text-center">
           <blockquote className="mx-auto max-w-6xl">

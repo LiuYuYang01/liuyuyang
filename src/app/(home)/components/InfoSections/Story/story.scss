@@ -133,17 +133,22 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     width: min(100%, 28rem);
-    margin-left: auto;
-    border-bottom: 1px solid #f3eadd30;
-    background: #181412f8;
+    margin: 0.75rem 0 0 auto;
+    padding: 0.35rem;
+    border: 1px solid #ffffff26;
+    border-radius: 999px;
+    background: #ffffff1a;
+    box-shadow: 0 10px 15px -3px #3b82f633, 0 4px 6px -4px #3b82f633;
+    backdrop-filter: blur(24px);
     pointer-events: auto;
 
     &::after {
       content: '';
       position: absolute;
-      inset: auto 0 0;
-      height: 1px;
-      background: #d7a35b;
+      inset: auto 1.6rem 0.28rem;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d7a35b, #ebbb78);
       transform: scaleX(var(--story-progress, 0));
       transform-origin: left;
       pointer-events: none;
@@ -158,12 +163,13 @@
   justify-content: center;
   gap: 0.45rem;
   padding-inline: 0.3rem;
+  border-radius: 999px;
   color: #eee2d3;
   font-size: clamp(0.875rem, 1.05vw, 1rem);
 
   span { color: #bcaa96; font-size: 0.72rem; }
   &:hover { color: #ebbb78; }
-  &[aria-current='location'] { box-shadow: inset 0 -2px #d7a35b; color: #ebbb78; }
+  &[aria-current='location'] { color: #ebbb78; }
   &:focus-visible { outline: 2px solid #d7a35b; outline-offset: -2px; }
 }
 
@@ -392,14 +398,13 @@
     ol {
       grid-template-columns: 1fr;
       width: 6.25rem;
-      padding: 0.4rem 0;
-      border: 1px solid #f3eadd30;
-      border-right: 0;
-      border-radius: 1rem 0 0 1rem;
+      margin: 0 0.75rem 0 0;
+      padding: 0.4rem;
+      border-radius: 1.25rem;
 
       &::after {
-        inset: 0 0 0 auto;
-        width: 1px;
+        inset: 1rem auto 1rem 0.28rem;
+        width: 2px;
         height: auto;
         transform: scaleY(var(--story-progress, 0));
         transform-origin: top;
@@ -407,7 +412,6 @@
     }
   }
 
-  .story-link[aria-current='location'] { box-shadow: inset 2px 0 #d7a35b; }
   .story-inner { width: min(100% - 11rem, 66rem); }
   .story-chapter { scroll-margin-top: 0; }
 }

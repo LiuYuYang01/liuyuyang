@@ -10,16 +10,6 @@
   }
 }
 
-@keyframes sponsor-watermark-drift {
-  0%,
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  50% {
-    transform: translate3d(-50%, 12px, 0);
-  }
-}
-
 @keyframes sponsor-ring-spin {
   to {
     transform: translate(-50%, -50%) rotate(360deg);
@@ -95,10 +85,6 @@
     linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
-}
-
-.sponsor-watermark {
-  animation: sponsor-watermark-drift 8s ease-in-out infinite;
 }
 
 .sponsor-stage {
@@ -178,7 +164,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sponsor-aurora,
-  .sponsor-watermark,
   .sponsor-ring--outer,
   .sponsor-ring--inner,
   .sponsor-flare,

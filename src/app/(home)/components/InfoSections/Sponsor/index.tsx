@@ -64,18 +64,7 @@ export function Sponsor() {
       <div className="sponsor-grid pointer-events-none absolute inset-0 opacity-[0.18]" />
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(83,157,253,0.22),transparent_68%)] blur-3xl" />
 
-      <p
-        aria-hidden
-        className="sponsor-watermark pointer-events-none absolute left-1/2 top-[6%] z-0 -translate-x-1/2 select-none whitespace-nowrap font-black leading-none tracking-[-0.08em] text-[24vw] text-white/[0.045] md:top-[2%] md:text-[18vw]"
-      >
-        FORWARD
-      </p>
-
       <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center text-center">
-        <p data-reveal className="mb-5 text-[11px] font-semibold uppercase tracking-[0.4em] text-[#539dfd]">
-          Exclusive Partners
-        </p>
-
         <h2
           data-section-title
           className="text-balance text-5xl font-black leading-[1.05] tracking-[-0.06em] text-white md:text-7xl lg:text-[6.5rem]"

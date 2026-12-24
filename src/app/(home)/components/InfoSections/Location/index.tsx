@@ -26,41 +26,16 @@ export function Location() {
     const pin = pinRef.current;
     if (!section || !backdrop || !map || !pin) return;
 
-    const earth = section.closest('[data-earth-to-location]')?.querySelector('[data-earth-stage]');
-    const video = earth?.querySelector('[data-earth-video]');
-    const radar = pin.querySelector('.location-radar');
     const media = gsap.matchMedia(section);
 
-    if (earth && video && radar) {
-      media.add('(min-width: 64rem) and (prefers-reduced-motion: no-preference)', () => {
-        gsap
-          .timeline({
-            defaults: { ease: 'none' },
-            scrollTrigger: {
-              trigger: section,
-              start: 'top bottom',
-              end: 'top top',
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-          })
-          .to(earth, { y: () => window.innerHeight, duration: 1 }, 0)
-          .to(video, { scale: 1.7, transformOrigin: MAP_CENTER, ease: 'power2.inOut', duration: 0.85 }, 0)
-          .fromTo(backdrop, { clipPath: `circle(0% at ${MAP_CENTER})` }, { clipPath: `circle(100% at ${MAP_CENTER})`, ease: 'power2.inOut', duration: 0.47 }, 0.33)
-          .fromTo(map, { scale: 1.28 }, { scale: 1, ease: 'power2.out', duration: 0.64 }, 0.33)
-          .fromTo(pin, { autoAlpha: 0, y: -72, scale: 0.65 }, { autoAlpha: 1, y: 0, scale: 1, ease: 'power2.out', duration: 0.34 }, 0.63)
-          .from(radar, { opacity: 0, duration: 0.18 }, 0.82)
-          .to(earth, { autoAlpha: 0, duration: 0.2 }, 0.8);
-      });
-    }
-
-    media.add('(width < 64rem) and (prefers-reduced-motion: no-preference)', () => {
+    media.add('(prefers-reduced-motion: no-preference)', () => {
       gsap
         .timeline({
           defaults: { ease: 'power2.out' },
           scrollTrigger: { trigger: section, start: 'top 80%', once: true },
         })
         .from(backdrop, { opacity: 0.35, duration: 0.48 })
+        .from(map, { scale: 1.12, duration: 0.64 }, 0)
         .from(pin, { autoAlpha: 0, y: -24, duration: 0.45 }, 0.17);
     });
 
@@ -105,7 +80,7 @@ export function Location() {
         </span>
       </div>
 
-      <div className="relative z-10 flex min-h-[max(36rem,100svh)] flex-col justify-end px-5 pt-28 pb-9 md:px-8 md:pb-12">
+      <div className="relative z-10 flex min-h-[max(36rem,100svh)] flex-col justify-end px-5 pt-28 pb-20 md:px-8 md:pb-24">
         <div className="mx-auto w-full max-w-7xl">
           <h2
             data-section-title

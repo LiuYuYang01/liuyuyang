@@ -38,13 +38,6 @@ export function Freedom() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_28%,rgba(5,6,8,0.55)_100%)]" />
       <div className="pointer-events-none absolute -left-1/4 top-1/3 h-[50%] w-[70%] bg-[radial-gradient(ellipse_at_center,rgba(83,157,253,0.18),transparent_68%)]" />
 
-      <p
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[12%] z-[1] -translate-x-1/2 select-none whitespace-nowrap text-[22vw] font-black leading-none tracking-[-0.08em] text-white/[0.06] md:top-[8%] md:text-[18vw]"
-      >
-        FREEDOM
-      </p>
-
       <div className="relative z-10 flex min-h-[100svh] flex-col justify-end px-4 pb-10 pt-28 md:px-8 md:pb-14">
         <div className="mx-auto w-full max-w-7xl">
           <h2

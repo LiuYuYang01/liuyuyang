@@ -18,13 +18,30 @@
   right: max(0.9rem, env(safe-area-inset-right));
   bottom: max(0.9rem, env(safe-area-inset-bottom));
   display: flex;
+  min-width: 230px;
   align-items: center;
-  gap: 0.4rem;
+  gap: 1rem;
+  padding: 0.375rem 1.25rem;
+  border: 1px solid #ffffff26;
+  border-radius: 999px;
+  background: #ffffff1a;
+  box-shadow: 0 10px 15px -3px #3b82f633, 0 4px 6px -4px #3b82f633;
+  color: #fff;
   font: 500 0.83rem / 1.35 ui-sans-serif, system-ui, sans-serif;
   pointer-events: auto;
 }
 
-.menu { position: relative; }
+/* 磨砂层单独用伪元素，避免容器的 backdrop-filter 截断子元素（目录面板）的背景取样 */
+.dock::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  backdrop-filter: blur(24px) saturate(140%);
+  pointer-events: none;
+}
+
+.menu { position: relative; z-index: 1; }
 
 .summary,
 .top {
@@ -33,13 +50,12 @@
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  border: 1px solid #ffffff30;
   border-radius: 999px;
-  background: #10151b;
-  box-shadow: 0 6px 22px #0006;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
 
-  &:hover { color: #9fe8d0; }
+  &:hover { background: #ffffff1f; color: #fff; }
   svg { flex: none; }
 }
 
@@ -54,7 +70,7 @@
 .chevron { opacity: 0.66; }
 .menu[open] .chevron { rotate: 180deg; }
 .menu:not([open]) .links { display: none; }
-.top { width: 2.75rem; }
+.top { width: 2.75rem; position: relative; z-index: 1; }
 
 .links {
   position: absolute;
@@ -68,10 +84,11 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   gap: 0.15rem;
-  border: 1px solid #ffffff30;
-  border-radius: 1rem;
-  background: #10151b;
-  box-shadow: 0 10px 40px #0008;
+  border: 1px solid #ffffff26;
+  border-radius: 1.25rem;
+  background: #ffffff1a;
+  box-shadow: 0 10px 15px -3px #3b82f633, 0 18px 50px -20px #000a;
+  backdrop-filter: blur(24px) saturate(140%);
 
   a {
     display: flex;
@@ -81,8 +98,8 @@
     border-radius: 0.6rem;
     cursor: pointer;
 
-    &:hover { background: #ffffff12; }
-    &[aria-current='location'] { background: #9fe8d021; color: #b7ffe8; }
+    &:hover { background: #ffffff1f; }
+    &[aria-current='location'] { background: #539dfd33; color: #fff; }
   }
 }
 

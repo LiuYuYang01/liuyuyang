@@ -116,17 +116,6 @@ img {
   }
 }
 
-@keyframes quote-watermark-drift {
-  0%,
-  100% {
-    transform: translate3d(-50%, 0, 0) scale(1);
-  }
-
-  50% {
-    transform: translate3d(-50%, -2%, 0) scale(1.04);
-  }
-}
-
 @keyframes location-pin-breathe {
   0%,
   100% {
@@ -176,10 +165,6 @@ img {
 .quote-peak {
   font-size: clamp(5.5rem, 22vw, 14rem);
   animation: quote-peak-pulse 4.5s ease-in-out infinite;
-}
-
-.quote-watermark {
-  animation: quote-watermark-drift 14s ease-in-out infinite;
 }
 
 .opensource-signal-track {

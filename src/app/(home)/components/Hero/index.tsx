@@ -53,7 +53,7 @@ export function Hero() {
             <a href="https://github.com/LiuYuYang01" target="_blank" rel="noreferrer" className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/12 bg-white/4 px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-white/82 shadow-[0_10px_30px_rgba(0,0,0,0.16)] motion-safe:transition-[translate,scale,box-shadow] motion-safe:duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.02] hover:border-[#539dfd]/35 hover:bg-white/8 hover:text-white hover:shadow-[0_14px_34px_rgba(0,0,0,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#539dfd]/55 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050608]">
               GitHub <FaGithub className="transition-transform duration-300 ease-out group-hover:rotate-12" />
             </a>
-            <a href="#location" className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 text-sm text-[#9fe8d0] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9fe8d0]">
+            <a href="#story" className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-4 text-sm text-[#9fe8d0] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9fe8d0]">
               开始浏览 <FiArrowDown aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5 motion-safe:group-focus-visible:translate-y-0.5" />
             </a>
           </div>

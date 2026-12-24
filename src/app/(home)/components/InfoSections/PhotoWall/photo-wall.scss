@@ -20,19 +20,6 @@
   }
 }
 
-@keyframes photo-wall-watermark {
-  0%,
-  100% {
-    transform: translate3d(-50%, -50%, 0) scale(1);
-    letter-spacing: -0.08em;
-  }
-
-  50% {
-    transform: translate3d(-50%, -52%, 0) scale(1.04);
-    letter-spacing: -0.05em;
-  }
-}
-
 @keyframes photo-wall-marquee {
   from {
     transform: translate3d(0, 0, 0);
@@ -41,11 +28,6 @@
   to {
     transform: translate3d(-50%, 0, 0);
   }
-}
-
-.photo-wall-watermark {
-  font-size: clamp(6rem, 28vw, 22rem);
-  animation: photo-wall-watermark 16s ease-in-out infinite;
 }
 
 .photo-wall-headline {
@@ -193,7 +175,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .photo-wall-watermark,
   .photo-wall-bob,
   .photo-wall-polaroid img,
   .photo-wall-marquee {

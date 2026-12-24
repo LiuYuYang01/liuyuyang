@@ -148,13 +148,6 @@ export function PhotoWall({ photos }: { photos: string[] }) {
       {/* 标题区压暗，避免白字叠在亮图上 */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[15] h-[42%] bg-[linear-gradient(180deg,rgba(5,6,8,0.92)_0%,rgba(5,6,8,0.55)_48%,transparent_100%)]" />
 
-      <p
-        aria-hidden
-        className="photo-wall-watermark pointer-events-none absolute left-1/2 top-[42%] z-[1] -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-black leading-none tracking-[-0.08em] text-white/[0.045]"
-      >
-        FRAMES
-      </p>
-
       <div className="photo-wall-copy relative z-30 mx-auto max-w-7xl px-4 md:absolute md:inset-x-0 md:top-10 md:px-8 lg:top-14">
         <h2
           data-section-title

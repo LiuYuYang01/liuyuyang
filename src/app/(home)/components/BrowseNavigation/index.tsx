@@ -7,8 +7,8 @@ import styles from './index.module.scss';
 
 const sections = [
   ['top', '首页'],
-  ['location', '坐标'],
   ['story', '我的故事'],
+  ['location', '坐标'],
   ['freedom', '自由'],
   ['frames', '摄影'],
   ['open-source', '开源'],

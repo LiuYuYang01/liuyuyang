@@ -4,6 +4,7 @@ import { getWallListAPI } from '@/api/wall';
 
 import { Freedom } from './Freedom';
 import { Gallery } from './Gallery';
+import { Location } from './Location';
 import { Milestone } from './Milestone';
 import { OpenSource } from './OpenSource';
 import { PhotoWall } from './PhotoWall';
@@ -31,6 +32,7 @@ export async function InfoSections() {
   return (
     <>
       <Story />
+      <Location />
       <Freedom />
       <PhotoWall photos={photos} />
       <OpenSource />
