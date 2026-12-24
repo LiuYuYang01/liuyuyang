@@ -12,8 +12,8 @@ const CHAPTERS = [
   {
     id: 'story-passion',
     label: '建站',
-    title: ['网站是怎么', '做出来的？'],
     time: '2019 · 建站起点',
+    backdrop: 'passion',
     art: 'first-site',
     alt: '年轻的开发者坐在家用电脑前，试着搭出自己的第一个网页。',
     body: [
@@ -24,33 +24,33 @@ const CHAPTERS = [
   {
     id: 'story-perspective',
     label: '全栈',
-    title: ['不谋全局者，', '不足谋一域'],
     time: '自学编程',
+    backdrop: 'full-stack',
     art: 'next-page',
     alt: '开发者坐在电脑前，窗外是亮起灯火的城市。',
     quote: '半山腰的风景很美，然而我还是更想到山顶去看看。',
     body: [
-      '🚀 再往后，我决定自学编程。我了解到网站开发是由前后端组成的。🌐 我认为如果只会前端，那么做出来的不是一个完整的项目，而只会后端，那么连界面都看不到又有什么意义呢？我认为一个对计算机编程真正感兴趣的人一定不会仅限于前端或后端。所谓「不谋全局者，不足谋一域」，自此开启了我的全栈之路。',
+      '🚀 再往后，我决定自学编程。我了解到网站开发是由前后端组成的。🌐 我认为如果只会前端，那么做出来的不是一个完整的项目，而只会后端，那么连界面都看不到又有什么意义呢？我认为一个对计算机编程真正感兴趣的人一定不会仅限于前端或后端。🧭 所谓「不谋全局者，不足谋一域」，自此开启了我的全栈之路。',
       '我的梦想是做一名技术顶尖的程序员，也就是架构师。有句话说得好，「不想当架构师的程序员不是一个好的程序员」。',
-      '其实我享受的不仅仅是编写代码的过程，更是亲手将一个想法变成真正可用的产品。这种从无到有、从构想到落地的成就感，正是我始终热爱编程的原因之一。',
+      '💡 其实我享受的不仅仅是编写代码的过程，更是亲手将一个想法变成真正可用的产品。✨ 这种从无到有、从构想到落地的成就感，正是我始终热爱编程的原因之一。',
     ],
   },
   {
     id: 'story-full-stack',
     label: '求学',
-    title: ['在传智', '学习的三年'],
     time: '传智教育',
-    art: 'ink-study',
-    alt: '几位同学在课堂里围着电脑和项目手稿讨论。',
+    backdrop: 'ink-study',
+    art: 'study-after-class',
+    alt: '放学后的自习桌上，台灯照着摊开的笔记和耳机。',
     body: [
-      '我没有选择传统的教育体系，而是选择了传智教育这家 IT 培训机构，因为我觉得这所学校很适合我的节奏。在这里，我认识了来自五湖四海的伙伴，三年里共同学习、共同进步。',
+      '🎓 我没有选择传统的教育体系，而是选择了传智教育这家 IT 培训机构，因为我觉得这所学校很适合我的节奏。🤝 在这里，我认识了来自五湖四海的伙伴，三年里共同学习、共同进步。',
     ],
   },
   {
     id: 'story-architect',
     label: 'ThriveX',
-    title: ['做一款属于', '自己的博客系统'],
     time: '2023—2024 · ThriveX',
+    backdrop: 'release-night',
     art: 'release',
     alt: '显示器同时展示博客前台和文章管理后台，一旁的服务器亮着指示灯。',
     body: [
@@ -63,20 +63,22 @@ const CHAPTERS = [
 
 const [site, stack, study, thrive] = CHAPTERS;
 
-function ChapterHeading({ chapter }: { chapter: (typeof CHAPTERS)[number] }) {
-  return (
-    <header className="story-chapter-heading">
-      {/* <p className="story-chapter-time font-mono">{chapter.time}</p> */}
-      <h3 id={`${chapter.id}-title`}>{chapter.title.join('')}</h3>
-    </header>
-  );
-}
-
 function StoryFrame({ art, alt, shot, depth }: { art: string; alt: string; shot: string; depth: number }) {
   return (
     <figure className="story-frame" data-shot={shot} data-story-depth={depth} aria-hidden={alt ? undefined : true}>
       <Image src={`/story/${art}.webp`} alt={alt} fill sizes="(min-width: 1024px) 48vw, 92vw" className="object-cover" />
     </figure>
+  );
+}
+
+function ChapterBackdrop({ art, children }: { art: string; children?: React.ReactNode }) {
+  return (
+    <div className="story-chapter-backdrop" aria-hidden="true">
+      <div className="story-chapter-landscape">
+        <Image src={`/story/${art}.webp`} alt="" fill sizes="(max-width: 767px) 150svh, 100vw" className="object-cover" />
+      </div>
+      {children}
+    </div>
   );
 }
 
@@ -124,16 +126,16 @@ export function Story() {
         .to('.story-opening-monitor', { yPercent: -9 * distance, scale: 1.06, duration: 1 }, 0)
         .to('.story-opening-hands', { yPercent: -15 * distance, scale: 1.1, duration: 1 }, 0)
         .to('.story-opening-copy', { y: -14 * distance, autoAlpha: 0, duration: 0.34, ease: 'power1.inOut' }, 0.38)
-        .fromTo('.story-opening-leaf', { yPercent: 110 }, { yPercent: 84, duration: 0.28, ease: 'power1.in' }, 0.72);
+        .to('.story-opening-fade', { opacity: 1, duration: 0.48, ease: 'power1.inOut' }, 0.52);
 
-      section.querySelectorAll<HTMLElement>('.story-chapter-heading, .story-interlude blockquote').forEach((heading) => {
-        gsap.from(heading.matches('header') ? heading.children : heading, {
-          y: 26 * distance,
-          opacity: 0.25,
-          duration: 0.8,
-          ease: 'power3.out',
-          stagger: 0.12,
-          scrollTrigger: { trigger: heading, start: 'top 88%', once: true },
+      section.querySelectorAll<HTMLElement>('.story-caption, .story-interlude blockquote').forEach((text) => {
+        gsap.from(text, {
+          y: 16 * distance,
+          opacity: 0.65,
+          duration: 0.72,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: text, start: 'top 94%', once: true },
         });
       });
 
@@ -175,12 +177,17 @@ export function Story() {
         });
       });
 
-      gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: { trigger: '.story-night', start: 'top bottom', end: 'bottom bottom', scrub: 0.65 },
-      })
-        .to('.story-night-landscape', { scale: 1.21, xPercent: -9, yPercent: -7 }, 0)
-        .to('.story-night-server', { x: '55vw', yPercent: -22, rotate: 4 }, 0);
+      chapters.forEach((chapter) => {
+        const landscape = chapter.querySelector('.story-chapter-landscape');
+        if (!landscape) return;
+
+        gsap.fromTo(landscape, { scale: 1.09, yPercent: -3 * distance }, {
+          scale: 1.18,
+          yPercent: 3 * distance,
+          ease: 'none',
+          scrollTrigger: { trigger: chapter, start: 'top bottom', end: 'bottom top', scrub: 0.65 },
+        });
+      });
     });
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
@@ -223,7 +230,7 @@ export function Story() {
               向下读 <FiArrowDown aria-hidden="true" />
             </a>
           </div>
-          <div className="story-opening-leaf" aria-hidden="true" />
+          <div className="story-opening-fade" aria-hidden="true" />
         </div>
       </header>
 
@@ -245,9 +252,9 @@ export function Story() {
           </ol>
         </nav>
 
-        <article id={site.id} aria-labelledby={`${site.id}-title`} className="story-chapter story-paper" tabIndex={-1}>
+        <article id={site.id} className="story-chapter story-chapter--site" tabIndex={-1}>
+          <ChapterBackdrop art={site.backdrop} />
           <div className="story-inner">
-            <ChapterHeading chapter={site} />
             <p className="story-caption story-caption--left">{site.body[0]}</p>
             <div className="story-spread story-spread--site">
               <StoryFrame art={site.art} alt={site.alt} shot="site" depth={54} />
@@ -257,10 +264,10 @@ export function Story() {
           </div>
         </article>
 
-        <article id={stack.id} aria-labelledby={`${stack.id}-title`} className="story-chapter story-paper story-paper--stack" tabIndex={-1}>
+        <article id={stack.id} className="story-chapter story-chapter--stack" tabIndex={-1}>
+          <ChapterBackdrop art={stack.backdrop} />
           <div className="story-inner">
-            <ChapterHeading chapter={stack} />
-            <p className="story-caption">{stack.body[0]}</p>
+            <p className="story-caption story-caption--left">{stack.body[0]}</p>
             <div className="story-spread story-spread--stack">
               <StoryFrame art="building" alt="纸上画着把博客前台、后台和数据接起来的草图。" shot="stack-notes" depth={53} />
               <StoryFrame art={stack.art} alt={stack.alt} shot="stack-screen" depth={-55} />
@@ -281,15 +288,15 @@ export function Story() {
           </div>
         </article>
 
-        <article id={study.id} aria-labelledby={`${study.id}-title`} className="story-chapter story-paper story-paper--study" tabIndex={-1}>
+        <article id={study.id} className="story-chapter story-chapter--study" tabIndex={-1}>
+          <ChapterBackdrop art={study.backdrop} />
           <div className="story-inner">
             <div className="story-study-opening">
               <div className="story-study-copy">
-                <ChapterHeading chapter={study} />
                 <p className="story-caption">{study.body[0]}</p>
               </div>
               <div className="story-classroom" aria-hidden="true">
-                <Image src="/story/paper-classroom.webp" alt="" fill sizes="(min-width: 768px) 46vw, 90vw" className="object-contain object-right" data-story-depth="26" />
+                {/* <Image src="/story/paper-classroom.webp" alt="" fill sizes="(min-width: 768px) 46vw, 90vw" className="object-contain object-right" data-story-depth="26" /> */}
               </div>
             </div>
             <div className="story-spread story-spread--study">
@@ -299,17 +306,13 @@ export function Story() {
           </div>
         </article>
 
-        <article id={thrive.id} aria-labelledby={`${thrive.id}-title`} className="story-chapter story-night" tabIndex={-1}>
-          <div className="story-night-backdrop" aria-hidden="true">
-            <div className="story-night-landscape">
-              <Image src="/story/release-night.webp" alt="" fill sizes="100vw" className="object-cover" />
-            </div>
+        <article id={thrive.id} className="story-chapter story-chapter--thrive" tabIndex={-1}>
+          <ChapterBackdrop art={thrive.backdrop}>
             <div className="story-night-server">
               <Image src="/story/workbench-server.webp" alt="" fill sizes="20vw" className="object-contain" />
             </div>
-          </div>
-          <div className="story-inner story-night-pages">
-            <ChapterHeading chapter={thrive} />
+          </ChapterBackdrop>
+          <div className="story-inner">
             <p className="story-caption story-caption--left">{thrive.body[0]}</p>
             <div className="story-spread story-spread--night">
               <StoryFrame art={thrive.art} alt={thrive.alt} shot="thrive-site" depth={-70} />

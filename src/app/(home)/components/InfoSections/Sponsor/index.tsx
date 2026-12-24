@@ -8,7 +8,8 @@ import { HiArrowUpRight } from 'react-icons/hi2';
 
 import './index.scss';
 
-const LOGO_SRC = 'https://www.crash.work/themes/web/www/upload/local685e578aed0a9.png';
+const LOGO_SRC =
+  'https://www.crash.work/upload/common/default/001599328f18092fd5db967c83cb42ab1789580324%5Elocal685e578aed0a9.png';
 const SITE_URL = 'https://www.crash.work/';
 const SPECS = ['4H', '8G', '500M'] as const;
 
@@ -115,7 +116,13 @@ export function Sponsor() {
 
               <div className="relative z-10 mx-auto mt-8 flex h-[88px] w-full max-w-[320px] items-center justify-center px-6 md:h-[100px]">
                 <div className="relative h-12 w-full md:h-14">
-                  <Image src={LOGO_SRC} alt="破碎工坊云" fill sizes="320px" className="object-contain" />
+                  <Image
+                    src={LOGO_SRC}
+                    alt="破碎工坊云"
+                    fill
+                    sizes="320px"
+                    className="object-contain [filter:brightness(0)_invert()]"
+                  />
                 </div>
               </div>
 
