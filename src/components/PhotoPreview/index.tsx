@@ -1,5 +1,3 @@
-'use client';
-
 import { useCallback, useEffect, useRef, useState, type Ref } from 'react';
 import { FiChevronLeft, FiChevronRight, FiRotateCcw, FiRotateCw, FiX, FiZoomIn, FiZoomOut } from 'react-icons/fi';
 
@@ -164,7 +162,6 @@ export default function PhotoPreview({ open, photos, index = 0, onClose, onIndex
       ) : null}
 
       <div onWheel={onImageWheel} onClick={(e) => e.stopPropagation()} className="relative z-2 flex h-[min(760px,calc(100vh-130px))] w-[min(1040px,calc(100vw-96px))] items-center justify-center [container-type:size]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={activeThumb && decodedUrl !== activeUrl ? activeThumb : activePhoto.url}
           alt={activePhoto.alt || ''}

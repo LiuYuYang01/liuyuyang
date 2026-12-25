@@ -6,6 +6,8 @@
 
 ## 项目运行
 
+项目使用 React 19、Vite、TypeScript 和 Tailwind CSS 4。使用 Node.js 20.19+ 或 22.12+。
+
 安装依赖
 
 ```
@@ -18,11 +20,14 @@ npm i
 npm run dev
 ```
 
-部署
+构建和本地预览
 
 ```
 npm run build
+npm run preview
 ```
+
+将 `dist/` 部署到静态站点即可。文章、留言和里程碑由浏览器向现有 API 请求。可在构建前通过 `VITE_API_BASE_URL` 指定 API 地址（包含 `/api` 路径），该地址需允许站点来源跨域访问，或使用同源反向代理地址。
 
 
 

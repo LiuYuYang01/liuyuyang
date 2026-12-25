@@ -2,7 +2,7 @@
 
 ## 核心技术栈
 
-React 19、NextJS 16、TypeScript、TailwindCSS 4
+React 19、Vite、TypeScript、TailwindCSS 4
 
 参考当前目录中的 `package.json` 文件，要求生成的代码与项目已有的技术栈保持一致。
 
@@ -65,8 +65,8 @@ React 19、NextJS 16、TypeScript、TailwindCSS 4
 
 ## 路由与页面接入
 
-- 新增页面路由统一在 `src/components/RouterList/index.tsx` 注册
-- 如页面需要标题同步/权限校验，保持与现有 `pageTitleMap`、`allowedPaths` 等逻辑一致
+- 当前项目为单页应用，入口为 `src/main.tsx`，首页在 `src/pages/Home`
+- 首页区块导航维护在 `src/pages/Home/components/BrowseNavigation/index.tsx`
 
 ## 请求与类型
 

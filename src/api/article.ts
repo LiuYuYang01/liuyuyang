@@ -3,12 +3,12 @@ import { Request } from '@/utils/request';
 
 const RECENT_ARTICLES_COUNT = 3;
 
-export async function getRecentArticlesAPI(): Promise<RecentArticle[]> {
+export async function getRecentArticlesAPI(signal: AbortSignal): Promise<RecentArticle[]> {
   try {
     const { data } = await Request<Paginate<ArticleSummary[]>>('GET', '/article', {
       params: { pageNum: 1, pageSize: 12 },
-      revalidate: 900,
-      signal: AbortSignal.timeout(3000),
+      signal,
+      timeout: 3000,
     });
     if (!Array.isArray(data?.result)) return [];
 
